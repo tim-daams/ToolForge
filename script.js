@@ -14,6 +14,7 @@ const serviceType = document.getElementById('serviceType');
 const rush = document.getElementById('rush');
 const total = document.getElementById('total');
 function updateEstimate() {
+  if (!serviceType || !rush || !quantityOutput || !total) return;
   const subtotal = Number(serviceType.value) * quantity;
   const amount = subtotal + (rush.checked ? subtotal * .15 : 0);
   quantityOutput.value = quantity;
