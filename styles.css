@@ -50,3 +50,7 @@
 .ticker-track{display:flex;justify-content:flex-start;gap:0;width:max-content;min-width:0;animation:marquee 32s linear infinite;will-change:transform}
 .ticker-group{display:flex;flex:0 0 auto;align-items:center;gap:32px;padding-right:32px;white-space:nowrap}
 @media(max-width:650px){.ticker-track{animation-duration:24s}}
+
+/* Keep the ticker moving even when the OS requests reduced motion. */
+@media(prefers-reduced-motion:reduce){.ticker-track{animation-name:marquee!important;animation-duration:32s!important;animation-iteration-count:infinite!important}}
+@media(max-width:650px){.ticker-track{animation-duration:24s!important}}
