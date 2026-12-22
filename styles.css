@@ -41,3 +41,7 @@
 .language-switch{display:flex;align-items:center;gap:7px;margin-left:2px;padding:8px 10px;border:1px solid #294766;border-radius:6px;background:#0b1726;color:#9eb4cc;font:10px 'DM Mono',monospace;white-space:nowrap}
 .language-switch a{color:#8da8c5}.language-switch strong{color:#5ed1ff;font-weight:700}
 @media(max-width:650px){.language-switch{justify-content:center;margin:8px 0 0}.nav-links .language-switch{padding:11px}}
+
+/* ToolForge ticker: animate on desktop and tablet too */
+.ticker-track{justify-content:flex-start;width:max-content;animation:marquee 32s linear infinite}
+@media(max-width:650px){.ticker-track{animation-duration:24s}}
