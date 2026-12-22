@@ -74,4 +74,31 @@
     else if (href.startsWith('#')) a.href = '/nl/' + href;
   });
   document.querySelectorAll('.language-switch').forEach(el => el.innerHTML = '<a href="' + (location.pathname.includes('demos') ? '/demos.html' : '/') + '" lang="en">EN</a><span>·</span><strong lang="nl">NL</strong>');
+  const dynamicTranslations = {
+    'Enquiry copied. Open the ToolForge X profile and paste it into a private DM.':'Aanvraag gekopieerd. Open het ToolForge X-profiel en plak deze in een privébericht.',
+    'Clipboard access was blocked. Please contact ToolForge through the X profile.':'Toegang tot het klembord is geblokkeerd. Neem contact op via het X-profiel.',
+    'Please contact ToolForge through the X profile and send your project details in a private DM.':'Neem contact op via het X-profiel en stuur je projectgegevens in een privébericht.',
+    'Please choose a date first.':'Kies eerst een datum.',
+    'This is a demo — nothing has been booked.':'Dit is een demo — er is niets geboekt.',
+    'Change a job status to see the workspace update.':'Wijzig een opdrachtstatus om het dashboard bij te werken.',
+    'in progress':'in uitvoering','completed':'afgerond','new':'nieuw',
+    'Demo update:':'Demo-update:','is now marked':'heeft nu de status'
+  };
+  const translateNode = node => {
+    if (node.nodeType !== Node.TEXT_NODE) return;
+    const key = node.nodeValue.trim();
+    if (dynamicTranslations[key]) node.nodeValue = node.nodeValue.replace(key, dynamicTranslations[key]);
+    else if (key.startsWith('Preview ready:')) node.nodeValue = node.nodeValue.replace('Preview ready:', 'Voorbeeld gereed:').replace('on ', 'op ').replace('This is a demo — nothing has been booked.', 'Dit is een demo — er is niets geboekt.');
+  };
+  const dynamicObserver = new MutationObserver(records => records.forEach(record => {
+    if (record.type === 'characterData') translateNode(record.target);
+    record.addedNodes?.forEach(node => {
+      if (node.nodeType === Node.TEXT_NODE) translateNode(node);
+      else if (node.querySelectorAll) {
+        const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) translateNode(walker.currentNode);
+      }
+    });
+  }));
+  dynamicObserver.observe(document.body, {subtree:true, childList:true, characterData:true});
 })();
