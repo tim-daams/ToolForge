@@ -1,4 +1,18 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "rewrites": [
+    {
+      "source": "/nl",
+      "destination": "/index.html?lang=nl"
+    },
+    {
+      "source": "/nl/",
+      "destination": "/index.html?lang=nl"
+    },
+    {
+      "source": "/nl/demos",
+      "destination": "/demos.html?lang=nl"
+    }
+  ]
 }
