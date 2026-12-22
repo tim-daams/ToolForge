@@ -1,7 +1,7 @@
 (() => {
   const nl = new URLSearchParams(location.search).get('lang') === 'nl' || location.pathname.startsWith('/nl');
   const translations = {
-    'Toggle navigation':'Navigatie openen/sluiten','Main navigation':'Hoofdnavigatie',
+    'Toggle navigation':'Navigatie openen/sluiten','Main navigation':'Hoofdnavigatie','LIVE DEMO':'LIVE DEMO','CONCEPT DEMONSTRATIONS':'CONCEPTDEMONSTRATIES','TOOLFORGE / QUOTE BUILDER 001':'TOOLFORGE / OFFERTECALCULATOR 001','TOOLFORGE / BOOKING FLOW 002':'TOOLFORGE / BOEKINGSPROCES 002','TOOLFORGE / BUSINESS DESK 003':'TOOLFORGE / BEDRIJFSDASHBOARD 003',
     'Solutions':'Oplossingen','Live demos':'Live demo’s','Learn':'Leren','How it works':'Zo werkt het','Pricing':'Prijzen','FAQ':'Veelgestelde vragen','Start a project':'Start een project',
     'INDEPENDENT DIGITAL TOOL STUDIO':'ONAFHANKELIJKE STUDIO VOOR DIGITALE TOOLS',
     'Less admin.':'Minder administratie.','More momentum.':'Meer vooruitgang.','Purpose-built calculators, booking systems, web apps and practical AI guidance that make everyday work easier.':'Slimme calculators, boekingssystemen, webapps en praktische AI-begeleiding die je dagelijkse werk makkelijker maken.',
