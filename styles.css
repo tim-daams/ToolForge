@@ -37,3 +37,7 @@
 @media (min-width:651px) and (max-width:1000px) { #solutions .solution-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:650px) { #solutions .solution-grid { grid-template-columns:1fr; } }
 .demo-lab-promo{display:flex;align-items:center;justify-content:space-between;gap:25px;margin-top:35px;padding:25px 28px;background:linear-gradient(110deg,#10233a,#0b1726);border:1px solid #24618b80;border-radius:10px}.demo-lab-promo h3{font-size:20px;margin:10px 0 6px}.demo-lab-promo p{font-size:11px;color:#8fa4bb;margin:0}.demo-lab-promo .button{white-space:nowrap}@media(max-width:650px){.demo-lab-promo{align-items:flex-start;flex-direction:column}.demo-lab-promo .button{width:100%}}
+
+.language-switch{display:flex;align-items:center;gap:7px;margin-left:2px;padding:8px 10px;border:1px solid #294766;border-radius:6px;background:#0b1726;color:#9eb4cc;font:10px 'DM Mono',monospace;white-space:nowrap}
+.language-switch a{color:#8da8c5}.language-switch strong{color:#5ed1ff;font-weight:700}
+@media(max-width:650px){.language-switch{justify-content:center;margin:8px 0 0}.nav-links .language-switch{padding:11px}}
