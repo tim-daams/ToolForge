@@ -1,5 +1,7 @@
 # ToolForge
 
+The primary ToolForge website: https://toolforge-site.vercel.app/
+
 A static HTML, CSS and JavaScript website for ToolForge. No framework or build step is required.
 
 ## Pages
@@ -9,14 +11,16 @@ A static HTML, CSS and JavaScript website for ToolForge. No framework or build s
 - `nl/demos.html` — Dutch Demo Lab
 
 ## Deploy to Vercel
+- Vercel project: `toolforge`
+- Production domain: https://toolforge-site.vercel.app/
 - Framework preset: **Other**
 - Build command: leave empty
 - Output directory: `.`
 - The included `vercel.json` enables clean URLs.
 
-## Important before launch
+## Important
 - Pricing is displayed in euros and is indicative starting pricing.
-- The Demo Lab contains three fictional concept demonstrations. They do not create real bookings, process payments or represent client work.
+- The Demo Lab contains fictional concept demonstrations. They do not create real bookings, process payments or represent client work.
 - The contact form currently prepares and copies an enquiry to the visitor's clipboard. It does **not** send or store submissions. Connect a real form endpoint or provide a verified contact address before relying on it to receive leads.
 - Hosting, integrations, payment fees and ongoing maintenance are not included by default; confirm these per project.
 
