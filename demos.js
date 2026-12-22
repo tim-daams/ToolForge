@@ -11,7 +11,8 @@ const cleanType = document.getElementById('cleanType');
 const frequency = document.getElementById('frequency');
 const quoteTotal = document.getElementById('quoteTotal');
 const quoteBreakdown = document.getElementById('quoteBreakdown');
-const euro = n => new Intl.NumberFormat('nl-NL',{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(n);
+const locale = document.documentElement.lang === 'nl' ? 'nl-NL' : 'en-IE';
+const euro = n => new Intl.NumberFormat(locale,{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(n);
 function updateQuote(){
   if(!size) return;
   const sqm=Number(size.value); sizeValue.textContent=`${sqm} m²`;
@@ -43,7 +44,7 @@ function updateBooking(){
   document.getElementById('bookingSummaryService').textContent=name;
   document.getElementById('bookingSummaryPrice').textContent=euro(Number(serviceInput.value));
   const date=dateInput?.value;
-  const dateText=date?new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(date+'T12:00:00')):'Choose a date';
+  const dateText=date?new Intl.DateTimeFormat(locale,{day:'2-digit',month:'short',year:'numeric'}).format(new Date(date+'T12:00:00')):'Choose a date';
   document.getElementById('bookingSummaryWhen').textContent=`${dateText} · ${selectedTime}`;
 }
 serviceInput?.addEventListener('change',updateBooking); dateInput?.addEventListener('change',updateBooking);
