@@ -18,7 +18,7 @@ function updateEstimate() {
   const amount = subtotal + (rush.checked ? subtotal * .15 : 0);
   quantityOutput.value = quantity;
   quantityOutput.textContent = quantity;
-  total.textContent = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD'}).format(amount);
+  total.textContent = new Intl.NumberFormat(document.documentElement.lang === 'nl' ? 'nl-NL' : 'en-IE', {style:'currency',currency:'EUR'}).format(amount);
 }
 document.getElementById('minus')?.addEventListener('click', () => { quantity = Math.max(1, quantity - 1); updateEstimate(); });
 document.getElementById('plus')?.addEventListener('click', () => { quantity = Math.min(20, quantity + 1); updateEstimate(); });
@@ -42,15 +42,14 @@ form?.addEventListener('submit', event => {
   const message = String(data.get('message') || '').trim();
   const text = `Hi ToolForge,\n\nMy name is ${name}.\nEmail: ${email}\nProject: ${project}\n\n${message || 'I would like to discuss a project.'}`;
   const note = document.getElementById('formNote');
-  const openProfile = () => window.open('https://x.com/_CryptoWORLD', '_blank', 'noopener,noreferrer');
   if (navigator.clipboard?.writeText) {
     navigator.clipboard.writeText(text).then(() => {
-      note.textContent = 'Enquiry copied. Open the ToolForge X profile and paste it into a private DM.';
-      openProfile();
-    }).catch(() => { note.textContent = 'Clipboard access was blocked. Please contact ToolForge through the X profile.'; openProfile(); });
+      note.textContent = 'Enquiry copied. Paste it into your preferred message or email app to send it to ToolForge.';
+    }).catch(() => {
+      note.textContent = 'Clipboard access was blocked. Please select and copy your enquiry manually.';
+    });
   } else {
-    note.textContent = 'Please contact ToolForge through the X profile and send your project details in a private DM.';
-    openProfile();
+    note.textContent = 'Clipboard access is unavailable. Please select and copy your enquiry manually.';
   }
 });
 
