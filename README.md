@@ -1,24 +1,29 @@
-# ToolForge — Vercel-ready website
+# ToolForge
 
-This is a static HTML/CSS/JavaScript website. No framework, build command, environment variables or paid services are required.
+A static HTML, CSS and JavaScript website for ToolForge. No framework or build step is required.
+
+## Pages
+- `index.html` — English homepage
+- `nl/index.html` — Dutch homepage
+- `demos.html` — English Demo Lab
+- `nl/demos.html` — Dutch Demo Lab
 
 ## Deploy to Vercel
-1. Extract this folder.
-2. Push the contents to a new GitHub repository (or replace the files in your existing site repository).
-3. Import the repository in Vercel.
-4. Framework Preset: **Other**.
-5. Build Command: leave empty.
-6. Output Directory: `.`
-7. Deploy.
+- Framework preset: **Other**
+- Build command: leave empty
+- Output directory: `.`
+- The included `vercel.json` enables clean URLs.
 
-## Before publishing — please verify
-- The contact link currently points to the X account `@_CryptoWORLD`, because that is the contact method shown on the existing ToolForge website. Change it in `index.html` if you want another channel.
-- The site is positioned internationally in English, with USD pricing ($299 / $499 / $799+). Update these figures in `index.html` if your offer changes.
-- The enquiry form copies the enquiry text to the visitor’s clipboard and opens the existing X profile. The visitor must paste it into a private DM. Nothing is sent or stored automatically. If you want a real private enquiry form, connect a form backend or CRM before launch.
-- Hosting, integrations, maintenance and payment processing are explicitly not promised as included; quote these separately per project.
+## Important before launch
+- Pricing is displayed in euros and is indicative starting pricing.
+- The Demo Lab contains three fictional concept demonstrations. They do not create real bookings, process payments or represent client work.
+- The contact form currently prepares and copies an enquiry to the visitor's clipboard. It does **not** send or store submissions. Connect a real form endpoint or provide a verified contact address before relying on it to receive leads.
+- Hosting, integrations, payment fees and ongoing maintenance are not included by default; confirm these per project.
 
-## Files
-- `index.html` — all page content and sections
-- `styles.css` — responsive visual design
-- `script.js` — mobile menu, interactive calculator, enquiry draft and reveal effects
-- `vercel.json` — clean URLs
+## Main files
+- `index.html`, `nl/index.html` — homepage content
+- `demos.html`, `nl/demos.html` — interactive concept demos
+- `styles.css`, `demos.css` — visual styling
+- `script.js`, `demos.js` — page interactions
+- `i18n.js` — Dutch translations and language routing
+- `vercel.json` — clean URL configuration
