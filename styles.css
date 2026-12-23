@@ -78,3 +78,7 @@
 .about-copy p strong{color:#eaf5ff}
 .form-honeypot{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 @media(max-width:800px){.proof-grid{grid-template-columns:1fr}.proof-card{min-height:0}.about-panel{grid-template-columns:1fr;gap:20px;padding:25px}}
+
+
+/* Make the customer account easy to find in the mobile menu. */
+@media (max-width:650px){.nav-links .nav-account{order:-1;display:flex;align-items:center;justify-content:center;margin:0 0 12px;padding:14px 16px;border:1px solid #168ee4;border-radius:7px;background:linear-gradient(105deg,#102b47,#0d1b2c);color:#eaf6ff;font-weight:800;text-align:center}.nav-links .nav-cta{order:1}}
