@@ -180,3 +180,45 @@ if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
   card.addEventListener('pointerleave',()=>{card.style.transform='';});
  });
 }
+
+
+/* Interactive tech stack: hover on desktop, tap/click on touch devices. */
+document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
+  const tiles = [...explorer.querySelectorAll('[data-tech]')];
+  const title = explorer.querySelector('[data-tech-title]');
+  const description = explorer.querySelector('[data-tech-description]');
+  const category = explorer.querySelector('[data-tech-category]');
+  const index = explorer.querySelector('.tech-detail-index');
+  const copy = {
+    html: ['HTML5','Provides the semantic structure of websites and web apps: accessible pages, forms, content and layouts that work across devices.','WEB DEVELOPMENT'],
+    css: ['CSS3','Controls the visual design and responsive behaviour: layouts, spacing, typography, colours, transitions and mobile-friendly presentation.','WEB DEVELOPMENT'],
+    javascript: ['JavaScript','Adds the logic and interactivity behind calculators, forms, dashboards and browser-based tools.','WEB DEVELOPMENT'],
+    n8n: ['n8n','Connects apps and services into automated workflows, moving information between systems and reducing repetitive manual work. Used in the Dorpspootjes automation.','WORKFLOW AUTOMATION'],
+    supabase: ['Supabase','Provides backend services such as a database, authentication and secure data access for web applications.','BACKEND & DATA'],
+    vercel: ['Vercel','Hosts and deploys websites and web applications, with a streamlined path from code changes to a live release.','CLOUD & DEPLOYMENT'],
+    github: ['GitHub','Stores and versions project code, tracks changes and supports collaboration and controlled releases.','CODE & VERSION CONTROL'],
+    apis: ['APIs & Integrations','Allow separate platforms to exchange information and trigger actions, so a custom tool can work with services a business already uses.','CONNECTED SYSTEMS'],
+    ai: ['AI tools','Can support assistants, content processing and intelligent workflow steps when they solve a real business problem. The exact model or provider is selected per project.','AI & INTELLIGENCE']
+  };
+  const select = (tile) => {
+    const key = tile.dataset.tech;
+    const item = copy[key];
+    if (!item) return;
+    tiles.forEach((button, i) => {
+      const active = button === tile;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+      if (active && index) index.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(tiles.length).padStart(2, '0');
+    });
+    title.textContent = item[0];
+    description.textContent = item[1];
+    category.textContent = item[2];
+  };
+  tiles.forEach(tile => {
+    tile.addEventListener('click', () => select(tile));
+    tile.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') select(tile);
+    });
+    tile.addEventListener('focus', () => select(tile));
+  });
+});
