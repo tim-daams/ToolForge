@@ -303,3 +303,26 @@
 @media(max-width:650px){
   .mars-flight-system .flight-text{font-size:10px;letter-spacing:.45px}
 }
+
+
+/* Hero Mars: short, punchy launch-and-landing loops around the 3D globe. */
+.globe-stage{isolation:isolate}
+.hero-flight-system{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible;pointer-events:none}
+.hero-flight-trails{fill:none;stroke:#61dff5;stroke-width:1.6;stroke-dasharray:3 9;opacity:.34;filter:drop-shadow(0 0 5px #42cfff)}
+.hero-flight-trails path:nth-child(2){stroke:#9c9bff}.hero-flight-trails path:nth-child(3){stroke:#ff9b70}.hero-flight-trails path:nth-child(4){stroke:#7be4c5}
+.hero-flight{filter:drop-shadow(0 0 7px #43dfff)}
+.hero-ship{filter:drop-shadow(0 0 5px #55dfff)}
+.hero-flight-label{fill:#091827dd;stroke:#53cde8;stroke-width:1.2}
+.hero-flight-text{fill:#e2f6ff;font:700 9px 'DM Mono',monospace;letter-spacing:.8px;text-anchor:middle}
+.hero-hull{fill:url(#hero-ship-hull);stroke:#e5fbff;stroke-width:1}
+.hero-wing{fill:#397aa8;stroke:#9cefff;stroke-width:1}
+.hero-window{fill:#bdf8ff;stroke:#fff;stroke-width:.8}
+.hero-engine-flare{fill:#69eaff;filter:url(#hero-ship-glow)}
+.studio-grid{grid-template-columns:1fr}
+.mars-panel{display:none}
+@media(max-width:650px){
+ .hero-flight-system{inset:2%;width:96%;height:96%}
+ .hero-flight-label{stroke-width:1.5}
+ .hero-flight-text{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.hero-flight-system{display:none}}
