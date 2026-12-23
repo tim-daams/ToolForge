@@ -9,7 +9,8 @@ const loginForm = document.getElementById('loginForm');
 const loginNotice = document.getElementById('loginNotice');
 const dashboardNotice = document.getElementById('dashboardNotice');
 const leadList = document.getElementById('leadList');
-let refreshTimer;\nlet analyticsTimer;
+let refreshTimer;
+let analyticsTimer;
 
 function showNotice(el, message, isError=false){el.textContent=message;el.classList.toggle('error',isError)}
 function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
@@ -103,10 +104,12 @@ async function verifyAdmin(){
     showNotice(loginNotice,'This account is not authorised for the ToolForge admin dashboard.',true);
     return;
   }
-  setView(true);await loadLeads();
-  clearInterval(refreshTimer);refreshTimer=setInterval(loadLeads,20000);
+  setView(true);await Promise.all([loadLeads(),loadAnalytics()]);
+  clearInterval(refreshTimer);refreshTimer=setInterval(loadLeads,20000);\n  clearInterval(analyticsTimer);analyticsTimer=setInterval(loadAnalytics,60000);
 }
 document.getElementById('logoutButton').addEventListener('click',async()=>{clearInterval(refreshTimer);clearInterval(analyticsTimer);await client.auth.signOut();setView(false);});
-document.getElementById('refreshButton').addEventListener('click',loadLeads);\ndocument.getElementById('analyticsRefresh').addEventListener('click',loadAnalytics);\ndocument.getElementById('analyticsRange').addEventListener('change',loadAnalytics);
+document.getElementById('refreshButton').addEventListener('click',loadLeads);
+document.getElementById('analyticsRefresh').addEventListener('click',loadAnalytics);
+document.getElementById('analyticsRange').addEventListener('change',loadAnalytics);
 client.auth.onAuthStateChange((_event,session)=>{if(!session){clearInterval(refreshTimer);clearInterval(analyticsTimer);setView(false);}});
 verifyAdmin();
