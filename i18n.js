@@ -84,6 +84,22 @@
     'Thanks — your enquiry has been sent. I will get back to you soon.':'Bedankt — je aanvraag is verstuurd. Ik neem zo snel mogelijk contact met je op.',
     'Your enquiry could not be sent. Please try again or copy your details and contact ToolForge directly.':'Je aanvraag kon niet worden verstuurd. Probeer het opnieuw of kopieer je gegevens en neem rechtstreeks contact op met ToolForge.'
   });
+  Object.assign(translations, {
+    "$299":"€280", "$499":"€467", "$799":"€748", "$70":"€66",
+    "/ hour":"/ uur",
+    "FREE PREVIEW":"GRATIS PREVIEW",
+    "See what you’re getting before you pay.":"Bekijk wat je krijgt voordat je betaalt.",
+    "We create a tailored preview of your proposed tool. Review the design and key flow at no cost. You only pay after you approve the preview and the final fixed quote.":"We maken gratis een preview op maat van de voorgestelde tool. Bekijk eerst het ontwerp en de belangrijkste stappen. Je betaalt pas nadat je de preview en de definitieve vaste offerte hebt goedgekeurd.",
+    "Free preview":"Gratis preview",
+    "I prepare a tailored preview of the proposed solution. You can review the design and key flow at no cost.":"Ik maak gratis een preview op maat van de voorgestelde oplossing. Je kunt eerst het ontwerp en de belangrijkste stappen beoordelen.",
+    "Approve & pay":"Goedkeuren en betalen",
+    "If you’re happy with the preview, we confirm the final scope and fixed quote. Payment is only due after your approval, before full development begins.":"Ben je tevreden met de preview, dan leggen we de definitieve opdracht en vaste offerte vast. Je betaalt pas na jouw akkoord, voordat de volledige ontwikkeling begint.",
+    "Build & handover":"Bouwen en opleveren",
+    "I build the approved tool, complete the agreed review rounds and launch it on your domain.":"Ik bouw de goedgekeurde tool, rond de afgesproken correctierondes af en zet deze live op jouw domein.",
+    "Do I have to pay before I see a preview?":"Moet ik betalen voordat ik een preview zie?",
+    "No. You receive a tailored preview first, at no cost. Payment is only due after you approve the preview and the final fixed quote.":"Nee. Je ontvangt eerst gratis een preview op maat. Je betaalt pas nadat je de preview en de definitieve vaste offerte hebt goedgekeurd.",
+    "A personal 1-on-1 session costs $70 for 60 minutes.":"Een persoonlijke 1-op-1 sessie kost €66 voor 60 minuten."
+  });
   if (!nl) return;
   document.documentElement.lang = 'nl';
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -106,6 +122,15 @@
     else if (href.startsWith('#')) a.href = '/nl/' + href;
   });
   document.querySelectorAll('.language-switch').forEach(el => el.innerHTML = '<a href="' + (location.pathname.includes('demos') ? '/demos.html' : '/') + '" lang="en">EN</a><span>·</span><strong lang="nl">NL</strong>');
+  document.querySelectorAll('[data-package]').forEach(link => {
+    const localizedPackages = {
+      'Starter — $299':'Starter — €280',
+      'Pro — $499':'Pro — €467',
+      'Custom — $799':'Maatwerk — €748',
+      'ToolForge Learn — 1-on-1 session ($70 / 60 minutes)':'ToolForge Learn — 1-op-1 sessie (€66 / 60 minuten)'
+    };
+    if (localizedPackages[link.dataset.package]) link.dataset.package = localizedPackages[link.dataset.package];
+  });
   const dynamicTranslations = {
     'Enquiry copied. Paste it into your preferred message or email app to send it to ToolForge.':'Aanvraag gekopieerd. Plak deze in je favoriete berichten- of e-mailapp om naar ToolForge te versturen.',
     'Clipboard access was blocked. Please select and copy your enquiry manually.':'Toegang tot het klembord is geblokkeerd. Selecteer en kopieer je aanvraag handmatig.',
