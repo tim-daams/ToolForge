@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#070b14" />
+  <title>ToolForge Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="admin-shell">
+    <header class="admin-header">
+      <a class="brand" href="/"><span class="brand-mark">TF</span><span class="brand-name">Tool<span>Forge</span></span></a>
+      <span class="admin-label">PRIVATE ADMIN</span>
+    </header>
+    <section class="login-panel" id="loginPanel">
+      <div class="eyebrow">TOOLFORGE / SECURE ACCESS</div>
+      <h1>Enquiry dashboard</h1>
+      <p>Sign in to view and manage incoming project enquiries.</p>
+      <form id="loginForm">
+        <label for="loginEmail">Admin email</label>
+        <input id="loginEmail" type="email" autocomplete="username" required placeholder="you@example.com">
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Your password">
+        <button class="primary-button" type="submit">Sign in</button>
+      </form>
+      <p class="notice" id="loginNotice" role="status"></p>
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <div class="dashboard-top">
+        <div><div class="eyebrow">OVERVIEW / INCOMING LEADS</div><h1>Your enquiries</h1><p>Only your authorised admin account can access these submissions.</p></div>
+        <button class="quiet-button" id="logoutButton">Sign out</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>NEW</span><strong id="newCount">0</strong><small>Need your attention</small></article>
+        <article class="stat-card"><span>TOTAL</span><strong id="totalCount">0</strong><small>All enquiries</small></article>
+      </div>
+      <div class="list-heading"><h2>Latest enquiries</h2><button class="quiet-button" id="refreshButton">Refresh</button></div>
+      <p class="notice" id="dashboardNotice" role="status">Loading enquiries…</p>
+      <div class="lead-list" id="leadList"></div>
+      <p class="dashboard-footnote">This page checks for new enquiries automatically while it is open.</p>
+    </section>
+  </main>
+  <script src="admin.js"></script>
+</body>
+</html>
