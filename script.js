@@ -95,24 +95,22 @@ const observer = new IntersectionObserver(entries => entries.forEach(entry => {
 }), {threshold:.12});
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-/* Interactive 3D Mars globe: rusty surface, polar ice and impact craters. */
+/* Lightweight projected 3D Mars renderer. Pauses off-screen and caps mobile rendering. */
 (() => {
  const canvas=document.getElementById('toolforgeGlobe');if(!canvas)return;
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const motion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const mobile=window.matchMedia('(max-width: 700px)');
  const dots=[];
- for(let lat=-86;lat<=86;lat+=3.8)for(let lon=-180;lon<180;lon+=3.8){
+ const step=mobile.matches?5.8:4.8;
+ for(let lat=-86;lat<=86;lat+=step)for(let lon=-180;lon<180;lon+=step){
   const n=Math.sin(lat*12.9898+lon*78.233)*43758.5453;
   dots.push({lat,lon,noise:n-Math.floor(n)});
  }
- const craters=[
-  [-12,42, .11],[-36,112,.075],[24,-38,.07],[48,80,.055],[-52,-62,.09],
-  [5,145,.045],[62,-125,.04],[-20,-145,.06],[32,12,.035],[-65,30,.045],
-  [12,95,.028],[-5,-10,.03],[42,-75,.025],[-42,165,.035]
- ];
- let w=0,h=0,dpr=1,rotation=0,tiltX=0,tiltY=0,targetX=0,targetY=0,frame=0;
- const resize=()=>{const r=canvas.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,1.7);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);};
- resize();new ResizeObserver(resize).observe(canvas);
+ const craters=[[-12,42,.11],[-36,112,.075],[24,-38,.07],[48,80,.055],[-52,-62,.09],[5,145,.045],[62,-125,.04],[-20,-145,.06],[32,12,.035],[-65,30,.045],[12,95,.028],[-5,-10,.03],[42,-75,.025],[-42,165,.035]];
+ let w=0,h=0,dpr=1,rotation=0,tiltX=0,tiltY=0,targetX=0,targetY=0,frame=0,lastFrame=0,visible=false;
+ const resize=()=>{const r=canvas.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,mobile.matches?1.05:1.35);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);};
+ resize();const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);
  canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();targetY=((e.clientX-r.left)/r.width-.5)*.24;targetX=((e.clientY-r.top)/r.height-.5)*-.16;},{passive:true});
  canvas.addEventListener('pointerleave',()=>{targetX=0;targetY=0;},{passive:true});
  const project=(lat,lon,R)=>{
@@ -120,64 +118,62 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   const x=Math.cos(a)*Math.sin(b),y=Math.sin(a),z=Math.cos(a)*Math.cos(b);
   const xx=x*Math.cos(tiltY)-z*Math.sin(tiltY),zz=x*Math.sin(tiltY)+z*Math.cos(tiltY);
   const yy=y*Math.cos(tiltX)-zz*Math.sin(tiltX),depth=y*Math.sin(tiltX)+zz*Math.cos(tiltX);
-  return {x:xx*R,y:yy*R,z:depth};
+  return{x:xx*R,y:yy*R,z:depth};
  };
- function draw(){
-  if(!w||!h)return;ctx.clearRect(0,0,w,h);
+ function draw(now=0){
+  if(!visible||document.hidden)return;
+  if(now-lastFrame<33){frame=requestAnimationFrame(draw);return;}
+  lastFrame=now;
+  if(!w||!h)return;
+  ctx.clearRect(0,0,w,h);
   const cx=w/2,cy=h/2,R=Math.min(w,h)*.355;
   const halo=ctx.createRadialGradient(cx,cy,R*.82,cx,cy,R*1.35);
-  halo.addColorStop(0,'rgba(239,91,43,.23)');halo.addColorStop(.42,'rgba(202,67,35,.11)');halo.addColorStop(1,'rgba(4,12,25,0)');
+  halo.addColorStop(0,'rgba(239,91,43,.2)');halo.addColorStop(.42,'rgba(202,67,35,.09)');halo.addColorStop(1,'rgba(4,12,25,0)');
   ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,cy,R*1.35,0,Math.PI*2);ctx.fill();
   ctx.save();ctx.translate(cx,cy);
   const base=ctx.createRadialGradient(-R*.32,-R*.4,R*.04,R*.08,R*.1,R*1.12);
   base.addColorStop(0,'#eaa06b');base.addColorStop(.34,'#bd593b');base.addColorStop(.72,'#78382e');base.addColorStop(1,'#211b25');
   ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.fillStyle=base;ctx.fill();
   ctx.save();ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.clip();
-  // Subtle rust-coloured surface regions, drifting with the rotating sphere.
-  for(let i=0;i<craters.length;i++){
-   const p=project(craters[i][0],craters[i][1],R);if(p.z<-.05)continue;
-   const rr=craters[i][2]*R*(.72+p.z*.28);
+  for(const crater of craters){
+   const p=project(crater[0],crater[1],R);if(p.z<-.05)continue;
+   const rr=crater[2]*R*(.72+p.z*.28);
    const g=ctx.createRadialGradient(p.x-rr*.25,p.y-rr*.3,rr*.08,p.x,p.y,rr*1.5);
    g.addColorStop(0,'rgba(241,157,99,.13)');g.addColorStop(.58,'rgba(75,35,34,.12)');g.addColorStop(1,'rgba(28,20,27,0)');
    ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,rr*1.5,0,Math.PI*2);ctx.fill();
   }
-  // Spherical point field, tinted by elevation-like noise and illumination.
   for(const p of dots){
    const q=project(p.lat,p.lon,R);if(q.z<-.12)continue;
    const light=Math.max(.16,Math.min(1,(q.z+.22)/1.22));
-   const polar=Math.abs(p.lat)>76;
-   const size=(.58+p.noise*.62)*(q.z>.55?1.12:.9);
+   const polar=Math.abs(p.lat)>76,size=(.58+p.noise*.62)*(q.z>.55?1.12:.9);
    ctx.beginPath();ctx.arc(q.x,q.y,size,0,Math.PI*2);
-   if(polar)ctx.fillStyle='rgba(239,208,174,'+(light*.75)+')';
-   else if(p.noise>.72)ctx.fillStyle='rgba(243,155,100,'+(light*.85)+')';
-   else if(p.noise<.22)ctx.fillStyle='rgba(67,37,39,'+(light*.75)+')';
-   else ctx.fillStyle='rgba(202,112,75,'+(light*.9)+')';
+   ctx.fillStyle=polar?'rgba(239,208,174,'+(light*.75)+')':p.noise>.72?'rgba(243,155,100,'+(light*.85)+')':p.noise<.22?'rgba(67,37,39,'+(light*.75)+')':'rgba(202,112,75,'+(light*.9)+')';
    ctx.fill();
   }
-  // Distinct impact craters with shadowed bowls and illuminated rims.
-  for(let i=0;i<craters.length;i++){
-   const p=project(craters[i][0],craters[i][1],R);if(p.z<.06)continue;
-   const rr=craters[i][2]*R*(.68+p.z*.32);
-   ctx.beginPath();ctx.arc(p.x,p.y,rr,0,Math.PI*2);
-   ctx.fillStyle='rgba(55,29,31,.38)';ctx.fill();
-   ctx.beginPath();ctx.arc(p.x-rr*.08,p.y-rr*.08,rr*.88,Math.PI*1.02,Math.PI*1.9);
-   ctx.strokeStyle='rgba(255,184,130,.42)';ctx.lineWidth=Math.max(.8,rr*.09);ctx.stroke();
-   ctx.beginPath();ctx.arc(p.x+rr*.08,p.y+rr*.12,rr*.7,0,Math.PI*2);
-   ctx.strokeStyle='rgba(42,25,31,.28)';ctx.lineWidth=Math.max(.7,rr*.08);ctx.stroke();
+  for(const crater of craters){
+   const p=project(crater[0],crater[1],R);if(p.z<.06)continue;
+   const rr=crater[2]*R*(.68+p.z*.32);
+   ctx.beginPath();ctx.arc(p.x,p.y,rr,0,Math.PI*2);ctx.fillStyle='rgba(55,29,31,.38)';ctx.fill();
+   ctx.beginPath();ctx.arc(p.x-rr*.08,p.y-rr*.08,rr*.88,Math.PI*1.02,Math.PI*1.9);ctx.strokeStyle='rgba(255,184,130,.42)';ctx.lineWidth=Math.max(.8,rr*.09);ctx.stroke();
+   ctx.beginPath();ctx.arc(p.x+rr*.08,p.y+rr*.12,rr*.7,0,Math.PI*2);ctx.strokeStyle='rgba(42,25,31,.28)';ctx.lineWidth=Math.max(.7,rr*.08);ctx.stroke();
   }
-  // Polar ice hints and terminator shading.
-  const north=project(83,0,R);if(north.z>0){ctx.beginPath();ctx.ellipse(north.x,north.y,R*.19,R*.055,-.1,0,Math.PI*2);ctx.fillStyle='rgba(242,222,197,.45)';ctx.fill();}
-  const south=project(-83,0,R);if(south.z>0){ctx.beginPath();ctx.ellipse(south.x,south.y,R*.17,R*.045,.1,0,Math.PI*2);ctx.fillStyle='rgba(242,222,197,.32)';ctx.fill();}
+  for(const [lat,rx,ry,alpha] of [[83,.19,.055,.45],[-83,.17,.045,.32]]){
+   const p=project(lat,0,R);if(p.z>0){ctx.beginPath();ctx.ellipse(p.x,p.y,R*rx,R*ry,0,0,Math.PI*2);ctx.fillStyle='rgba(242,222,197,'+alpha+')';ctx.fill();}
+  }
   ctx.restore();
-  // Atmospheric limb and highlight.
-  ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.strokeStyle='rgba(255,139,92,.72)';ctx.lineWidth=1.2;ctx.shadowColor='#f05b32';ctx.shadowBlur=22;ctx.stroke();ctx.shadowBlur=0;
-  ctx.beginPath();ctx.arc(-R*.015,-R*.015,R*.985,Math.PI*1.18,Math.PI*1.78);ctx.strokeStyle='rgba(255,205,166,.38)';ctx.lineWidth=2;ctx.stroke();
+  ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.strokeStyle='rgba(255,139,92,.68)';ctx.lineWidth=1.2;ctx.shadowColor='#f05b32';ctx.shadowBlur=mobile.matches?9:15;ctx.stroke();ctx.shadowBlur=0;
+  ctx.beginPath();ctx.arc(-R*.015,-R*.015,R*.985,Math.PI*1.18,Math.PI*1.78);ctx.strokeStyle='rgba(255,205,166,.32)';ctx.lineWidth=2;ctx.stroke();
   ctx.restore();
-  if(!reduced){rotation+=.13;tiltX+=(targetX-tiltX)*.035;tiltY+=(targetY-tiltY)*.035;frame=requestAnimationFrame(draw);}
+  if(!motion.matches){rotation+=mobile.matches?.075:.1;tiltX+=(targetX-tiltX)*.035;tiltY+=(targetY-tiltY)*.035;frame=requestAnimationFrame(draw);}
  }
- draw();
- document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(frame);else if(!reduced)frame=requestAnimationFrame(draw);});
-})();
+ const start=()=>{if(visible&&!document.hidden&&!motion.matches&&!frame){lastFrame=0;frame=requestAnimationFrame(draw);}else if(visible&&!document.hidden&&!frame){draw(performance.now());}};
+ const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;};
+ const visibility=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)start();else stop();},{threshold:.05});
+ visibility.observe(canvas);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start();});
+ motion.addEventListener?.('change',()=>{stop();if(!motion.matches)start();else if(visible)draw(performance.now());});
+ if(motion.matches){visible=true;draw(performance.now());}
+})(); 
 if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
  document.querySelectorAll('.solution-card,.price-card,.proof-card,.calculator-panel,.demo-lab-promo,.about-panel,.app-window,.demo-block').forEach(card=>{
   card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3.2)+'deg) rotateY('+(x*3.2)+'deg) translateY(-3px)';});
