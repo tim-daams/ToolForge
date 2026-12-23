@@ -94,3 +94,40 @@ const observer = new IntersectionObserver(entries => entries.forEach(entry => {
   if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
 }), {threshold:.12});
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* Interactive 3D globe: spherical projection with rotating geographic point fields. */
+(() => {
+ const canvas=document.getElementById('toolforgeGlobe');if(!canvas)return;
+ const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const land=[
+ [[-168,70],[-140,72],[-124,58],[-130,48],[-117,32],[-105,22],[-98,16],[-82,9],[-78,25],[-60,48],[-78,58],[-96,72],[-125,74]],
+ [[-81,12],[-70,8],[-50,-2],[-44,-20],[-54,-55],[-70,-48],[-78,-20]],
+ [[-18,36],[2,38],[30,31],[43,12],[50,-12],[35,-35],[18,-35],[4,-25],[-10,2]],
+ [[-10,36],[-8,58],[15,72],[42,68],[60,55],[42,38],[25,35]],
+ [[35,68],[75,75],[110,70],[150,58],[165,48],[145,35],[125,20],[105,5],[80,8],[60,25],[45,40]],
+ [[112,-11],[154,-10],[153,-40],[132,-45],[114,-30]],[[-52,60],[-30,80],[-42,84],[-60,76]]
+ ];
+ const inside=(x,y,p)=>{let hit=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))hit=!hit;}return hit;};
+ const dots=[];for(let lat=-78;lat<=82;lat+=4)for(let lon=-180;lon<180;lon+=4)if(land.some(poly=>inside(lon,lat,poly)))dots.push({lat,lon,land:true});
+ for(let lat=-80;lat<=80;lat+=9)for(let lon=-180;lon<180;lon+=9)if(!dots.some(p=>p.lat===lat&&p.lon===lon))dots.push({lat,lon,land:false});
+ let w=0,h=0,dpr=1,rotation=0,tiltX=0,tiltY=0,targetX=0,targetY=0,frame=0;
+ const resize=()=>{const r=canvas.getBoundingClientRect();dpr=Math.min(window.devicePixelRatio||1,1.7);w=r.width;h=r.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);};
+ resize();new ResizeObserver(resize).observe(canvas);
+ canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();targetY=((e.clientX-r.left)/r.width-.5)*.24;targetX=((e.clientY-r.top)/r.height-.5)*-.16;},{passive:true});
+ canvas.addEventListener('pointerleave',()=>{targetX=0;targetY=0;},{passive:true});
+ function draw(){if(!w||!h)return;ctx.clearRect(0,0,w,h);const cx=w/2,cy=h/2,R=Math.min(w,h)*.355;
+  const glow=ctx.createRadialGradient(cx-R*.3,cy-R*.4,R*.04,cx,cy,R*1.25);glow.addColorStop(0,'rgba(24,130,255,.13)');glow.addColorStop(.72,'rgba(8,38,78,.10)');glow.addColorStop(1,'rgba(4,12,25,0)');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,R*1.25,0,Math.PI*2);ctx.fill();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(tiltY*.25);ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.strokeStyle='rgba(65,178,255,.5)';ctx.lineWidth=1.2;ctx.shadowColor='#148dff';ctx.shadowBlur=22;ctx.stroke();ctx.shadowBlur=0;
+  for(const p of dots){const lat=p.lat*Math.PI/180,lon=(p.lon+rotation)*Math.PI/180,x=Math.cos(lat)*Math.sin(lon),y=Math.sin(lat),z=Math.cos(lat)*Math.cos(lon),xx=x*Math.cos(tiltY)-z*Math.sin(tiltY),zz=x*Math.sin(tiltY)+z*Math.cos(tiltY),yy=y*Math.cos(tiltX)-zz*Math.sin(tiltX),depth=y*Math.sin(tiltX)+zz*Math.cos(tiltX);if(depth<-.12)continue;const k=.78+depth*.22,px=xx*R*k,py=yy*R*k,alpha=Math.max(.12,Math.min(1,(depth+.18)/1.18));ctx.beginPath();ctx.arc(px,py,(p.land?1.15:.62)*(.55+alpha*.55),0,Math.PI*2);ctx.fillStyle=p.land?'rgba(57,202,255,'+(alpha*.9)+')':'rgba(75,144,195,'+(alpha*.38)+')';ctx.shadowColor=p.land?'#1dbdff':'transparent';ctx.shadowBlur=p.land&&depth>.4?5:0;ctx.fill();}
+  ctx.shadowBlur=0;ctx.beginPath();ctx.ellipse(0,0,R*.98,R*.28,-.12,0,Math.PI*2);ctx.strokeStyle='rgba(48,177,255,.18)';ctx.lineWidth=.7;ctx.stroke();ctx.restore();
+  if(!reduced){rotation+=.13;tiltX+=(targetX-tiltX)*.035;tiltY+=(targetY-tiltY)*.035;}if(!reduced)frame=requestAnimationFrame(draw);
+ }
+ draw();document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(frame);else if(!reduced)frame=requestAnimationFrame(draw);});
+})();
+if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+ document.querySelectorAll('.solution-card,.price-card,.proof-card,.calculator-panel,.demo-lab-promo,.about-panel,.app-window,.demo-block').forEach(card=>{
+  card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3.2)+'deg) rotateY('+(x*3.2)+'deg) translateY(-3px)';});
+  card.addEventListener('pointerleave',()=>{card.style.transform='';});
+ });
+}
