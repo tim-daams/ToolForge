@@ -205,3 +205,24 @@
   .ticker-track{animation-duration:38s}
 }
 @media(prefers-reduced-motion:reduce){.mars-planet:before{animation:none!important}}
+
+
+/* Interactive technology stack */
+.tech-explorer{margin-top:24px}
+.tech-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.tech-tile{position:relative;min-height:91px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:12px;border:1px solid var(--line);border-radius:9px;background:linear-gradient(145deg,#101d2d,#0a1320);color:var(--text);text-align:left;cursor:pointer;transition:border-color .18s,background .18s,transform .18s,box-shadow .18s}
+.tech-tile:hover,.tech-tile:focus-visible,.tech-tile.is-active{border-color:#2d9fe6;background:linear-gradient(145deg,#132b42,#0b1726);box-shadow:0 0 22px #087cff18;outline:none}
+.tech-tile:hover{transform:translateY(-2px)}
+.tech-mark{width:29px;height:29px;display:grid;place-items:center;border-radius:7px;background:#152b40;color:#eaf6ff;font:800 13px 'DM Mono',monospace;letter-spacing:-.8px}
+.mark-html{color:#ff9b69}.mark-css{color:#6ebdff}.mark-js{background:#e8d95b;color:#17191d}.mark-n8n{background:#f36c4b;color:#fff;font-size:10px}.mark-supabase{color:#64e5a0}.mark-vercel{color:#fff}.mark-github{color:#dbe8f6}.mark-api{color:#7edcff;font-size:10px}.mark-ai{color:#d5a5ff}
+.tech-name{font-size:10px;font-weight:800;line-height:1.2}
+.tech-used{position:absolute;top:8px;right:7px;color:#ffad86;font:7px 'DM Mono',monospace;letter-spacing:.5px}
+.tech-detail{margin-top:12px;padding:18px;border:1px solid #2b668b80;border-radius:10px;background:linear-gradient(135deg,#10243a,#0a1422);min-height:151px}
+.tech-detail-top{display:flex;justify-content:space-between;align-items:center;color:#7191ad;font:8px 'DM Mono',monospace;letter-spacing:1px}
+.tech-detail h4{font-size:17px;margin:14px 0 7px;letter-spacing:-.4px}
+.tech-detail p{margin:0;color:#a6b8ca;font-size:11px;line-height:1.75}
+.tech-detail-category{display:inline-block;margin-top:13px;color:#6fd6ff;font:8px 'DM Mono',monospace;letter-spacing:1px}
+.tech-hint{margin:11px 0 0;color:#6f849b;font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.tech-hint span{color:var(--cyan);margin-left:5px}
+@media(max-width:650px){.tech-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.tech-tile{min-height:83px;padding:10px}.tech-detail{min-height:164px;padding:15px}.tech-used{font-size:6px;letter-spacing:0}}
+@media(prefers-reduced-motion:reduce){.tech-tile{transition:none}}
