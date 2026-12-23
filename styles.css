@@ -281,3 +281,7 @@
 .tech-stack-architecture .tech-hint span{color:#71e6ed;margin-left:5px}
 @media(max-width:650px){.tech-stack-architecture{padding:13px 9px 12px;margin-top:19px}.tech-architecture-label{font-size:6.5px;letter-spacing:.45px}.tech-architecture-svg{min-height:205px}.tech-stack-architecture .tech-grid{gap:6px;margin-top:10px}.tech-stack-architecture .tech-tile{padding:7px 8px;font-size:8px}.tech-stack-architecture .tech-detail{min-height:140px;padding:13px}.tech-stack-architecture .tech-detail p{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.tech-architecture-svg .tech-float{animation:none}}
+
+
+/* ToolForge TF emblem branding */
+.site-header .brand-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}.site-header .brand-mark img{width:100%;height:100%;object-fit:contain;display:block}
