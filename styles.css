@@ -54,3 +54,27 @@
 /* Keep the ticker moving even when the OS requests reduced motion. */
 @media(prefers-reduced-motion:reduce){.ticker-track{animation-name:marquee!important;animation-duration:32s!important;animation-iteration-count:infinite!important}}
 @media(max-width:650px){.ticker-track{animation-duration:24s!important}}
+
+/* FirstCrowd conversion improvements */
+.proof-section{padding-top:76px;padding-bottom:82px}
+.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.proof-card{padding:24px;background:linear-gradient(145deg,#101d2d,#0a121f);border:1px solid var(--line);border-radius:10px;min-height:220px}
+.proof-number{font:9px 'DM Mono',monospace;letter-spacing:1px;color:#62bfff}
+.proof-card h3{font-size:17px;margin:22px 0 10px}
+.proof-card p{font-size:11px;line-height:1.85;color:#9aadc2;margin:0 0 20px}
+.proof-outcome{font:8px 'DM Mono',monospace;letter-spacing:.7px;color:#63d5ff}
+.proof-disclaimer{font-size:9px;color:#71869f;margin:16px 0 0}
+.delivery-time{padding-top:12px;border-top:1px solid var(--line);font-size:10px!important;color:#a9c5df!important}
+.delivery-time strong{color:#6dcaff}
+.cost-disclosure{margin-top:24px;padding:20px 22px;background:#0a1522;border:1px solid #294766;border-radius:9px}
+.cost-disclosure strong{font-size:12px;color:#dcecff}
+.cost-disclosure p{font-size:10px;line-height:1.8;color:#8fa4bb;margin:9px 0 0}
+.timeline-note{font-size:10px;line-height:1.8;color:#8fa4bb;margin:20px 0 0}
+.timeline-note strong{color:#d8eaff}
+.about-panel{display:grid;grid-template-columns:110px 1fr;gap:32px;align-items:start;padding:38px;background:linear-gradient(120deg,#10243a,#0b1523);border:1px solid #285577;border-radius:12px}
+.about-mark{width:82px;height:82px;display:grid;place-items:center;border:1px solid #288dcc;background:#0b2942;border-radius:18px;color:#70d8ff;font:700 24px 'DM Mono',monospace;box-shadow:0 0 35px #087cff20}
+.about-copy h2{font-size:clamp(30px,4vw,44px);line-height:1.12;letter-spacing:-2px;margin:17px 0}
+.about-copy p{max-width:760px;color:#9aadc2;font-size:12px;line-height:1.9;margin:12px 0}
+.about-copy p strong{color:#eaf5ff}
+.form-honeypot{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:800px){.proof-grid{grid-template-columns:1fr}.proof-card{min-height:0}.about-panel{grid-template-columns:1fr;gap:20px;padding:25px}}
