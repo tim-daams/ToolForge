@@ -90,6 +90,7 @@
     "FREE PREVIEW":"GRATIS PREVIEW",
     "See what you’re getting before you pay.":"Bekijk wat je krijgt voordat je betaalt.",
     "We create a tailored preview of your proposed tool. Review the design and key flow at no cost. You only pay after you approve the preview and the final fixed quote.":"We maken gratis een preview op maat van de voorgestelde tool. Bekijk eerst het ontwerp en de belangrijkste stappen. Je betaalt pas nadat je de preview en de definitieve vaste offerte hebt goedgekeurd.",
+    "The prices below cover the listed package scope. If your project needs anything beyond it, I’ll outline the extra scope and fixed price after the free scoping call and preview — before you commit.":"De prijzen hieronder gelden voor de genoemde pakketten. Vraagt je project om extra onderdelen, dan bespreek ik de aanvullende opdracht en vaste prijs na de gratis intake en preview — voordat je ergens aan vastzit.",
     "Free preview":"Gratis preview",
     "I prepare a tailored preview of the proposed solution. You can review the design and key flow at no cost.":"Ik maak gratis een preview op maat van de voorgestelde oplossing. Je kunt eerst het ontwerp en de belangrijkste stappen beoordelen.",
     "Approve & pay":"Goedkeuren en betalen",
