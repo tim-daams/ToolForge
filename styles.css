@@ -85,3 +85,26 @@
 
 /* Preview-first pricing reassurance */
 .preview-assurance{display:flex;align-items:center;gap:22px;margin:0 0 22px;padding:22px 25px;border:1px solid #287bdc66;border-radius:10px;background:linear-gradient(105deg,#10243a,#0d1928)}.preview-assurance-mark{flex:0 0 auto;padding:9px 12px;border:1px solid #2b9ee777;border-radius:6px;color:#67d7ff;font:10px 'DM Mono',monospace;letter-spacing:1px}.preview-assurance strong{display:block;font-size:15px;color:#edf5ff}.preview-assurance p{margin:7px 0 0;color:#9aadc2;font-size:11px;line-height:1.75;max-width:760px}@media(max-width:650px){.preview-assurance{align-items:flex-start;flex-direction:column;gap:12px;padding:19px}}
+
+/* ToolForge 3D motion system */
+.hero-visual{perspective:1200px;isolation:isolate;min-height:520px;display:grid;place-items:center;overflow:visible}
+.globe-stage{position:relative;width:min(100%,520px);aspect-ratio:1;display:grid;place-items:center;transform-style:preserve-3d;filter:drop-shadow(0 28px 65px #001c3d66)}
+.globe-aura{position:absolute;inset:13%;border-radius:50%;background:radial-gradient(circle,#087dff26 0%,#087dff0b 44%,transparent 72%);filter:blur(20px);animation:globeAura 7s ease-in-out infinite alternate}
+.globe-canvas{position:relative;z-index:2;width:100%;height:100%;display:block;transform:translateZ(28px)}
+.globe-orbit{position:absolute;z-index:1;left:8%;top:22%;width:84%;height:56%;border:1px solid #35caff35;border-radius:50%;pointer-events:none;transform:rotate(-25deg) rotateX(68deg);box-shadow:0 0 22px #138cff12,inset 0 0 20px #138cff0b}
+.globe-orbit-a{animation:orbitSpin 18s linear infinite}.globe-orbit-b{left:1%;top:34%;width:98%;height:35%;border-color:#168cff38;transform:rotate(34deg) rotateX(70deg);animation:orbitSpinReverse 24s linear infinite}
+.globe-orbit-c{left:18%;top:8%;width:64%;height:84%;border-color:#31d8ff22;transform:rotate(62deg) rotateY(68deg)}
+.globe-tag{position:absolute;z-index:4;display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid #2b79a966;border-radius:7px;background:#091523d9;backdrop-filter:blur(14px);box-shadow:0 12px 35px #0005;color:#b8d5ed;font:9px 'DM Mono',monospace;letter-spacing:1px;white-space:nowrap;animation:tagFloat 5s ease-in-out infinite}
+.globe-tag-top{right:1%;top:20%}.globe-tag-bottom{left:1%;bottom:18%;animation-delay:-2.3s}.globe-tag-bottom b{color:#39caff;font-size:13px}.globe-tag-dot{width:7px;height:7px;border-radius:50%;background:#32d9ff;box-shadow:0 0 12px #32d9ff;animation:tagPulse 1.8s infinite}
+.globe-scan{position:absolute;z-index:3;inset:12%;border-radius:50%;background:linear-gradient(115deg,transparent 42%,#31d8ff12 50%,transparent 58%);mix-blend-mode:screen;pointer-events:none;animation:globeScan 8s linear infinite}
+.hero-visual .float-chip{z-index:5;transform:translateZ(65px);box-shadow:0 18px 45px #0008,0 0 22px #087cff12;backdrop-filter:blur(16px);transition:transform .35s ease,border-color .35s ease}
+.hero-visual .chip-a{right:-2%;top:9%}.hero-visual .chip-b{left:-2%;bottom:8%}.hero-visual .visual-grid{opacity:.24;transform:translateZ(-35px)}
+@keyframes globeAura{to{transform:scale(1.12);opacity:.72}}@keyframes orbitSpin{to{transform:rotate(335deg) rotateX(68deg)}}@keyframes orbitSpinReverse{to{transform:rotate(-326deg) rotateX(70deg)}}@keyframes tagFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}@keyframes tagPulse{50%{opacity:.45;box-shadow:0 0 3px #32d9ff}}@keyframes globeScan{to{transform:rotate(360deg)}}
+.solution-card,.price-card,.proof-card,.process-step,.calculator-panel,.demo-lab-promo,.about-panel,.contact-form{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s ease,box-shadow .35s ease}
+.solution-card:hover,.price-card:hover,.proof-card:hover{border-color:#248ed0a8;box-shadow:0 24px 60px #0006,0 0 28px #087cff14}
+.solution-card .service-icon{transition:transform .35s ease,text-shadow .35s ease}.solution-card:hover .service-icon{transform:translateZ(24px) rotateY(-12deg) scale(1.12);text-shadow:0 0 22px #31caff88}
+.button{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}.button:hover{transform:translateY(-3px);box-shadow:0 12px 30px #087cff33}
+.site-header{backdrop-filter:blur(18px);background:#070b14d9}.ambient{will-change:transform;filter:blur(80px)}.ticker{mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}.reveal{will-change:transform,opacity}
+@media(max-width:850px){.hero-visual{min-height:430px}.globe-stage{width:min(100%,450px)}}
+@media(max-width:650px){.hero-visual{min-height:370px;height:390px;overflow:visible;transform:none}.globe-stage{width:min(112%,420px);margin:auto}.globe-tag{font-size:7px;padding:8px 9px}.globe-tag-top{right:-1%;top:17%}.globe-tag-bottom{left:-1%;bottom:16%}.hero-visual .chip-a{right:-1%;top:4%}.hero-visual .chip-b{left:-1%;bottom:3%}}
+@media(prefers-reduced-motion:reduce){.globe-aura,.globe-orbit-a,.globe-orbit-b,.globe-tag,.globe-tag-dot,.globe-scan{animation:none!important}.solution-card,.price-card,.proof-card,.process-step,.calculator-panel,.demo-lab-promo,.about-panel,.contact-form,.button{transition:none!important}}
