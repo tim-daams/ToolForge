@@ -78,3 +78,7 @@ using (user_id = auth.uid());
 -- Customer portal access:
 -- Signed-in customers can create enquiries linked to their own auth user ID
 -- and read only those enquiries. They cannot change status or read other customers.
+
+
+-- Refresh the PostgREST schema cache after applying database changes.
+notify pgrst, 'reload schema';
