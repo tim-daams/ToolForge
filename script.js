@@ -60,8 +60,9 @@ form?.addEventListener('submit', async event => {
   submit.disabled = true;
   submit.textContent = document.documentElement.lang === 'nl' ? 'Versturen…' : 'Sending…';
   try {
+    const { data: { user } } = await supabaseClient.auth.getUser();
     const { error } = await supabaseClient.from('leads').insert({
-      name, email, project, message, status: 'new'
+      name, email, project, message, status: 'new', user_id: user?.id || null
     });
     if (error) throw error;
     form.reset();
