@@ -73,6 +73,17 @@
     'Send project enquiry':'Verstuur projectaanvraag','The enquiry form is being connected. Until the secure form endpoint is configured, your enquiry will be copied so you can send it yourself. Nothing is silently discarded.':'Het aanvraagformulier wordt gekoppeld. Totdat het formulierendpoint is ingesteld, wordt je aanvraag gekopieerd zodat je deze zelf kunt versturen. Je bericht raakt niet ongemerkt kwijt.',
     'Formspree is not connected yet. Your enquiry was copied so you can send it yourself.':'Formspree is nog niet gekoppeld. Je aanvraag is gekopieerd zodat je deze zelf kunt versturen.'
   });
+  Object.assign(translations, {
+    '1–2 weeks':'1–2 weken','2–3 weeks':'2–3 weken','Agreed after scoping':'Na de intake afgesproken',
+    'Hosting, domain registration, integrations and ongoing maintenance are separate unless listed in your fixed quote. Provider, plan and recurring fees are agreed before launch.':'Hosting, domeinregistratie, koppelingen en doorlopend onderhoud zijn apart, tenzij ze in je vaste offerte staan. Aanbieder, pakket en terugkerende kosten spreken we vóór livegang af.',
+    'Starter projects typically take 1–2 weeks and Pro projects 2–3 weeks. Custom timelines are agreed after the free scoping call.':'Starter-projecten duren doorgaans 1–2 weken en Pro-projecten 2–3 weken. De planning voor maatwerk spreken we af na het gratis intakegesprek.',
+    'The enquiry form is being connected. Until the secure form endpoint is configured, your enquiry will be copied so you can send it yourself. Nothing is silently discarded.':'Het aanvraagformulier wordt gekoppeld. Totdat het beveiligde formulierendpoint is ingesteld, wordt je aanvraag gekopieerd zodat je deze zelf kunt versturen. Je bericht raakt niet ongemerkt kwijt.',
+    'Formspree is not connected yet. Your enquiry was copied so you can send it yourself.':'Formspree is nog niet gekoppeld. Je aanvraag is gekopieerd zodat je deze zelf kunt versturen.',
+    'Formspree is not connected yet. Clipboard access was blocked; please copy your enquiry manually.':'Formspree is nog niet gekoppeld. Toegang tot het klembord is geblokkeerd; kopieer je aanvraag handmatig.',
+    'Formspree is not connected yet and clipboard access is unavailable. Please copy your enquiry manually.':'Formspree is nog niet gekoppeld en het klembord is niet beschikbaar. Kopieer je aanvraag handmatig.',
+    'Thanks — your enquiry has been sent. I will get back to you soon.':'Bedankt — je aanvraag is verstuurd. Ik neem zo snel mogelijk contact met je op.',
+    'Your enquiry could not be sent. Please try again or copy your details and contact ToolForge directly.':'Je aanvraag kon niet worden verstuurd. Probeer het opnieuw of kopieer je gegevens en neem rechtstreeks contact op met ToolForge.'
+  });
   if (!nl) return;
   document.documentElement.lang = 'nl';
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
