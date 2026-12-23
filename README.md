@@ -21,7 +21,7 @@ A static HTML, CSS and JavaScript website for ToolForge. No framework or build s
 ## Important
 - Pricing is displayed in euros and is indicative starting pricing.
 - The Demo Lab contains fictional concept demonstrations. They do not create real bookings, process payments or represent client work.
-- The contact form currently prepares and copies an enquiry to the visitor's clipboard. It does **not** send or store submissions. Connect a real form endpoint or provide a verified contact address before relying on it to receive leads.
+- The contact form supports a Formspree endpoint via `FORMSPREE_ENDPOINT` in `script.js`. Until a real endpoint is configured, it copies the enquiry to the visitor's clipboard and clearly says that it has not been submitted. Do not treat it as a live lead form until the endpoint has been added and tested.
 - Hosting, integrations, payment fees and ongoing maintenance are not included by default; confirm these per project.
 
 ## Main files
