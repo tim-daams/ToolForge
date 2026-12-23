@@ -71,16 +71,18 @@ form?.addEventListener('submit', async event => {
       : 'Thanks! Your enquiry has been received securely. I will be in touch.';
     submit.textContent = document.documentElement.lang === 'nl' ? 'Verzonden ✓' : 'Sent ✓';
   } catch (error) {
+    console.error('ToolForge enquiry save failed:', error);
     const enquiry = `ToolForge enquiry\\nName: ${name}\\nEmail: ${email}\\nProject: ${project}\\n\\n${message}`;
+    const detail = error?.message ? ` Technische fout: ${error.message}` : '';
     try {
       await navigator.clipboard.writeText(enquiry);
       note.textContent = document.documentElement.lang === 'nl'
-        ? 'Opslaan is niet gelukt. Je aanvraag is naar je klembord gekopieerd; verstuur deze handmatig.'
-        : 'Saving failed. Your enquiry was copied to your clipboard; please send it manually.';
+        ? `Opslaan is niet gelukt. Je aanvraag is naar je klembord gekopieerd; verstuur deze handmatig.${detail}`
+        : `Saving failed. Your enquiry was copied to your clipboard; please send it manually.${detail}`;
     } catch {
       note.textContent = document.documentElement.lang === 'nl'
-        ? 'Opslaan is niet gelukt. Probeer het later opnieuw of neem rechtstreeks contact op.'
-        : 'Saving failed. Please try again later or contact ToolForge directly.';
+        ? `Opslaan is niet gelukt. Probeer het later opnieuw of neem rechtstreeks contact op.${detail}`
+        : `Saving failed. Please try again later or contact ToolForge directly.${detail}`;
     }
     submit.disabled = false;
     submit.textContent = document.documentElement.lang === 'nl' ? 'Opnieuw proberen' : 'Try again';
