@@ -108,3 +108,8 @@
 @media(max-width:850px){.hero-visual{min-height:430px}.globe-stage{width:min(100%,450px)}}
 @media(max-width:650px){.hero-visual{min-height:370px;height:390px;overflow:visible;transform:none}.globe-stage{width:min(112%,420px);margin:auto}.globe-tag{font-size:7px;padding:8px 9px}.globe-tag-top{right:-1%;top:17%}.globe-tag-bottom{left:-1%;bottom:16%}.hero-visual .chip-a{right:-1%;top:4%}.hero-visual .chip-b{left:-1%;bottom:3%}}
 @media(prefers-reduced-motion:reduce){.globe-aura,.globe-orbit-a,.globe-orbit-b,.globe-tag,.globe-tag-dot,.globe-scan{animation:none!important}.solution-card,.price-card,.proof-card,.process-step,.calculator-panel,.demo-lab-promo,.about-panel,.contact-form,.button{transition:none!important}}
+
+/* Mars surface palette for the hero globe */
+.globe-aura{background:radial-gradient(circle,#e85d362b 0%,#b83c2412 48%,transparent 73%)}
+.globe-orbit{border-color:#35caff35}
+.globe-tag-dot{background:#ff9367;box-shadow:0 0 12px #ff744d}
