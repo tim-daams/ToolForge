@@ -33,9 +33,11 @@ document.querySelectorAll('[data-package]').forEach(link => link.addEventListene
   if (message) message.value = `I'm interested in the ${packageName} package. `;
 }));
 
-// Add your Formspree form endpoint here (format: https://formspree.io/f/xxxxxx).
-// Until configured, submissions are copied locally and are not sent to ToolForge.
-const FORMSPREE_ENDPOINT = '';
+// Supabase public client configuration. The publishable key is designed for browser use;
+// access is restricted by the Row Level Security policies in supabase/setup.sql.
+const SUPABASE_URL = 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
+const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const form = document.getElementById('contactForm');
 form?.addEventListener('submit', async event => {
@@ -45,40 +47,42 @@ form?.addEventListener('submit', async event => {
   const submit = form.querySelector('[type="submit"]');
   if (String(data.get('_gotcha') || '').trim()) return;
 
-  if (FORMSPREE_ENDPOINT.startsWith('https://formspree.io/f/')) {
-    submit.disabled = true;
-    submit.textContent = 'Sending…';
-    try {
-      const response = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' }
-      });
-      if (!response.ok) throw new Error('Form submission failed');
-      form.reset();
-      note.textContent = 'Thanks — your enquiry has been sent. I will get back to you soon.';
-      submit.textContent = 'Enquiry sent';
-    } catch (error) {
-      note.textContent = 'Your enquiry could not be sent. Please try again or copy your details and contact ToolForge directly.';
-      submit.disabled = false;
-      submit.textContent = 'Try again';
-    }
-    return;
-  }
-
   const name = String(data.get('name') || '').trim();
   const email = String(data.get('email') || '').trim();
   const project = String(data.get('project') || '').trim();
   const message = String(data.get('message') || '').trim();
-  const enquiry = `Hi ToolForge,\n\nMy name is ${name}.\nEmail: ${email}\nProject: ${project}\n\n${message || 'I would like to discuss a project.'}`;
-  if (navigator.clipboard?.writeText) {
-    navigator.clipboard.writeText(enquiry).then(() => {
-      note.textContent = 'Formspree is not connected yet. Your enquiry was copied so you can send it yourself.';
-    }).catch(() => {
-      note.textContent = 'Formspree is not connected yet. Clipboard access was blocked; please copy your enquiry manually.';
+
+  if (!supabaseClient) {
+    note.textContent = 'The enquiry service is temporarily unavailable. Please try again later.';
+    return;
+  }
+
+  submit.disabled = true;
+  submit.textContent = document.documentElement.lang === 'nl' ? 'Versturen…' : 'Sending…';
+  try {
+    const { error } = await supabaseClient.from('leads').insert({
+      name, email, project, message, status: 'new'
     });
-  } else {
-    note.textContent = 'Formspree is not connected yet and clipboard access is unavailable. Please copy your enquiry manually.';
+    if (error) throw error;
+    form.reset();
+    note.textContent = document.documentElement.lang === 'nl'
+      ? 'Bedankt! Je aanvraag is veilig ontvangen. Ik neem contact met je op.'
+      : 'Thanks! Your enquiry has been received securely. I will be in touch.';
+    submit.textContent = document.documentElement.lang === 'nl' ? 'Verzonden ✓' : 'Sent ✓';
+  } catch (error) {
+    const enquiry = `ToolForge enquiry\\nName: ${name}\\nEmail: ${email}\\nProject: ${project}\\n\\n${message}`;
+    try {
+      await navigator.clipboard.writeText(enquiry);
+      note.textContent = document.documentElement.lang === 'nl'
+        ? 'Opslaan is niet gelukt. Je aanvraag is naar je klembord gekopieerd; verstuur deze handmatig.'
+        : 'Saving failed. Your enquiry was copied to your clipboard; please send it manually.';
+    } catch {
+      note.textContent = document.documentElement.lang === 'nl'
+        ? 'Opslaan is niet gelukt. Probeer het later opnieuw of neem rechtstreeks contact op.'
+        : 'Saving failed. Please try again later or contact ToolForge directly.';
+    }
+    submit.disabled = false;
+    submit.textContent = document.documentElement.lang === 'nl' ? 'Opnieuw proberen' : 'Try again';
   }
 });
 
