@@ -121,12 +121,12 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   ctx.save();ctx.translate(cx,cy);ctx.rotate(tiltY*.25);ctx.beginPath();ctx.arc(0,0,R,0,Math.PI*2);ctx.strokeStyle='rgba(65,178,255,.5)';ctx.lineWidth=1.2;ctx.shadowColor='#148dff';ctx.shadowBlur=22;ctx.stroke();ctx.shadowBlur=0;
   for(const p of dots){const lat=p.lat*Math.PI/180,lon=(p.lon+rotation)*Math.PI/180,x=Math.cos(lat)*Math.sin(lon),y=Math.sin(lat),z=Math.cos(lat)*Math.cos(lon),xx=x*Math.cos(tiltY)-z*Math.sin(tiltY),zz=x*Math.sin(tiltY)+z*Math.cos(tiltY),yy=y*Math.cos(tiltX)-zz*Math.sin(tiltX),depth=y*Math.sin(tiltX)+zz*Math.cos(tiltX);if(depth<-.12)continue;const k=.78+depth*.22,px=xx*R*k,py=yy*R*k,alpha=Math.max(.12,Math.min(1,(depth+.18)/1.18));ctx.beginPath();ctx.arc(px,py,(p.land?1.15:.62)*(.55+alpha*.55),0,Math.PI*2);ctx.fillStyle=p.land?'rgba(57,202,255,'+(alpha*.9)+')':'rgba(75,144,195,'+(alpha*.38)+')';ctx.shadowColor=p.land?'#1dbdff':'transparent';ctx.shadowBlur=p.land&&depth>.4?5:0;ctx.fill();}
   ctx.shadowBlur=0;ctx.beginPath();ctx.ellipse(0,0,R*.98,R*.28,-.12,0,Math.PI*2);ctx.strokeStyle='rgba(48,177,255,.18)';ctx.lineWidth=.7;ctx.stroke();ctx.restore();
-  if(!reduced){rotation+=.13;tiltX+=(targetX-tiltX)*.035;tiltY+=(targetY-tiltY)*.035;}frame=requestAnimationFrame(draw);
+  if(!reduced){rotation+=.13;tiltX+=(targetX-tiltX)*.035;tiltY+=(targetY-tiltY)*.035;}if(!reduced)frame=requestAnimationFrame(draw);
  }
- frame=requestAnimationFrame(draw);document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(frame);else if(!reduced)frame=requestAnimationFrame(draw);});
+ draw();document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(frame);else if(!reduced)frame=requestAnimationFrame(draw);});
 })();
 if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
- document.querySelectorAll('.solution-card,.price-card,.proof-card,.calculator-panel,.demo-lab-promo,.about-panel').forEach(card=>{
+ document.querySelectorAll('.solution-card,.price-card,.proof-card,.calculator-panel,.demo-lab-promo,.about-panel,.app-window,.demo-block').forEach(card=>{
   card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateX('+(-y*3.2)+'deg) rotateY('+(x*3.2)+'deg) translateY(-3px)';});
   card.addEventListener('pointerleave',()=>{card.style.transform='';});
  });
