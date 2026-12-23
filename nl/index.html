@@ -116,19 +116,90 @@
         <div class="mars-panel reveal"><div class="mars-label"><span class="status-pulse"></span> TOOLFORGE / MARSNETWERK</div>
           <div class="mars-scene" aria-label="Gestileerde draaiende planeet Mars"><div class="mars-orbit mars-orbit-one"></div><div class="mars-orbit mars-orbit-two"></div><div class="mars-planet"><i class="mars-crater crater-one"></i><i class="mars-crater crater-two"></i><i class="mars-crater crater-three"></i><i class="mars-crater crater-four"></i><i class="mars-terminator"></i></div>
             
-<svg class="mars-flight-system" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+
+<svg class="mars-flight-system" viewBox="0 0 1000 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
  <defs>
-  <path id="flight-web" d="M150 250 C150 105 310 45 500 45 C690 45 850 105 850 250 C850 395 690 455 500 455 C310 455 150 395 150 250"/>
-  <path id="flight-apps" d="M230 75 C410 5 720 60 800 205 C880 350 680 460 480 425 C280 390 120 230 230 75"/>
-  <path id="flight-ai" d="M140 175 C280 25 630 25 820 180 C920 320 650 470 420 410 C190 350 40 270 140 175"/>
-  <path id="flight-mobile" d="M180 330 C250 470 560 480 760 340 C940 210 760 35 530 70 C300 105 90 200 180 330"/>
+  <linearGradient id="ship-hull" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#f0fbff"/><stop offset=".35" stop-color="#8ec8e8"/><stop offset=".72" stop-color="#397aa8"/><stop offset="1" stop-color="#173c60"/></linearGradient>
+  <linearGradient id="ship-wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#75d9f3"/><stop offset="1" stop-color="#24517f"/></linearGradient>
+  <linearGradient id="engine-flare" x1="1" y1="0" x2="0" y2="0"><stop stop-color="#fff"/><stop offset=".35" stop-color="#77eaff"/><stop offset="1" stop-color="#3d7cff" stop-opacity="0"/></linearGradient>
+  <filter id="ship-glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <path id="route-web" d="M35 360 C165 430 235 390 300 280 S470 75 610 105 S815 185 965 105"/>
+  <path id="route-apps" d="M35 125 C175 35 270 70 355 185 S520 405 665 385 S850 300 965 385"/>
+  <path id="route-ai" d="M35 245 C165 145 250 85 365 115 S560 245 675 205 S850 65 965 95"/>
+  <path id="route-mobile" d="M35 435 C180 355 270 425 390 365 S590 175 710 225 S850 350 965 265"/>
  </defs>
- <use href="#flight-web" class="flight-trail trail-web"/><use href="#flight-apps" class="flight-trail trail-apps"/><use href="#flight-ai" class="flight-trail trail-ai"/><use href="#flight-mobile" class="flight-trail trail-mobile"/>
- <a href="#service-web" class="mars-flight" aria-label="Webdiensten"><g><path class="ship-body" d="M0 -9 L15 0 L0 9 L4 0 Z"/><path class="ship-wing" d="M-1 -5 L-9 -10 L-6 -1 Z M-1 5 L-9 10 L-6 1 Z"/><circle class="ship-light" cx="4" cy="0" r="2"/><rect class="flight-label" x="17" y="-13" width="82" height="26" rx="7"/><text class="flight-text" x="58" y="4">WEB</text></g><animateMotion dur="25s" begin="-4s" repeatCount="indefinite" rotate="0"><mpath href="#flight-web"/></animateMotion></a>
- <a href="#service-apps" class="mars-flight" aria-label="Applicatiediensten"><g><path class="ship-body" d="M0 -9 L15 0 L0 9 L4 0 Z"/><path class="ship-wing" d="M-1 -5 L-9 -10 L-6 -1 Z M-1 5 L-9 10 L-6 1 Z"/><circle class="ship-light" cx="4" cy="0" r="2"/><rect class="flight-label" x="17" y="-13" width="82" height="26" rx="7"/><text class="flight-text" x="58" y="4">APPS</text></g><animateMotion dur="31s" begin="-13s" repeatCount="indefinite" rotate="0"><mpath href="#flight-apps"/></animateMotion></a>
- <a href="#service-ai" class="mars-flight" aria-label="AI- en automatiseringsdiensten"><g><path class="ship-body" d="M0 -9 L15 0 L0 9 L4 0 Z"/><path class="ship-wing" d="M-1 -5 L-9 -10 L-6 -1 Z M-1 5 L-9 10 L-6 1 Z"/><circle class="ship-light" cx="4" cy="0" r="2"/><rect class="flight-label" x="17" y="-13" width="82" height="26" rx="7"/><text class="flight-text" x="58" y="4">AI</text></g><animateMotion dur="28s" begin="-19s" repeatCount="indefinite" rotate="0"><mpath href="#flight-ai"/></animateMotion></a>
- <a href="#service-mobile" class="mars-flight" aria-label="Mobiele appdiensten"><g><path class="ship-body" d="M0 -9 L15 0 L0 9 L4 0 Z"/><path class="ship-wing" d="M-1 -5 L-9 -10 L-6 -1 Z M-1 5 L-9 10 L-6 1 Z"/><circle class="ship-light" cx="4" cy="0" r="2"/><rect class="flight-label" x="17" y="-13" width="82" height="26" rx="7"/><text class="flight-text" x="58" y="4">MOBIEL</text></g><animateMotion dur="34s" begin="-8s" repeatCount="indefinite" rotate="0"><mpath href="#flight-mobile"/></animateMotion></a>
+ <path class="flight-trail trail-web" d="M35 360 C165 430 235 390 300 280 S470 75 610 105 S815 185 965 105"/>
+ <path class="flight-trail trail-apps" d="M35 125 C175 35 270 70 355 185 S520 405 665 385 S850 300 965 385"/>
+ <path class="flight-trail trail-ai" d="M35 245 C165 145 250 85 365 115 S560 245 675 205 S850 65 965 95"/>
+ <path class="flight-trail trail-mobile" d="M35 435 C180 355 270 425 390 365 S590 175 710 225 S850 350 965 265"/>
+ <g class="route-markers"><circle cx="35" cy="360" r="5"/><circle cx="965" cy="105" r="5"/><circle cx="35" cy="125" r="5"/><circle cx="965" cy="385" r="5"/><circle cx="35" cy="245" r="5"/><circle cx="965" cy="95" r="5"/><circle cx="35" cy="435" r="5"/><circle cx="965" cy="265" r="5"/></g>
+ 
+ <a href="#service-web" class="mars-flight mars-flight-web" aria-label="Webdiensten">
+  <g class="ship-art">
+   <path class="engine-plume" d="M-25 -3 Q-43 0 -25 3Z"/>
+   <path class="ship-wing ship-wing-top" d="M-13 -5 L-23 -17 L2 -9 L10 -5Z"/>
+   <path class="ship-wing ship-wing-bottom" d="M-13 5 L-23 17 L2 9 L10 5Z"/>
+   <path class="ship-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
+   <path class="ship-cargo" d="M-8 -5 L5 -5 L10 0 L5 5 L-8 5Z"/>
+   <path class="ship-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/>
+   <path class="ship-fin" d="M-17 -6 L-24 -11 L-22 -4Z M-17 6 L-24 11 L-22 4Z"/>
+   <circle class="ship-engine" cx="-22" cy="0" r="2.5"/>
+   <rect class="flight-label" x="33" y="-13" width="72" height="26" rx="7"/>
+   <text class="flight-text" x="69" y="4">WEB</text>
+  </g>
+  <animateMotion dur="18s" begin="-5s" repeatCount="indefinite" rotate="auto" calcMode="paced"><mpath href="#route-web"/></animateMotion>
+  <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.82;0.94;1" dur="18s" begin="-5s" repeatCount="indefinite"/>
+ </a>
+ <a href="#service-apps" class="mars-flight mars-flight-apps" aria-label="Applicatiediensten">
+  <g class="ship-art">
+   <path class="engine-plume" d="M-25 -3 Q-43 0 -25 3Z"/>
+   <path class="ship-wing ship-wing-top" d="M-13 -5 L-23 -17 L2 -9 L10 -5Z"/>
+   <path class="ship-wing ship-wing-bottom" d="M-13 5 L-23 17 L2 9 L10 5Z"/>
+   <path class="ship-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
+   <path class="ship-cargo" d="M-8 -5 L5 -5 L10 0 L5 5 L-8 5Z"/>
+   <path class="ship-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/>
+   <path class="ship-fin" d="M-17 -6 L-24 -11 L-22 -4Z M-17 6 L-24 11 L-22 4Z"/>
+   <circle class="ship-engine" cx="-22" cy="0" r="2.5"/>
+   <rect class="flight-label" x="33" y="-13" width="78" height="26" rx="7"/>
+   <text class="flight-text" x="72" y="4">APPS</text>
+  </g>
+  <animateMotion dur="22s" begin="-12s" repeatCount="indefinite" rotate="auto" calcMode="paced"><mpath href="#route-apps"/></animateMotion>
+  <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.82;0.94;1" dur="22s" begin="-12s" repeatCount="indefinite"/>
+ </a>
+ <a href="#service-ai" class="mars-flight mars-flight-ai" aria-label="AI- en automatiseringsdiensten">
+  <g class="ship-art">
+   <path class="engine-plume" d="M-25 -3 Q-43 0 -25 3Z"/>
+   <path class="ship-wing ship-wing-top" d="M-13 -5 L-23 -17 L2 -9 L10 -5Z"/>
+   <path class="ship-wing ship-wing-bottom" d="M-13 5 L-23 17 L2 9 L10 5Z"/>
+   <path class="ship-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
+   <path class="ship-cargo" d="M-8 -5 L5 -5 L10 0 L5 5 L-8 5Z"/>
+   <path class="ship-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/>
+   <path class="ship-fin" d="M-17 -6 L-24 -11 L-22 -4Z M-17 6 L-24 11 L-22 4Z"/>
+   <circle class="ship-engine" cx="-22" cy="0" r="2.5"/>
+   <rect class="flight-label" x="33" y="-13" width="58" height="26" rx="7"/>
+   <text class="flight-text" x="62" y="4">AI</text>
+  </g>
+  <animateMotion dur="20s" begin="-16s" repeatCount="indefinite" rotate="auto" calcMode="paced"><mpath href="#route-ai"/></animateMotion>
+  <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.82;0.94;1" dur="20s" begin="-16s" repeatCount="indefinite"/>
+ </a>
+ <a href="#service-mobile" class="mars-flight mars-flight-mobile" aria-label="Mobiele appdiensten">
+  <g class="ship-art">
+   <path class="engine-plume" d="M-25 -3 Q-43 0 -25 3Z"/>
+   <path class="ship-wing ship-wing-top" d="M-13 -5 L-23 -17 L2 -9 L10 -5Z"/>
+   <path class="ship-wing ship-wing-bottom" d="M-13 5 L-23 17 L2 9 L10 5Z"/>
+   <path class="ship-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
+   <path class="ship-cargo" d="M-8 -5 L5 -5 L10 0 L5 5 L-8 5Z"/>
+   <path class="ship-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/>
+   <path class="ship-fin" d="M-17 -6 L-24 -11 L-22 -4Z M-17 6 L-24 11 L-22 4Z"/>
+   <circle class="ship-engine" cx="-22" cy="0" r="2.5"/>
+   <rect class="flight-label" x="33" y="-13" width="92" height="26" rx="7"/>
+   <text class="flight-text" x="79" y="4">MOBILE</text>
+  </g>
+  <animateMotion dur="24s" begin="-8s" repeatCount="indefinite" rotate="auto" calcMode="paced"><mpath href="#route-mobile"/></animateMotion>
+  <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.06;0.82;0.94;1" dur="24s" begin="-8s" repeatCount="indefinite"/>
+ </a>
 </svg>
+<nav class="mars-static-nav" aria-label="ToolForge services"><a href="#service-web">01 / WEB</a><a href="#service-apps">02 / APPS</a><a href="#service-ai">03 / AI</a><a href="#service-mobile">04 / MOBILE</a></nav>
 <nav class="mars-static-nav" aria-label="ToolForge services"><a href="#service-web">01 / WEB</a><a href="#service-apps">02 / APPS</a><a href="#service-ai">03 / AI</a><a href="#service-mobile">04 / MOBIEL</a></nav></div>
           <div class="mars-caption"><span>FIG. 01 — HET TOOLFORGE-UNIVERSUM</span><span>SCROLL OM TE ONTDEKKEN ↓</span></div></div>
         <div class="stack-panel reveal"><div class="eyebrow">DE TECHNOLOGIE</div><h3>De juiste tools<br><span class="gradient-text">voor de juiste klus.</span></h3><p>We kiezen per project een praktische technologieset, met aandacht voor prestaties, onderhoudbaarheid en jouw bedrijfsdoelen.</p>
