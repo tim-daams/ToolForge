@@ -43,6 +43,22 @@
         <article class="stat-card"><span>NEW</span><strong id="newCount">0</strong><small>Need your attention</small></article>
         <article class="stat-card"><span>TOTAL</span><strong id="totalCount">0</strong><small>All enquiries</small></article>
       </div>
+      <section class="analytics-panel" aria-labelledby="analyticsTitle">
+        <div class="analytics-heading"><div><div class="eyebrow">TRAFFIC / PERFORMANCE</div><h2 id="analyticsTitle">Website analytics</h2><p>Privacy-friendly traffic and conversion insights. No visitor profiles or IP addresses are stored.</p></div><div class="analytics-controls"><select id="analyticsRange" aria-label="Analytics period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><button class="quiet-button" id="analyticsRefresh">Refresh</button></div></div>
+        <p class="notice" id="analyticsNotice" role="status">Analytics will appear after the database setup is complete.</p>
+        <div class="analytics-stats">
+          <article class="stat-card"><span>PAGE VIEWS</span><strong id="pageViews">—</strong><small>Total page loads</small></article>
+          <article class="stat-card"><span>CONTACT CLICKS</span><strong id="contactClicks">—</strong><small>Contact calls to action</small></article>
+          <article class="stat-card"><span>FORM SUBMITS</span><strong id="formSubmits">—</strong><small>Successfully sent forms</small></article>
+          <article class="stat-card"><span>NEW ENQUIRIES</span><strong id="analyticsLeads">—</strong><small>Saved in your inbox</small></article>
+        </div>
+        <div class="analytics-grid">
+          <article class="analytics-card analytics-wide"><h3>Traffic over time</h3><div id="trafficChart" class="traffic-chart"><div class="empty-state">No analytics data yet.</div></div></article>
+          <article class="analytics-card"><h3>Popular pages</h3><div id="topPages" class="rank-list"><span class="muted">No data yet.</span></div></article>
+          <article class="analytics-card"><h3>Traffic sources</h3><div id="topSources" class="rank-list"><span class="muted">No data yet.</span></div></article>
+          <article class="analytics-card"><h3>Devices</h3><div id="deviceBreakdown" class="rank-list"><span class="muted">No data yet.</span></div></article>
+        </div>
+      </section>
       <div class="list-heading"><h2>Latest enquiries</h2><button class="quiet-button" id="refreshButton">Refresh</button></div>
       <p class="notice" id="dashboardNotice" role="status">Loading enquiries…</p>
       <div class="lead-list" id="leadList"></div>
