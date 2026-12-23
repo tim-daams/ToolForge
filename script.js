@@ -38,6 +38,43 @@ document.querySelectorAll('[data-package]').forEach(link => link.addEventListene
 const SUPABASE_URL = 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
 const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+/* Privacy-friendly first-party analytics: no cookies, persistent IDs, or IP storage. */
+if (supabaseClient && !location.pathname.startsWith('/admin')) {
+  const pagePath = location.pathname || '/';
+  const params = new URLSearchParams(location.search);
+  const referrerHost = (() => { try { return document.referrer ? new URL(document.referrer).hostname : ''; } catch { return ''; } })();
+  const source = (params.get('utm_source') || referrerHost || 'Direct / none').slice(0,120);
+  const deviceType = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop';
+  const trackEvent = (eventName) => {
+    supabaseClient.from('website_events').insert({
+      event_name: eventName,
+      page_path: pagePath.slice(0,240),
+      source,
+      device_type: deviceType
+    }).then(({error}) => { if (error) console.warn('ToolForge analytics event was not saved:', error.message); });
+  };
+  trackEvent('page_view');
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    if (link.matches('a[href^="mailto:"],a[href^="tel:"],[data-analytics="contact"]') || /#contact(?:$|[?])/.test(link.getAttribute('href') || '')) {
+      trackEvent('contact_click');
+    }
+  });
+  document.getElementById('contactForm')?.addEventListener('submit', () => {
+    // Record only after the enquiry insert succeeds; no form fields are sent to analytics.
+    const note = document.getElementById('formNote');
+    const observer = new MutationObserver(() => {
+      if (/received securely|veilig ontvangen/i.test(note?.textContent || '')) {
+        trackEvent('enquiry_submit');
+        observer.disconnect();
+      }
+    });
+    if (note) observer.observe(note, {childList:true,subtree:true,characterData:true});
+    setTimeout(() => observer.disconnect(), 15000);
+  });
+}
+
 
 const form = document.getElementById('contactForm');
 form?.addEventListener('submit', async event => {

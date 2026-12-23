@@ -10,12 +10,57 @@ const loginNotice = document.getElementById('loginNotice');
 const dashboardNotice = document.getElementById('dashboardNotice');
 const leadList = document.getElementById('leadList');
 let refreshTimer;
+let analyticsTimer;
 
 function showNotice(el, message, isError=false){el.textContent=message;el.classList.toggle('error',isError)}
 function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function formatDate(value){return new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'}).format(new Date(value));}
 function setView(isLoggedIn){loginPanel.hidden=isLoggedIn;dashboard.hidden=!isLoggedIn;}
 
+function countBy(rows,key,label='Direct / none'){
+  const counts={};
+  rows.forEach(row=>{const value=(row[key]||'').trim()||label;counts[value]=(counts[value]||0)+1;});
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,6);
+}
+function renderRanks(targetId,items){
+  const target=document.getElementById(targetId);
+  target.innerHTML=items.length?items.map(([name,count])=>`<div class="rank-row"><span title="${escapeHtml(name)}">${escapeHtml(name)}</span><strong>${count}</strong></div>`).join(''):'<span class="muted">No data yet.</span>';
+}
+async function loadAnalytics(){
+  const notice=document.getElementById('analyticsNotice');
+  const days=Number(document.getElementById('analyticsRange').value)||30;
+  const since=new Date(Date.now()-days*86400000).toISOString();
+  showNotice(notice,'Loading website analytics…');
+  const [eventResult,leadResult]=await Promise.all([
+    client.from('website_events').select('event_name,created_at,page_path,source,device_type').gte('created_at',since).order('created_at',{ascending:false}).limit(10000),
+    client.from('leads').select('id,created_at').gte('created_at',since).limit(10000)
+  ]);
+  if(eventResult.error){
+    const missing=eventResult.error.message||'';
+    showNotice(notice,missing.toLowerCase().includes('website_events')||missing.toLowerCase().includes('schema cache')
+      ?'Database setup required: run supabase/analytics.sql in your Supabase SQL Editor, then refresh.'
+      :missing,true);
+    return;
+  }
+  if(leadResult.error){showNotice(notice,'Could not load enquiry totals: '+leadResult.error.message,true);return;}
+  const rows=eventResult.data||[];
+  const pageViews=rows.filter(row=>row.event_name==='page_view');
+  document.getElementById('pageViews').textContent=pageViews.length.toLocaleString();
+  document.getElementById('contactClicks').textContent=rows.filter(row=>row.event_name==='contact_click').length.toLocaleString();
+  document.getElementById('formSubmits').textContent=rows.filter(row=>row.event_name==='enquiry_submit').length.toLocaleString();
+  document.getElementById('analyticsLeads').textContent=(leadResult.data||[]).length.toLocaleString();
+  renderRanks('topPages',countBy(pageViews,'page_path','/'));
+  renderRanks('topSources',countBy(pageViews,'source','Direct / none'));
+  renderRanks('deviceBreakdown',countBy(pageViews,'device_type','Unknown'));
+  const dayLabels=[];
+  for(let i=days-1;i>=0;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);dayLabels.push(d.toISOString().slice(0,10));}
+  const daily=Object.fromEntries(dayLabels.map(day=>[day,0]));
+  pageViews.forEach(row=>{const day=String(row.created_at).slice(0,10);if(day in daily)daily[day]++;});
+  const max=Math.max(1,...Object.values(daily));
+  const chart=document.getElementById('trafficChart');
+  chart.innerHTML=`<div class="chart-bars">${dayLabels.map((day,index)=>{const value=daily[day];const show=days<=7||index%Math.ceil(days/7)===0||index===dayLabels.length-1;return `<div class="chart-column" title="${day}: ${value} page views"><div class="chart-bar" style="height:${Math.max(value?4:1,value/max*100)}%"></div><span>${show?new Date(day+'T12:00:00').toLocaleDateString(undefined,{day:'numeric',month:days>30?'short':undefined}):''}</span></div>`;}).join('')}</div><div class="chart-legend">Daily page views · ${days} days</div>`;
+  showNotice(notice,rows.length?`Updated just now · ${rows.length.toLocaleString()} tracked events`:'No tracked events yet. Once the SQL setup is applied, new visits will appear here.');
+}
 async function loadLeads(){
   showNotice(dashboardNotice,'Checking for enquiries…');
   const {data,error}=await client.from('leads').select('id,created_at,name,email,project,message,status').order('created_at',{ascending:false}).limit(100);
@@ -59,10 +104,13 @@ async function verifyAdmin(){
     showNotice(loginNotice,'This account is not authorised for the ToolForge admin dashboard.',true);
     return;
   }
-  setView(true);await loadLeads();
+  setView(true);await Promise.all([loadLeads(),loadAnalytics()]);
   clearInterval(refreshTimer);refreshTimer=setInterval(loadLeads,20000);
+  clearInterval(analyticsTimer);analyticsTimer=setInterval(loadAnalytics,60000);
 }
-document.getElementById('logoutButton').addEventListener('click',async()=>{clearInterval(refreshTimer);await client.auth.signOut();setView(false);});
+document.getElementById('logoutButton').addEventListener('click',async()=>{clearInterval(refreshTimer);clearInterval(analyticsTimer);await client.auth.signOut();setView(false);});
 document.getElementById('refreshButton').addEventListener('click',loadLeads);
-client.auth.onAuthStateChange((_event,session)=>{if(!session){clearInterval(refreshTimer);setView(false);}});
+document.getElementById('analyticsRefresh').addEventListener('click',loadAnalytics);
+document.getElementById('analyticsRange').addEventListener('change',loadAnalytics);
+client.auth.onAuthStateChange((_event,session)=>{if(!session){clearInterval(refreshTimer);clearInterval(analyticsTimer);setView(false);}});
 verifyAdmin();

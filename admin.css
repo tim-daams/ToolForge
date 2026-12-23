@@ -2,3 +2,12 @@
 
 /* ToolForge TF emblem branding */
 .brand-mark{width:40px;height:40px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;box-shadow:none;color:inherit}.brand-mark img{width:100%;height:100%;object-fit:contain;display:block}
+
+/* Website analytics */
+.analytics-panel{margin:38px 0 46px;padding:24px;background:linear-gradient(145deg,#0d1b2c,#0a1421);border:1px solid var(--line);border-radius:12px}
+.analytics-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}.analytics-heading h2{font-size:22px;margin:9px 0 5px}.analytics-heading p{font-size:11px;line-height:1.7;color:var(--muted);margin:0;max-width:560px}.analytics-controls{display:flex;gap:8px;align-items:center}.analytics-controls select{padding:10px;background:#091321;border:1px solid #29415b;border-radius:6px;color:#dcecff;font:10px Manrope,sans-serif}
+.analytics-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0}.analytics-stats .stat-card{padding:16px}.analytics-stats .stat-card strong{font-size:30px}
+.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.analytics-card{min-width:0;padding:18px;background:#0a1421;border:1px solid #1d3046;border-radius:9px}.analytics-card h3{margin:0 0 15px;font-size:12px}.analytics-wide{grid-column:1/-1}
+.rank-list{display:grid;gap:12px}.rank-row{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#b9cce0}.rank-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank-row strong{color:#75d0ff;font:11px 'DM Mono',monospace}.muted{font-size:11px;color:var(--muted)}
+.chart-bars{height:150px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid #29415b;padding-top:10px}.chart-column{height:100%;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px}.chart-bar{width:100%;max-width:22px;min-height:2px;background:linear-gradient(180deg,#38c4ff,#087de7);border-radius:4px 4px 0 0;opacity:.9}.chart-column span{height:13px;font:8px 'DM Mono',monospace;color:#71869f;white-space:nowrap}.chart-legend{font-size:9px;color:#71869f;margin-top:10px}
+@media(max-width:680px){.analytics-panel{padding:17px}.analytics-heading{display:block}.analytics-controls{margin-top:15px}.analytics-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-grid{grid-template-columns:1fr}.analytics-wide{grid-column:auto}.chart-bars{gap:2px}}
