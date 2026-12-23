@@ -1,5 +1,7 @@
 const SUPABASE_URL = 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
+// Internal-only Supabase identity. This is not a real mailbox and sends no email.
+const ADMIN_LOGIN = 'owner@toolforge.invalid';
 const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const loginPanel = document.getElementById('loginPanel');
 const dashboard = document.getElementById('dashboard');
@@ -27,7 +29,7 @@ async function loadLeads(){
     <div class="lead-top"><div><h3>${escapeHtml(row.name)}</h3><div class="lead-meta">${escapeHtml(row.email)}<br>${escapeHtml(formatDate(row.created_at))}</div></div><span class="status-pill ${row.status==='new'?'new':''}">${escapeHtml(row.status)}</span></div>
     <span class="lead-project">${escapeHtml(row.project||'General enquiry')}</span>
     <div class="lead-message">${escapeHtml(row.message||'No additional details provided.')}</div>
-    <div class="lead-actions"><label for="status-${row.id}">Status</label><select id="status-${row.id}" data-status-id="${row.id}"><option value="new" ${row.status==='new'?'selected':''}>New</option><option value="in_progress" ${row.status==='in_progress'?'selected':''}>In progress</option><option value="closed" ${row.status==='closed'?'selected':''}>Closed</option></select><a href="mailto:${encodeURIComponent(row.email)}?subject=${encodeURIComponent('Re: ToolForge enquiry')}">Reply by email ↗</a></div>
+    <div class="lead-actions"><label for="status-${row.id}">Status</label><select id="status-${row.id}" data-status-id="${row.id}"><option value="new" ${row.status==='new'?'selected':''}>New</option><option value="in_progress" ${row.status==='in_progress'?'selected':''}>In progress</option><option value="closed" ${row.status==='closed'?'selected':''}>Closed</option></select><span class="lead-meta">Contact: ${escapeHtml(row.email)}</span></div>
   </article>`).join('');
 }
 leadList.addEventListener('change',async event=>{
@@ -42,9 +44,9 @@ loginForm.addEventListener('submit',async event=>{
   event.preventDefault();
   const button=loginForm.querySelector('button');
   button.disabled=true;showNotice(loginNotice,'Signing in…');
-  const {error}=await client.auth.signInWithPassword({email:document.getElementById('loginEmail').value.trim(),password:document.getElementById('loginPassword').value});
+  const {error}=await client.auth.signInWithPassword({email:ADMIN_LOGIN,password:document.getElementById('loginPassword').value});
   button.disabled=false;
-  if(error){showNotice(loginNotice,error.message,true);return;}
+  if(error){showNotice(loginNotice,'Login failed. Check the dashboard password.',true);return;}
   await verifyAdmin();
 });
 async function verifyAdmin(){
