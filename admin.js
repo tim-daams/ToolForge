@@ -105,7 +105,8 @@ async function verifyAdmin(){
     return;
   }
   setView(true);await Promise.all([loadLeads(),loadAnalytics()]);
-  clearInterval(refreshTimer);refreshTimer=setInterval(loadLeads,20000);\n  clearInterval(analyticsTimer);analyticsTimer=setInterval(loadAnalytics,60000);
+  clearInterval(refreshTimer);refreshTimer=setInterval(loadLeads,20000);
+  clearInterval(analyticsTimer);analyticsTimer=setInterval(loadAnalytics,60000);
 }
 document.getElementById('logoutButton').addEventListener('click',async()=>{clearInterval(refreshTimer);clearInterval(analyticsTimer);await client.auth.signOut();setView(false);});
 document.getElementById('refreshButton').addEventListener('click',loadLeads);
