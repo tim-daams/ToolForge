@@ -1,6 +1,6 @@
-const SUPABASE_URL = 'https://hhlgruvqbxzdtktlhhrt.supabaseClient.co';
+const SUPABASE_URL = 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
-const supabaseClient = window.supabase?.createClient ? window.supabaseClient.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+const supabaseClient = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
 const nl = new URLSearchParams(location.search).get('lang') === 'nl';
 const copy = nl ? {
   title:'Jouw ToolForge-account',intro:'Log in om je projectaanvragen te volgen of maak een account aan.',
