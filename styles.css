@@ -326,3 +326,14 @@
  .hero-flight-text{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.hero-flight-system{display:none}}
+
+
+/* Mars launch exhaust: hot ignition, turbulent flame and dissipating smoke. */
+.hero-exhaust{pointer-events:none;mix-blend-mode:screen}
+.hero-flame-outer{fill:#ff6b35;filter:drop-shadow(0 0 7px #ff5b2e);transform-origin:-23px 0;animation:heroFlamePulse .16s ease-in-out infinite alternate}
+.hero-flame-inner{fill:#fff0a6;filter:drop-shadow(0 0 5px #ffb34e);transform-origin:-23px 0;animation:heroFlameCore .11s ease-in-out infinite alternate}
+.hero-smoke{fill:#aeb8c2;opacity:.5;filter:blur(2px)}
+@keyframes heroFlamePulse{from{transform:scaleX(.72) scaleY(.82)}to{transform:scaleX(1.2) scaleY(1.14)}}
+@keyframes heroFlameCore{from{transform:scaleX(.7)}to{transform:scaleX(1.25)}}
+@media(max-width:650px){.hero-flame-outer{filter:drop-shadow(0 0 5px #ff5b2e)}.hero-smoke{filter:blur(1.5px)}}
+@media(prefers-reduced-motion:reduce){.hero-exhaust{display:none!important}.hero-flame-outer,.hero-flame-inner{animation:none!important}}
