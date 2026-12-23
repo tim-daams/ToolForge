@@ -135,9 +135,13 @@
 .mars-terminator{position:absolute;z-index:3;right:-4%;top:-5%;width:48%;height:110%;border-radius:50%;background:linear-gradient(90deg,transparent,#16132044 40%,#090d18aa);filter:blur(7px)}
 .mars-orbit{position:absolute;width:91%;height:48%;border:1px solid #35caff42;border-radius:50%;transform:rotate(-22deg) rotateX(68deg);box-shadow:0 0 24px #168cff12;pointer-events:none}
 .mars-orbit-one{animation:marsOrbit 17s linear infinite}.mars-orbit-two{width:105%;height:32%;transform:rotate(32deg) rotateX(72deg);border-color:#ff95613d;animation:marsOrbitBack 23s linear infinite}
-.mars-node{position:absolute;z-index:4;display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #2e8cc477;border-radius:8px;background:#091523e8;backdrop-filter:blur(12px);font:9px 'DM Mono',monospace;letter-spacing:1px;color:#d9ecff;box-shadow:0 10px 28px #0007;transition:transform .25s,border-color .25s,box-shadow .25s}
-.mars-node span{color:#ff956b}.mars-node:hover{transform:translateY(-4px) scale(1.05);border-color:#ff956b;box-shadow:0 0 22px #ff744d30}
-.node-web{left:2%;top:22%}.node-apps{right:1%;top:30%}.node-ai{right:4%;bottom:21%}.node-mobile{left:0;bottom:25%}
+.mars-planet{z-index:2}
+.mars-flight-system{position:absolute;z-index:4;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.flight-trail{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:5 12;opacity:.34;filter:drop-shadow(0 0 5px currentColor)}
+.trail-web{stroke:#65dff4;color:#65dff4}.trail-apps{stroke:#80aaff;color:#80aaff;opacity:.27}.trail-ai{stroke:#ff9b70;color:#ff9b70;opacity:.3}.trail-mobile{stroke:#b79aff;color:#b79aff;opacity:.28}
+.mars-flight{pointer-events:all;cursor:pointer;outline:none}.ship-body{fill:#8deeff;stroke:#e5fbff;stroke-width:1.2;filter:drop-shadow(0 0 5px #55dfff)}.ship-wing{fill:#338fc6;stroke:#9cefff;stroke-width:.8}.ship-light{fill:#fff;filter:drop-shadow(0 0 4px #fff)}
+.flight-label{fill:#091827;stroke:#53cde8;stroke-width:1.5;filter:drop-shadow(0 3px 7px #0009)}.flight-text{fill:#e2f6ff;font:700 12px 'DM Mono',monospace;letter-spacing:1px;text-anchor:middle}
+.mars-flight:hover .flight-label,.mars-flight:focus-visible .flight-label{fill:#12354b;stroke:#ff9b70;stroke-width:2}.mars-flight:hover .ship-body,.mars-flight:focus-visible .ship-body{fill:#fff;filter:drop-shadow(0 0 9px #ff9b70)}.mars-static-nav{display:none}
 .mars-caption{display:flex;justify-content:space-between;gap:12px;color:#71869f;font:8px 'DM Mono',monospace;letter-spacing:1px}
 .stack-panel{padding:30px;display:flex;flex-direction:column;justify-content:center}
 .stack-panel h3{font-size:clamp(28px,3vw,40px);line-height:1.12;letter-spacing:-1.6px;margin:17px 0}
@@ -167,8 +171,8 @@
 .portfolio-links span{font:9px 'DM Mono',monospace;color:var(--cyan)}.portfolio-links b{font-size:11px}.portfolio-links small{font-size:9px;color:var(--muted);line-height:1.5}
 @keyframes marsTurn{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}@keyframes marsOrbit{to{transform:rotate(338deg) rotateX(68deg)}}@keyframes marsOrbitBack{to{transform:rotate(-328deg) rotateX(72deg)}}@keyframes statusBlink{50%{opacity:.35;box-shadow:0 0 3px #ff825b}}
 @media(max-width:980px){.expanded-services{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-grid{grid-template-columns:1fr}.mars-panel{min-height:460px}.mars-scene{height:360px}.portfolio-strip{grid-template-columns:1fr}}
-@media(max-width:650px){.expanded-services{grid-template-columns:1fr}.mars-panel{min-height:390px;padding:18px 15px 14px}.mars-scene{height:320px}.mars-planet{width:min(63%,235px)}.mars-node{font-size:8px;padding:7px 8px}.node-web{left:0;top:19%}.node-apps{right:0;top:25%}.node-ai{right:0;bottom:19%}.node-mobile{left:0;bottom:20%}.stack-panel{padding:23px}.studio-proof{padding:20px}.studio-proof-head{align-items:flex-start;flex-direction:column}.sample-reviews{grid-template-columns:1fr}.sample-review>p{min-height:0}.portfolio-strip{padding:21px}.portfolio-links{grid-template-columns:1fr}.mars-caption{font-size:7px}}
-@media(prefers-reduced-motion:reduce){.mars-planet,.mars-orbit,.status-pulse{animation:none!important}.sample-review,.portfolio-links a,.mars-node{transition:none!important}}
+@media(max-width:650px){.expanded-services{grid-template-columns:1fr}.mars-panel{min-height:390px;padding:18px 15px 14px}.mars-scene{height:320px}.mars-planet{width:min(63%,235px)}.mars-flight-system{inset:4px 0;width:100%;height:calc(100% - 8px)}.flight-text{font-size:14px}.stack-panel{padding:23px}.studio-proof{padding:20px}.studio-proof-head{align-items:flex-start;flex-direction:column}.sample-reviews{grid-template-columns:1fr}.sample-review>p{min-height:0}.portfolio-strip{padding:21px}.portfolio-links{grid-template-columns:1fr}.mars-caption{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.mars-planet,.mars-orbit,.status-pulse{animation:none!important}.sample-review,.portfolio-links a{transition:none!important}}
 
 /* Mars depth + mobile performance refinement */
 .mars-planet{animation:none;isolation:isolate;transform:translateZ(0);background:radial-gradient(circle at 31% 27%,#f0ad79 0%,#cf704b 27%,#a84e38 56%,#65342f 78%,#211b25 100%);box-shadow:inset -42px -16px 54px #080b17c9,inset 12px 8px 24px #ffd0a04a,0 0 42px #e65d3538,0 0 90px #b53e2418}
@@ -285,3 +289,6 @@
 
 /* ToolForge TF emblem branding */
 .site-header .brand-mark{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}.site-header .brand-mark img{width:100%;height:100%;object-fit:contain;display:block}
+
+@media(max-width:650px){.mars-flight-system{inset:0;width:100%;height:100%}.flight-trail{stroke-width:3;stroke-dasharray:7 15;opacity:.24}.flight-label{stroke-width:2}.flight-text{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.mars-flight-system{display:none}.mars-static-nav{display:flex;position:absolute;z-index:5;left:8px;right:8px;bottom:12px;justify-content:center;flex-wrap:wrap;gap:7px}.mars-static-nav a{padding:7px 9px;border:1px solid #3b7595;border-radius:7px;background:#091827;color:#d9ecff;font:8px 'DM Mono',monospace}}
