@@ -1,6 +1,6 @@
-const SUPABASE_URL = 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
+const SUPABASE_URL = 'https://hhlgruvqbxzdtktlhhrt.supabaseClient.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
-const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const supabaseClient = window.supabase?.createClient ? window.supabaseClient.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
 const nl = new URLSearchParams(location.search).get('lang') === 'nl';
 const copy = nl ? {
   title:'Jouw ToolForge-account',intro:'Log in om je projectaanvragen te volgen of maak een account aan.',
@@ -60,7 +60,7 @@ function showDashboard(user){currentUser=user;authPanel.hidden=!!user;dashboard.
 async function loadRequests(){
   if(!currentUser)return;
   notice(requestsNotice,copy.loading);
-  const {data,error}=await supabase.from('leads').select('id,created_at,project,message,status').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);
+  const {data,error}=await supabaseClient.from('leads').select('id,created_at,project,message,status').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);
   if(error){notice(requestsNotice,copy.loadError+' '+error.message,true);requestList.innerHTML='';return;}
   const rows=data||[];
   document.getElementById('requestCount').textContent=rows.length;
@@ -73,33 +73,41 @@ async function loadRequests(){
   }).join('');
 }
 authForm.addEventListener('submit',async event=>{
-  event.preventDefault();if(busy)return;busy=true;
+  event.preventDefault();if(busy)return;
+  if(!supabaseClient){notice(authNotice,nl?'De accountservice kon niet laden. Vernieuw de pagina of probeer het later opnieuw.':'The account service could not load. Refresh the page or try again later.',true);return;}
+  busy=true;
   const button=document.getElementById('signInButton');button.disabled=true;
   notice(authNotice,nl?'Bezig met inloggen…':'Signing in…');
   const email=document.getElementById('accountEmail').value.trim();
   const password=document.getElementById('accountPassword').value;
-  const {data,error}=await supabase.auth.signInWithPassword({email,password});
+  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
   busy=false;button.disabled=false;
   if(error){notice(authNotice,copy.loginError,true);return;}
   showDashboard(data.user);await loadRequests();
 });
 document.getElementById('signUpButton').addEventListener('click',async()=>{
-  if(busy)return;busy=true;
+  if(busy)return;
+  if(!supabaseClient){notice(authNotice,nl?'De accountservice kon niet laden. Vernieuw de pagina of probeer het later opnieuw.':'The account service could not load. Refresh the page or try again later.',true);return;}
+  busy=true;
   const button=document.getElementById('signUpButton');button.disabled=true;
   notice(authNotice,nl?'Account aanmaken…':'Creating your account…');
   const email=document.getElementById('accountEmail').value.trim();
   const password=document.getElementById('accountPassword').value;
   if(!email||password.length<8){busy=false;button.disabled=false;notice(authNotice,nl?'Vul een geldig e-mailadres en een wachtwoord van minimaal 8 tekens in.':'Enter a valid email address and a password of at least 8 characters.',true);return;}
-  const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:location.origin+(nl?'/account?lang=nl':'/account')}});
+  const {data,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:location.origin+(nl?'/account?lang=nl':'/account')}});
   busy=false;button.disabled=false;
   if(error){notice(authNotice,copy.signupError+' '+error.message,true);return;}
   if(data.session&&data.user){showDashboard(data.user);notice(authNotice,nl?'Account aangemaakt.':'Account created.');await loadRequests();}
   else notice(authNotice,copy.checkEmail);
 });
-document.getElementById('signOutButton').addEventListener('click',async()=>{await supabase.auth.signOut();currentUser=null;showDashboard(null);notice(authNotice,copy.signedOut);});
+document.getElementById('signOutButton').addEventListener('click',async()=>{await supabaseClient.auth.signOut();currentUser=null;showDashboard(null);notice(authNotice,copy.signedOut);});
 document.getElementById('reloadButton').addEventListener('click',loadRequests);
-supabase.auth.onAuthStateChange((_event,session)=>{
-  if(session?.user){showDashboard(session.user);loadRequests();}
-  else if(currentUser){currentUser=null;showDashboard(null);}
-});
-(async()=>{const {data}=await supabase.auth.getSession();if(data.session?.user){showDashboard(data.session.user);await loadRequests();}})();
+if(supabaseClient){
+  supabaseClient.auth.onAuthStateChange((_event,session)=>{
+    if(session?.user){showDashboard(session.user);loadRequests();}
+    else if(currentUser){currentUser=null;showDashboard(null);}
+  });
+  (async()=>{try{const {data}=await supabaseClient.auth.getSession();if(data.session?.user){showDashboard(data.session.user);await loadRequests();}}catch(error){notice(authNotice,(nl?'Accountservicefout: ':'Account service error: ')+error.message,true);}})();
+}else{
+  notice(authNotice,nl?'De accountservice kon niet laden. Controleer je internetverbinding en vernieuw de pagina.':'The account service could not load. Check your internet connection and refresh the page.',true);
+}
