@@ -21,6 +21,7 @@ alter table public.admin_users enable row level security;
 -- Explicit table privileges; Row Level Security still decides which rows are accessible.
 grant usage on schema public to anon, authenticated;
 grant insert on public.leads to anon;
+grant usage, select on sequence public.leads_id_seq to anon;
 grant select, update, delete on public.leads to authenticated;
 grant select on public.admin_users to authenticated;
 
