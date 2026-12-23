@@ -61,7 +61,7 @@ if (supabaseClient && !location.pathname.startsWith('/admin')) {
       trackEvent('contact_click');
     }
   });
-  form?.addEventListener('submit', () => {
+  document.getElementById('contactForm')?.addEventListener('submit', () => {
     // Record only after the enquiry insert succeeds; no form fields are sent to analytics.
     const note = document.getElementById('formNote');
     const observer = new MutationObserver(() => {
