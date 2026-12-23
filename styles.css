@@ -113,3 +113,59 @@
 .globe-aura{background:radial-gradient(circle,#e85d362b 0%,#b83c2412 48%,transparent 73%)}
 .globe-orbit{border-color:#35caff35}
 .globe-tag-dot{background:#ff9367;box-shadow:0 0 12px #ff744d}
+
+/* ToolForge Studio expansion — Mars, capability grid, tech stack and concept feedback */
+.expanded-services{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.expanded-services .solution-card{min-height:100%;display:flex;flex-direction:column}
+.expanded-services .solution-card ul{margin-bottom:25px}
+.expanded-services .solution-card .card-link{margin-top:auto}
+.expanded-services .solution-card.featured{background:linear-gradient(155deg,#10233b,#0d1422 68%);border-color:#1677ff70}
+.studio-section{padding-top:40px}
+.studio-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
+.mars-panel,.stack-panel,.studio-proof,.portfolio-strip{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#0d1727,#090f1b);overflow:hidden}
+.mars-panel{min-height:510px;position:relative;padding:22px 24px 16px}
+.mars-label{position:relative;z-index:5;font:9px 'DM Mono',monospace;letter-spacing:1.4px;color:#a6bfd8}
+.status-pulse{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff825b;box-shadow:0 0 12px #ff825b;margin-right:8px;animation:statusBlink 1.8s infinite}
+.mars-scene{position:relative;height:400px;display:grid;place-items:center;perspective:900px}
+.mars-planet{position:relative;width:min(64%,280px);aspect-ratio:1;border-radius:50%;overflow:hidden;transform-style:preserve-3d;background:radial-gradient(circle at 32% 28%,#f3b17d 0%,#d8754e 20%,#a94e37 47%,#6a342e 72%,#241c25 100%);box-shadow:inset -38px -20px 60px #080b17b8,inset 14px 8px 24px #ffd0a04a,0 0 55px #e65d3540,0 0 120px #b53e2420;animation:marsTurn 32s linear infinite}
+.mars-planet:before{content:"";position:absolute;inset:-5%;border-radius:50%;background:repeating-linear-gradient(12deg,transparent 0 13px,#f6b17b12 14px 17px,transparent 19px 29px),radial-gradient(ellipse at 30% 35%,#ffd1a02b,transparent 45%),radial-gradient(ellipse at 70% 70%,#2d1d2b88,transparent 52%);mix-blend-mode:screen;opacity:.8}
+.mars-planet:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(90deg,transparent 42%,#110f1b20 62%,#080b18bd 100%);box-shadow:inset -20px 0 30px #080b18aa}
+.mars-crater{position:absolute;z-index:2;display:block;border-radius:50%;background:radial-gradient(circle at 36% 32%,#552d2c 0 23%,#8d4435 30%,#e28b5e 38%,#7d3b31 54%,#321f27 70%);box-shadow:inset 4px 4px 8px #2b1b2499,0 0 4px #f4a16d55;opacity:.8}
+.crater-one{width:21%;height:14%;left:18%;top:29%;transform:rotate(-25deg)}.crater-two{width:15%;height:15%;right:22%;top:48%}.crater-three{width:11%;height:9%;left:43%;bottom:21%}.crater-four{width:8%;height:8%;right:32%;top:17%}
+.mars-terminator{position:absolute;z-index:3;right:-4%;top:-5%;width:48%;height:110%;border-radius:50%;background:linear-gradient(90deg,transparent,#16132044 40%,#090d18aa);filter:blur(7px)}
+.mars-orbit{position:absolute;width:91%;height:48%;border:1px solid #35caff42;border-radius:50%;transform:rotate(-22deg) rotateX(68deg);box-shadow:0 0 24px #168cff12;pointer-events:none}
+.mars-orbit-one{animation:marsOrbit 17s linear infinite}.mars-orbit-two{width:105%;height:32%;transform:rotate(32deg) rotateX(72deg);border-color:#ff95613d;animation:marsOrbitBack 23s linear infinite}
+.mars-node{position:absolute;z-index:4;display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #2e8cc477;border-radius:8px;background:#091523e8;backdrop-filter:blur(12px);font:9px 'DM Mono',monospace;letter-spacing:1px;color:#d9ecff;box-shadow:0 10px 28px #0007;transition:transform .25s,border-color .25s,box-shadow .25s}
+.mars-node span{color:#ff956b}.mars-node:hover{transform:translateY(-4px) scale(1.05);border-color:#ff956b;box-shadow:0 0 22px #ff744d30}
+.node-web{left:2%;top:22%}.node-apps{right:1%;top:30%}.node-ai{right:4%;bottom:21%}.node-mobile{left:0;bottom:25%}
+.mars-caption{display:flex;justify-content:space-between;gap:12px;color:#71869f;font:8px 'DM Mono',monospace;letter-spacing:1px}
+.stack-panel{padding:30px;display:flex;flex-direction:column;justify-content:center}
+.stack-panel h3{font-size:clamp(28px,3vw,40px);line-height:1.12;letter-spacing:-1.6px;margin:17px 0}
+.stack-panel>p{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 25px}
+.stack-list{display:grid;gap:0}
+.stack-list>div{position:relative;padding:17px 0 17px 40px;border-top:1px solid var(--line)}
+.stack-list>div>span{position:absolute;left:0;top:20px;font:10px 'DM Mono',monospace;color:var(--cyan)}
+.stack-list b{font-size:13px}.stack-list p{margin:6px 0 10px;color:var(--muted);font-size:11px;line-height:1.6}
+.stack-tags{display:flex;flex-wrap:wrap;gap:7px}.stack-tags em{font:9px 'DM Mono',monospace;font-style:normal;color:#b9d9f3;border:1px solid #2a4967;border-radius:5px;padding:5px 8px;background:#0b1a2a}
+.studio-proof{margin-top:22px;padding:27px}
+.studio-proof-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:20px}
+.studio-proof-head h3{font-size:clamp(20px,2.5vw,28px);margin:10px 0 0;letter-spacing:-.7px}
+.sample-stamp{flex-shrink:0;border:1px solid #b9864a66;border-radius:5px;padding:8px 10px;color:#e5b97f;background:#4b321b33;font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.sample-reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.sample-review{padding:19px;border:1px solid var(--line);border-radius:14px;background:#0a1220;transition:transform .3s,border-color .3s,box-shadow .3s}
+.sample-review:hover{transform:translateY(-5px);border-color:#258cc077;box-shadow:0 18px 40px #0005}
+.sample-stars{color:#ff9b67;letter-spacing:3px;font-size:13px}
+.sample-review>p{min-height:92px;color:#d5e0ed;font-size:12px;line-height:1.8;margin:14px 0 20px}
+.sample-person{display:flex;align-items:center;gap:10px}
+.sample-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#174d7b,#15314a);border:1px solid #42a8d866;color:#d8f3ff;font:10px 'DM Mono',monospace}
+.sample-person b,.sample-person small{display:block}.sample-person b{font-size:10px}.sample-person small{font-size:9px;color:#8296ac;margin-top:3px}
+.portfolio-strip{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px;align-items:center;margin-top:22px;padding:27px}
+.portfolio-strip h3{font-size:clamp(23px,3vw,34px);line-height:1.15;letter-spacing:-1px;margin:12px 0 0}
+.portfolio-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.portfolio-links a{display:flex;flex-direction:column;gap:9px;padding:14px;border:1px solid var(--line);border-radius:11px;background:#0a1422;transition:transform .25s,border-color .25s}
+.portfolio-links a:hover{transform:translateY(-4px);border-color:#31bfff88}
+.portfolio-links span{font:9px 'DM Mono',monospace;color:var(--cyan)}.portfolio-links b{font-size:11px}.portfolio-links small{font-size:9px;color:var(--muted);line-height:1.5}
+@keyframes marsTurn{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}@keyframes marsOrbit{to{transform:rotate(338deg) rotateX(68deg)}}@keyframes marsOrbitBack{to{transform:rotate(-328deg) rotateX(72deg)}}@keyframes statusBlink{50%{opacity:.35;box-shadow:0 0 3px #ff825b}}
+@media(max-width:980px){.expanded-services{grid-template-columns:repeat(2,minmax(0,1fr))}.studio-grid{grid-template-columns:1fr}.mars-panel{min-height:460px}.mars-scene{height:360px}.portfolio-strip{grid-template-columns:1fr}}
+@media(max-width:650px){.expanded-services{grid-template-columns:1fr}.mars-panel{min-height:390px;padding:18px 15px 14px}.mars-scene{height:320px}.mars-planet{width:min(63%,235px)}.mars-node{font-size:8px;padding:7px 8px}.node-web{left:0;top:19%}.node-apps{right:0;top:25%}.node-ai{right:0;bottom:19%}.node-mobile{left:0;bottom:20%}.stack-panel{padding:23px}.studio-proof{padding:20px}.studio-proof-head{align-items:flex-start;flex-direction:column}.sample-reviews{grid-template-columns:1fr}.sample-review>p{min-height:0}.portfolio-strip{padding:21px}.portfolio-links{grid-template-columns:1fr}.mars-caption{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.mars-planet,.mars-orbit,.status-pulse{animation:none!important}.sample-review,.portfolio-links a,.mars-node{transition:none!important}}
