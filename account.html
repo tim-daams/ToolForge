@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta name="theme-color" content="#070b14" />
+  <title>Customer account — ToolForge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin.css" />
+  <link rel="stylesheet" href="/account.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="admin-shell account-shell">
+    <header class="admin-header">
+      <a class="brand" href="/"><span class="brand-mark">TF</span><span class="brand-name">Tool<span>Forge</span></span></a>
+      <a class="quiet-button back-link" href="/">Back to website</a>
+    </header>
+    <section class="login-panel account-panel" id="authPanel">
+      <div class="eyebrow">TOOLFORGE / CUSTOMER AREA</div>
+      <h1 id="authTitle">Your ToolForge account</h1>
+      <p id="authIntro">Sign in to follow your project enquiries, or create an account to get started.</p>
+      <form id="authForm">
+        <label for="accountEmail">Email address</label>
+        <input id="accountEmail" type="email" autocomplete="email" placeholder="you@company.com" required>
+        <label for="accountPassword">Password</label>
+        <input id="accountPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+        <button class="primary-button" id="signInButton" type="submit">Sign in</button>
+        <button class="quiet-button account-secondary" id="signUpButton" type="button">Create account</button>
+      </form>
+      <p class="notice" id="authNotice" role="status"></p>
+      <p class="dashboard-footnote">Your account only shows enquiries submitted while you are signed in. Existing enquiries are not automatically linked to an account.</p>
+    </section>
+    <section class="dashboard account-dashboard" id="accountDashboard" hidden>
+      <div class="dashboard-top">
+        <div><div class="eyebrow">YOUR SPACE / PROJECT OVERVIEW</div><h1 id="welcomeTitle">Your enquiries</h1><p id="accountEmailLabel"></p></div>
+        <button class="quiet-button" id="signOutButton">Sign out</button>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span id="openLabel">OPEN ENQUIRIES</span><strong id="openCount">0</strong><small id="openSub">Waiting or in progress</small></article>
+        <article class="stat-card"><span id="totalLabel">TOTAL</span><strong id="requestCount">0</strong><small id="totalSub">All your enquiries</small></article>
+      </div>
+      <div class="list-heading"><h2 id="requestsHeading">Your enquiries</h2><button class="quiet-button" id="reloadButton">Refresh</button></div>
+      <p class="notice" id="requestsNotice" role="status">Loading your enquiries…</p>
+      <div class="lead-list" id="requestList"></div>
+      <p class="dashboard-footnote" id="privacyNote">Only you can view your enquiries. ToolForge can update their progress.</p>
+    </section>
+  </main>
+  <script src="/account.js"></script>
+</body>
+</html>
