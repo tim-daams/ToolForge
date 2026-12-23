@@ -18,6 +18,12 @@ create table if not exists public.admin_users (
 alter table public.leads enable row level security;
 alter table public.admin_users enable row level security;
 
+-- Explicit table privileges; Row Level Security still decides which rows are accessible.
+grant usage on schema public to anon, authenticated;
+grant insert on public.leads to anon;
+grant select, update, delete on public.leads to authenticated;
+grant select on public.admin_users to authenticated;
+
 -- Visitors can submit a new enquiry, but cannot read or change any enquiry.
 drop policy if exists "Public can submit new enquiries" on public.leads;
 create policy "Public can submit new enquiries"
