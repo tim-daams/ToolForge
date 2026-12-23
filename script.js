@@ -33,24 +33,56 @@ document.querySelectorAll('[data-package]').forEach(link => link.addEventListene
   if (message) message.value = `I'm interested in the ${packageName} package. `;
 }));
 
+// Supabase public client configuration. The publishable key is designed for browser use;
+// access is restricted by the Row Level Security policies in supabase/setup.sql.
+const SUPABASE_URL = 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
+const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
 const form = document.getElementById('contactForm');
-form?.addEventListener('submit', event => {
+form?.addEventListener('submit', async event => {
   event.preventDefault();
   const data = new FormData(form);
+  const note = document.getElementById('formNote');
+  const submit = form.querySelector('[type="submit"]');
+  if (String(data.get('_gotcha') || '').trim()) return;
+
   const name = String(data.get('name') || '').trim();
   const email = String(data.get('email') || '').trim();
   const project = String(data.get('project') || '').trim();
   const message = String(data.get('message') || '').trim();
-  const text = `Hi ToolForge,\n\nMy name is ${name}.\nEmail: ${email}\nProject: ${project}\n\n${message || 'I would like to discuss a project.'}`;
-  const note = document.getElementById('formNote');
-  if (navigator.clipboard?.writeText) {
-    navigator.clipboard.writeText(text).then(() => {
-      note.textContent = 'Enquiry copied. Paste it into your preferred message or email app to send it to ToolForge.';
-    }).catch(() => {
-      note.textContent = 'Clipboard access was blocked. Please select and copy your enquiry manually.';
+
+  if (!supabaseClient) {
+    note.textContent = 'The enquiry service is temporarily unavailable. Please try again later.';
+    return;
+  }
+
+  submit.disabled = true;
+  submit.textContent = document.documentElement.lang === 'nl' ? 'Versturen…' : 'Sending…';
+  try {
+    const { error } = await supabaseClient.from('leads').insert({
+      name, email, project, message, status: 'new'
     });
-  } else {
-    note.textContent = 'Clipboard access is unavailable. Please select and copy your enquiry manually.';
+    if (error) throw error;
+    form.reset();
+    note.textContent = document.documentElement.lang === 'nl'
+      ? 'Bedankt! Je aanvraag is veilig ontvangen. Ik neem contact met je op.'
+      : 'Thanks! Your enquiry has been received securely. I will be in touch.';
+    submit.textContent = document.documentElement.lang === 'nl' ? 'Verzonden ✓' : 'Sent ✓';
+  } catch (error) {
+    const enquiry = `ToolForge enquiry\\nName: ${name}\\nEmail: ${email}\\nProject: ${project}\\n\\n${message}`;
+    try {
+      await navigator.clipboard.writeText(enquiry);
+      note.textContent = document.documentElement.lang === 'nl'
+        ? 'Opslaan is niet gelukt. Je aanvraag is naar je klembord gekopieerd; verstuur deze handmatig.'
+        : 'Saving failed. Your enquiry was copied to your clipboard; please send it manually.';
+    } catch {
+      note.textContent = document.documentElement.lang === 'nl'
+        ? 'Opslaan is niet gelukt. Probeer het later opnieuw of neem rechtstreeks contact op.'
+        : 'Saving failed. Please try again later or contact ToolForge directly.';
+    }
+    submit.disabled = false;
+    submit.textContent = document.documentElement.lang === 'nl' ? 'Opnieuw proberen' : 'Try again';
   }
 });
 
