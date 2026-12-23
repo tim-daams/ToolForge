@@ -189,11 +189,22 @@ document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
   const description = explorer.querySelector('[data-tech-description]');
   const category = explorer.querySelector('[data-tech-category]');
   const index = explorer.querySelector('.tech-detail-index');
-  const copy = {
+  const isDutch = document.documentElement.lang === 'nl';
+  const copy = isDutch ? {
+    html: ['HTML5','Vormt de semantische basis van websites en webapps: toegankelijke pagina’s, formulieren, inhoud en indelingen die op elk apparaat werken.','WEBONTWIKKELING'],
+    css: ['CSS3','Bepaalt de visuele vormgeving en responsiviteit: indeling, ruimte, typografie, kleuren, overgangen en mobiele weergave.','WEBONTWIKKELING'],
+    javascript: ['JavaScript','Voegt de logica en interactiviteit toe achter calculators, formulieren, dashboards en browsertools.','WEBONTWIKKELING'],
+    n8n: ['n8n','Verbindt apps en diensten in geautomatiseerde werkprocessen, verplaatst informatie tussen systemen en vermindert terugkerend handwerk.','WERKPROCESAUTOMATISERING'],
+    supabase: ['Supabase','Levert backenddiensten zoals databases, authenticatie en veilige gegevenstoegang voor webapplicaties.','BACKEND & DATA'],
+    vercel: ['Vercel','Host en publiceert websites en webapplicaties. Wijzigingen in de code kunnen zo snel online worden gezet.','CLOUD & PUBLICATIE'],
+    github: ['GitHub','Beheert projectcode en versies, houdt wijzigingen bij en ondersteunt samenwerking en gecontroleerde releases.','CODE & VERSIEBEHEER'],
+    apis: ['API’s & integraties','Laten verschillende platforms informatie uitwisselen en acties starten, zodat maatwerktools samenwerken met diensten die een bedrijf al gebruikt.','GEKOPPELDE SYSTEMEN'],
+    ai: ['AI-tools','Kunnen assistenten, contentverwerking en slimme stappen in werkprocessen ondersteunen wanneer dat echt iets toevoegt. De aanbieder wordt per project gekozen.','AI & INTELLIGENTIE']
+  } : {
     html: ['HTML5','Provides the semantic structure of websites and web apps: accessible pages, forms, content and layouts that work across devices.','WEB DEVELOPMENT'],
     css: ['CSS3','Controls the visual design and responsive behaviour: layouts, spacing, typography, colours, transitions and mobile-friendly presentation.','WEB DEVELOPMENT'],
     javascript: ['JavaScript','Adds the logic and interactivity behind calculators, forms, dashboards and browser-based tools.','WEB DEVELOPMENT'],
-    n8n: ['n8n','Connects apps and services into automated workflows, moving information between systems and reducing repetitive manual work. Used in the Dorpspootjes automation.','WORKFLOW AUTOMATION'],
+    n8n: ['n8n','Connects apps and services into automated workflows, moving information between systems and reducing repetitive manual work.','WORKFLOW AUTOMATION'],
     supabase: ['Supabase','Provides backend services such as a database, authentication and secure data access for web applications.','BACKEND & DATA'],
     vercel: ['Vercel','Hosts and deploys websites and web applications, with a streamlined path from code changes to a live release.','CLOUD & DEPLOYMENT'],
     github: ['GitHub','Stores and versions project code, tracks changes and supports collaboration and controlled releases.','CODE & VERSION CONTROL'],
