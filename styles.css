@@ -82,3 +82,6 @@
 
 /* Make the customer account easy to find in the mobile menu. */
 @media (max-width:650px){.nav-links .nav-account{order:-1;display:flex;align-items:center;justify-content:center;margin:0 0 12px;padding:14px 16px;border:1px solid #168ee4;border-radius:7px;background:linear-gradient(105deg,#102b47,#0d1b2c);color:#eaf6ff;font-weight:800;text-align:center}.nav-links .nav-cta{order:1}}
+
+/* Preview-first pricing reassurance */
+.preview-assurance{display:flex;align-items:center;gap:22px;margin:0 0 22px;padding:22px 25px;border:1px solid #287bdc66;border-radius:10px;background:linear-gradient(105deg,#10243a,#0d1928)}.preview-assurance-mark{flex:0 0 auto;padding:9px 12px;border:1px solid #2b9ee777;border-radius:6px;color:#67d7ff;font:10px 'DM Mono',monospace;letter-spacing:1px}.preview-assurance strong{display:block;font-size:15px;color:#edf5ff}.preview-assurance p{margin:7px 0 0;color:#9aadc2;font-size:11px;line-height:1.75;max-width:760px}@media(max-width:650px){.preview-assurance{align-items:flex-start;flex-direction:column;gap:12px;padding:19px}}
