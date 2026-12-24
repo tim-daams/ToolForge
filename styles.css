@@ -357,3 +357,11 @@
 .giveaway-x-mark{position:absolute;right:15px;bottom:13px;z-index:1;display:grid;place-items:center;width:30px;height:30px;border:1px solid #b9d8ed66;border-radius:50%;background:#07101dcc;color:#fff;font-size:16px}
 @media(max-width:650px){.giveaway-wrap{padding-top:12px;padding-bottom:12px}.giveaway-banner{grid-template-columns:1fr;min-height:0}.giveaway-media{grid-row:1;min-height:0;aspect-ratio:16/9}.giveaway-media video{min-height:0;aspect-ratio:16/9}.giveaway-media:after{background:linear-gradient(0deg,#07101d38,transparent 35%)}.giveaway-copy{padding:21px 20px 23px}.giveaway-copy h2{font-size:25px;max-width:420px}.giveaway-copy p{font-size:11px}.giveaway-link{margin-top:16px}}
 @media(prefers-reduced-motion:reduce){.giveaway-banner{transition:none}.giveaway-banner:hover{transform:none}}
+
+
+/* Demo Lab is the flagship destination: keep it prominent and consistent across pages. */
+.nav-demo-featured{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #287bdc88;border-radius:7px;color:#eaf6ff!important;background:linear-gradient(110deg,#102b47,#0c1d31);box-shadow:inset 0 1px #ffffff0b,0 0 18px #0878ff16;white-space:nowrap}
+.nav-demo-featured span{color:#56d2ff}
+.nav-demo-featured:hover,.nav-demo-featured.active{border-color:#48baff;background:linear-gradient(110deg,#123b60,#10243a);box-shadow:0 0 22px #0878ff25}
+@media(max-width:850px) and (min-width:651px){.nav-links{gap:10px;font-size:10px}.nav-demo-featured{padding:8px 9px}}
+@media(max-width:650px){.nav-demo-featured{justify-content:center;margin:5px 0;padding:13px;border-color:#287bdc88;background:#102b47}.nav-links .nav-account{text-align:center}}
