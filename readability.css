@@ -81,3 +81,12 @@ body .execution-log p { font-size: max(12px, 1em) !important; }
   body li { font-size: max(14px, 1em) !important; }
   body small { font-size: max(12px, 1em) !important; }
 }
+
+
+/* Keep the technology stack available without making it a full homepage section. */
+.studio-tech-details { margin-top: 1.5rem; border: 1px solid rgba(115, 160, 205, .2); border-radius: 14px; background: rgba(12, 24, 42, .55); overflow: hidden; }
+.studio-tech-details > summary { cursor: pointer; list-style: none; padding: 1rem 1.2rem; color: #b8d5f3; font-weight: 700; }
+.studio-tech-details > summary::-webkit-details-marker { display: none; }
+.studio-tech-details > summary::after { content: '+'; float: right; color: #69d7ed; }
+.studio-tech-details[open] > summary::after { content: '−'; }
+.studio-tech-details > .stack-panel { padding: 0 1.2rem 1.2rem; }
