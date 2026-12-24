@@ -13,6 +13,8 @@ const closeNavDropdowns = () => {
   nav?.querySelectorAll('.nav-dropdown[open]').forEach(dropdown => dropdown.removeAttribute('open'));
 };
 window.addEventListener('scroll', closeNavDropdowns, { passive: true });
+// On mobile the navigation panel itself is the scroll container, not the window.
+nav?.addEventListener('scroll', closeNavDropdowns, { passive: true });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeNavDropdowns();
 });
