@@ -114,7 +114,7 @@
     crafts.forEach(({spec,el,svg},i)=>{
       if(!reducedMotion.matches) spec._theta=(spec._theta ?? spec.start)+spec.speed*dt;
       const theta=spec._theta ?? spec.start;
-      const p=point3D(spec,theta,1),q=point3D(spec,theta+.008,1);
+      const p=point3D(spec,theta,1),q=point3D(spec,theta+(spec.speed>=0?.008:-.008),1);
       const a=project(p),b=project(q);
       const x=cx+(a.x-300)*scale,y=cy+(a.y-300)*scale;
       const tx=cx+(b.x-300)*scale,ty=cy+(b.y-300)*scale;
