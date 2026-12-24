@@ -48,6 +48,12 @@ async function fetchPage(input) {
 function json(res,status,body){return res.status(status).json(body)}
 const SUPABASE_URL='https://hhlgruvqbxzdtktlhhrt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
+function getMysteryShopperAccess(user){
+  const adminEmails=(process.env.MYSTERY_SHOPPER_ADMIN_EMAILS||'').split(',').map(x=>x.trim().toLowerCase()).filter(Boolean);
+  const isAdmin=!!user?.email&&adminEmails.includes(user.email.toLowerCase());
+  // No scan caps during the private testing phase. A future member tier can be limited independently.
+  return {role:isAdmin?'admin':'member',unlimited:true};
+}
 async function getAuthenticatedUser(req){
   const authorization=req.headers.authorization||req.headers.Authorization||'';
   const token=String(authorization).replace(/^Bearer\s+/i,'').trim();
@@ -105,7 +111,7 @@ ${JSON.stringify(evidence)}`;
     if(!output)return json(res,502,{error:'The AI returned an empty analysis.'});
     let analysis;try{analysis=JSON.parse(output)}catch{return json(res,502,{error:'The AI returned an unreadable report. Please try again.'})}
     const arr=(v,max)=>Array.isArray(v)?v.slice(0,max):[];
-    return json(res,200,{url:home.url,title:home.title,pagesScanned:pages.length,analysis:{
+    return json(res,200,{url:home.url,title:home.title,pagesScanned:pages.length,access:getMysteryShopperAccess(user),analysis:{
       verdict:String(analysis.verdict||'').slice(0,900),
       firstImpression:analysis.firstImpression||{},offerClarity:analysis.offerClarity||{},customerJourney:analysis.customerJourney||{},trust:analysis.trust||{},conversion:analysis.conversion||{},
       strengths:arr(analysis.strengths,4),frictions:arr(analysis.frictions,5),actions:arr(analysis.actions,5),customerQuestions:arr(analysis.customerQuestions,3),coverage:String(analysis.coverage||'').slice(0,500)
