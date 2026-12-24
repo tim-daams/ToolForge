@@ -66,98 +66,110 @@
       <div class="hero-visual reveal" aria-label="Abstract ToolForge interface illustration">
 <div class="globe-stage" aria-label="Interactive 3D Mars">
           <div class="globe-aura"></div><div class="globe-orbit globe-orbit-a"></div><div class="globe-orbit globe-orbit-b"></div><div class="globe-orbit globe-orbit-c"></div>
-          <canvas class="globe-canvas" id="toolforgeGlobe" role="img" aria-label="A rotating 3D planet Mars rendered with shaded surface detail"></canvas>
-<svg class="hero-flight-system" viewBox="0 0 600 600" aria-hidden="true">
-<defs>
- <linearGradient id="hero-ship-hull" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0fbff"/><stop offset=".45" stop-color="#8ec8e8"/><stop offset="1" stop-color="#24517f"/></linearGradient>
- <filter id="hero-ship-glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
- <path id="hero-route-1" d="M300 112 C255 48 198 30 142 62 S55 163 94 236 S218 296 300 112"/>
- <path id="hero-route-2" d="M488 300 C552 248 566 174 526 112 S412 52 344 88 S326 190 488 300"/>
- <path id="hero-route-3" d="M300 488 C374 548 454 550 510 488 S543 367 485 330 S362 328 300 488"/>
- <path id="hero-route-4" d="M112 300 C48 356 36 430 84 489 S201 544 259 503 S274 397 112 300"/>
-</defs>
-<g class="hero-flight-trails">
- <path d="M300 112 C255 48 198 30 142 62 S55 163 94 236 S218 296 300 112"/>
- <path d="M488 300 C552 248 566 174 526 112 S412 52 344 88 S326 190 488 300"/>
- <path d="M300 488 C374 548 454 550 510 488 S543 367 485 330 S362 328 300 488"/>
- <path d="M112 300 C48 356 36 430 84 489 S201 544 259 503 S274 397 112 300"/>
-</g><g class="hero-flight hero-flight-1">
- <g class="hero-label"><rect class="hero-flight-label" x="-112" y="-13" width="72" height="26" rx="7"/><text class="hero-flight-text" x="-76" y="4">WEB</text>
-  <animateMotion dur="13s" begin="-3s" repeatCount="indefinite" rotate="0" calcMode="spline" keyTimes="0;.13;.76;1" keyPoints="0;.09;.91;1" keySplines=".4 0 .8 .2;.2 .8 .3 1;.4 0 .8 .2"><mpath href="#hero-route-1"/></animateMotion>
- </g>
- <g class="hero-ship"><g class="hero-exhaust">
-   <path class="hero-flame-outer" d="M-23 -4 Q-39 -8 -57 0 Q-39 8 -23 4Z"/>
-   <path class="hero-flame-inner" d="M-23 -2 Q-34 -4 -45 0 Q-34 4 -23 2Z"/>
-   <circle class="hero-smoke" cx="-36" cy="0" r="5"><animate attributeName="r" values="3;8;12" dur="1.25s" repeatCount="indefinite"/><animate attributeName="opacity" values=".65;.3;0" dur="1.25s" repeatCount="indefinite"/></circle>
-   <circle class="hero-smoke" cx="-48" cy="-2" r="7"><animate attributeName="r" values="4;10;15" dur="1.55s" begin="-.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;.25;0" dur="1.55s" begin="-.4s" repeatCount="indefinite"/></circle>
-   <circle class="hero-smoke" cx="-58" cy="3" r="5"><animate attributeName="r" values="3;8;13" dur="1.4s" begin="-.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;.2;0" dur="1.4s" begin="-.8s" repeatCount="indefinite"/></circle>
-   <animate attributeName="opacity" dur="13s" begin="-3s" repeatCount="indefinite" values="0;1;.22;.12;1;0;0" keyTimes="0;.08;.2;.72;.84;.94;1"/>
+          <svg class="hero-flight-system hero-flight-back" viewBox="0 0 600 600" aria-hidden="true">
+ <defs>
+  <linearGradient id="mars-back-hull" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d9"/><stop offset=".45" stop-color="#e7a477"/><stop offset="1" stop-color="#713b32"/></linearGradient>
+  <path id="mars-back-back-a" d="M18 208 C150 360 450 360 582 208"/><path id="mars-back-back-b" d="M18 390 C150 240 450 240 582 390"/><path id="mars-back-back-c" d="M80 18 C180 180 420 420 520 582"/><path id="mars-back-back-d" d="M520 18 C420 180 180 420 80 582"/>
+ </defs>
+ <g class="hero-flight-trails"><path d="M18 208 C150 360 450 360 582 208"/><path d="M18 390 C150 240 450 240 582 390"/><path d="M80 18 C180 180 420 420 520 582"/><path d="M520 18 C420 180 180 420 80 582"/></g>
+ <g class="hero-flight hero-flight-back-ship">
+  <g class="hero-rocket">
+   <path class="hero-flame-outer" d="M-20 -4 Q-39 -8 -57 0 Q-39 8 -20 4Z"/>
+   <path class="hero-flame-inner" d="M-20 -2 Q-34 -4 -46 0 Q-34 4 -20 2Z"/>
+   <path class="hero-wing" d="M-12 -5 L-23 -17 L3 -9 L10 -5Z M-12 5 L-23 17 L3 9 L10 5Z"/>
+   <path class="hero-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
+   <path class="hero-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/>
+   <circle cx="-22" cy="0" r="2.5" fill="#fff3df"/>
   </g>
-  <path class="hero-engine-flare" d="M-25 -3 Q-52 0 -25 3Z"/>
-  <path class="hero-wing" d="M-13 -5 L-23 -17 L2 -9 L10 -5Z M-13 5 L-23 17 L2 9 L10 5Z"/>
-  <path class="hero-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
-  <path class="hero-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/><circle cx="-22" cy="0" r="2.5" fill="#eaffff"/>
-  <animateMotion dur="13s" begin="-3s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;.13;.76;1" keyPoints="0;.09;.91;1" keySplines=".4 0 .8 .2;.2 .8 .3 1;.4 0 .8 .2"><mpath href="#hero-route-1"/></animateMotion>
- </g>
- <animate attributeName="opacity" dur="13s" begin="-3s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.08;.76;.9;1"/>
-</g><g class="hero-flight hero-flight-2">
- <g class="hero-label"><rect class="hero-flight-label" x="-112" y="-13" width="72" height="26" rx="7"/><text class="hero-flight-text" x="-76" y="4">APPS</text>
-  <animateMotion dur="16s" begin="-7s" repeatCount="indefinite" rotate="0" calcMode="spline" keyTimes="0;.13;.76;1" keyPoints="0;.09;.91;1" keySplines=".4 0 .8 .2;.2 .8 .3 1;.4 0 .8 .2"><mpath href="#hero-route-2"/></animateMotion>
- </g>
- <g class="hero-ship"><g class="hero-exhaust">
-   <path class="hero-flame-outer" d="M-23 -4 Q-39 -8 -57 0 Q-39 8 -23 4Z"/>
-   <path class="hero-flame-inner" d="M-23 -2 Q-34 -4 -45 0 Q-34 4 -23 2Z"/>
-   <circle class="hero-smoke" cx="-36" cy="0" r="5"><animate attributeName="r" values="3;8;12" dur="1.25s" repeatCount="indefinite"/><animate attributeName="opacity" values=".65;.3;0" dur="1.25s" repeatCount="indefinite"/></circle>
-   <circle class="hero-smoke" cx="-48" cy="-2" r="7"><animate attributeName="r" values="4;10;15" dur="1.55s" begin="-.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;.25;0" dur="1.55s" begin="-.4s" repeatCount="indefinite"/></circle>
-   <circle class="hero-smoke" cx="-58" cy="3" r="5"><animate attributeName="r" values="3;8;13" dur="1.4s" begin="-.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;.2;0" dur="1.4s" begin="-.8s" repeatCount="indefinite"/></circle>
-   <animate attributeName="opacity" dur="16s" begin="-7s" repeatCount="indefinite" values="0;1;.22;.12;1;0;0" keyTimes="0;.08;.2;.72;.84;.94;1"/>
+  <animateMotion dur="14s" begin="-2s" repeatCount="indefinite" rotate="auto" calcMode="linear"><mpath href="#mars-back-back-a"/></animateMotion>
+  <animate attributeName="opacity" dur="14s" begin="-2s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.08;.9;1"/>
+ </g><g class="hero-flight hero-flight-back-ship">
+  <g class="hero-rocket">
+   <path class="hero-flame-outer" d="M-20 -4 Q-39 -8 -57 0 Q-39 8 -20 4Z"/>
+   <path class="hero-flame-inner" d="M-20 -2 Q-34 -4 -46 0 Q-34 4 -20 2Z"/>
+   <path class="hero-wing" d="M-12 -5 L-23 -17 L3 -9 L10 -5Z M-12 5 L-23 17 L3 9 L10 5Z"/>
+   <path class="hero-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
+   <path class="hero-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/>
+   <circle cx="-22" cy="0" r="2.5" fill="#fff3df"/>
   </g>
-  <path class="hero-engine-flare" d="M-25 -3 Q-52 0 -25 3Z"/>
-  <path class="hero-wing" d="M-13 -5 L-23 -17 L2 -9 L10 -5Z M-13 5 L-23 17 L2 9 L10 5Z"/>
-  <path class="hero-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
-  <path class="hero-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/><circle cx="-22" cy="0" r="2.5" fill="#eaffff"/>
-  <animateMotion dur="16s" begin="-7s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;.13;.76;1" keyPoints="0;.09;.91;1" keySplines=".4 0 .8 .2;.2 .8 .3 1;.4 0 .8 .2"><mpath href="#hero-route-2"/></animateMotion>
- </g>
- <animate attributeName="opacity" dur="16s" begin="-7s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.08;.76;.9;1"/>
-</g><g class="hero-flight hero-flight-3">
- <g class="hero-label"><rect class="hero-flight-label" x="-112" y="-13" width="72" height="26" rx="7"/><text class="hero-flight-text" x="-76" y="4">AI</text>
-  <animateMotion dur="14s" begin="-11s" repeatCount="indefinite" rotate="0" calcMode="spline" keyTimes="0;.13;.76;1" keyPoints="0;.09;.91;1" keySplines=".4 0 .8 .2;.2 .8 .3 1;.4 0 .8 .2"><mpath href="#hero-route-3"/></animateMotion>
- </g>
- <g class="hero-ship"><g class="hero-exhaust">
-   <path class="hero-flame-outer" d="M-23 -4 Q-39 -8 -57 0 Q-39 8 -23 4Z"/>
-   <path class="hero-flame-inner" d="M-23 -2 Q-34 -4 -45 0 Q-34 4 -23 2Z"/>
-   <circle class="hero-smoke" cx="-36" cy="0" r="5"><animate attributeName="r" values="3;8;12" dur="1.25s" repeatCount="indefinite"/><animate attributeName="opacity" values=".65;.3;0" dur="1.25s" repeatCount="indefinite"/></circle>
-   <circle class="hero-smoke" cx="-48" cy="-2" r="7"><animate attributeName="r" values="4;10;15" dur="1.55s" begin="-.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;.25;0" dur="1.55s" begin="-.4s" repeatCount="indefinite"/></circle>
-   <circle class="hero-smoke" cx="-58" cy="3" r="5"><animate attributeName="r" values="3;8;13" dur="1.4s" begin="-.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;.2;0" dur="1.4s" begin="-.8s" repeatCount="indefinite"/></circle>
-   <animate attributeName="opacity" dur="14s" begin="-11s" repeatCount="indefinite" values="0;1;.22;.12;1;0;0" keyTimes="0;.08;.2;.72;.84;.94;1"/>
+  <animateMotion dur="17s" begin="-8s" repeatCount="indefinite" rotate="auto" calcMode="linear"><mpath href="#mars-back-back-b"/></animateMotion>
+  <animate attributeName="opacity" dur="17s" begin="-8s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.08;.9;1"/>
+ </g><g class="hero-flight hero-flight-back-ship">
+  <g class="hero-rocket">
+   <path class="hero-flame-outer" d="M-20 -4 Q-39 -8 -57 0 Q-39 8 -20 4Z"/>
+   <path class="hero-flame-inner" d="M-20 -2 Q-34 -4 -46 0 Q-34 4 -20 2Z"/>
+   <path class="hero-wing" d="M-12 -5 L-23 -17 L3 -9 L10 -5Z M-12 5 L-23 17 L3 9 L10 5Z"/>
+   <path class="hero-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
+   <path class="hero-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/>
+   <circle cx="-22" cy="0" r="2.5" fill="#fff3df"/>
   </g>
-  <path class="hero-engine-flare" d="M-25 -3 Q-52 0 -25 3Z"/>
-  <path class="hero-wing" d="M-13 -5 L-23 -17 L2 -9 L10 -5Z M-13 5 L-23 17 L2 9 L10 5Z"/>
-  <path class="hero-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
-  <path class="hero-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/><circle cx="-22" cy="0" r="2.5" fill="#eaffff"/>
-  <animateMotion dur="14s" begin="-11s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;.13;.76;1" keyPoints="0;.09;.91;1" keySplines=".4 0 .8 .2;.2 .8 .3 1;.4 0 .8 .2"><mpath href="#hero-route-3"/></animateMotion>
- </g>
- <animate attributeName="opacity" dur="14s" begin="-11s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.08;.76;.9;1"/>
-</g><g class="hero-flight hero-flight-4">
- <g class="hero-label"><rect class="hero-flight-label" x="-112" y="-13" width="72" height="26" rx="7"/><text class="hero-flight-text" x="-76" y="4">MOBILE</text>
-  <animateMotion dur="18s" begin="-15s" repeatCount="indefinite" rotate="0" calcMode="spline" keyTimes="0;.13;.76;1" keyPoints="0;.09;.91;1" keySplines=".4 0 .8 .2;.2 .8 .3 1;.4 0 .8 .2"><mpath href="#hero-route-4"/></animateMotion>
- </g>
- <g class="hero-ship"><g class="hero-exhaust">
-   <path class="hero-flame-outer" d="M-23 -4 Q-39 -8 -57 0 Q-39 8 -23 4Z"/>
-   <path class="hero-flame-inner" d="M-23 -2 Q-34 -4 -45 0 Q-34 4 -23 2Z"/>
-   <circle class="hero-smoke" cx="-36" cy="0" r="5"><animate attributeName="r" values="3;8;12" dur="1.25s" repeatCount="indefinite"/><animate attributeName="opacity" values=".65;.3;0" dur="1.25s" repeatCount="indefinite"/></circle>
-   <circle class="hero-smoke" cx="-48" cy="-2" r="7"><animate attributeName="r" values="4;10;15" dur="1.55s" begin="-.4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;.25;0" dur="1.55s" begin="-.4s" repeatCount="indefinite"/></circle>
-   <circle class="hero-smoke" cx="-58" cy="3" r="5"><animate attributeName="r" values="3;8;13" dur="1.4s" begin="-.8s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;.2;0" dur="1.4s" begin="-.8s" repeatCount="indefinite"/></circle>
-   <animate attributeName="opacity" dur="18s" begin="-15s" repeatCount="indefinite" values="0;1;.22;.12;1;0;0" keyTimes="0;.08;.2;.72;.84;.94;1"/>
+  <animateMotion dur="19s" begin="-12s" repeatCount="indefinite" rotate="auto" calcMode="linear"><mpath href="#mars-back-back-c"/></animateMotion>
+  <animate attributeName="opacity" dur="19s" begin="-12s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.08;.9;1"/>
+ </g><g class="hero-flight hero-flight-back-ship">
+  <g class="hero-rocket">
+   <path class="hero-flame-outer" d="M-20 -4 Q-39 -8 -57 0 Q-39 8 -20 4Z"/>
+   <path class="hero-flame-inner" d="M-20 -2 Q-34 -4 -46 0 Q-34 4 -20 2Z"/>
+   <path class="hero-wing" d="M-12 -5 L-23 -17 L3 -9 L10 -5Z M-12 5 L-23 17 L3 9 L10 5Z"/>
+   <path class="hero-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
+   <path class="hero-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/>
+   <circle cx="-22" cy="0" r="2.5" fill="#fff3df"/>
   </g>
-  <path class="hero-engine-flare" d="M-25 -3 Q-52 0 -25 3Z"/>
-  <path class="hero-wing" d="M-13 -5 L-23 -17 L2 -9 L10 -5Z M-13 5 L-23 17 L2 9 L10 5Z"/>
-  <path class="hero-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
-  <path class="hero-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/><circle cx="-22" cy="0" r="2.5" fill="#eaffff"/>
-  <animateMotion dur="18s" begin="-15s" repeatCount="indefinite" rotate="auto" calcMode="spline" keyTimes="0;.13;.76;1" keyPoints="0;.09;.91;1" keySplines=".4 0 .8 .2;.2 .8 .3 1;.4 0 .8 .2"><mpath href="#hero-route-4"/></animateMotion>
+  <animateMotion dur="16s" begin="-5s" repeatCount="indefinite" rotate="auto" calcMode="linear"><mpath href="#mars-back-back-d"/></animateMotion>
+  <animate attributeName="opacity" dur="16s" begin="-5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.08;.9;1"/>
  </g>
- <animate attributeName="opacity" dur="18s" begin="-15s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.08;.76;.9;1"/>
-</g></svg>
+ </svg><canvas class="globe-canvas" id="toolforgeGlobe" role="img" aria-label="A rotating 3D planet Mars rendered with shaded surface detail"></canvas><svg class="hero-flight-system hero-flight-front" viewBox="0 0 600 600" aria-hidden="true">
+ <defs>
+  <linearGradient id="mars-front-hull" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d9"/><stop offset=".45" stop-color="#e7a477"/><stop offset="1" stop-color="#713b32"/></linearGradient>
+  <path id="mars-front-front-a" d="M18 270 C145 115 455 115 582 270"/><path id="mars-front-front-b" d="M18 330 C145 485 455 485 582 330"/><path id="mars-front-front-c" d="M120 18 C220 160 380 440 480 582"/><path id="mars-front-front-d" d="M480 18 C380 160 220 440 120 582"/>
+ </defs>
+ <g class="hero-flight-trails"><path d="M18 270 C145 115 455 115 582 270"/><path d="M18 330 C145 485 455 485 582 330"/><path d="M120 18 C220 160 380 440 480 582"/><path d="M480 18 C380 160 220 440 120 582"/></g>
+ <g class="hero-flight hero-flight-front-ship">
+  <g class="hero-rocket">
+   <path class="hero-flame-outer" d="M-20 -4 Q-39 -8 -57 0 Q-39 8 -20 4Z"/>
+   <path class="hero-flame-inner" d="M-20 -2 Q-34 -4 -46 0 Q-34 4 -20 2Z"/>
+   <path class="hero-wing" d="M-12 -5 L-23 -17 L3 -9 L10 -5Z M-12 5 L-23 17 L3 9 L10 5Z"/>
+   <path class="hero-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
+   <path class="hero-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/>
+   <circle cx="-22" cy="0" r="2.5" fill="#fff3df"/>
+  </g>
+  <animateMotion dur="13s" begin="-6s" repeatCount="indefinite" rotate="auto" calcMode="linear"><mpath href="#mars-front-front-a"/></animateMotion>
+  <animate attributeName="opacity" dur="13s" begin="-6s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.08;.9;1"/>
+ </g><g class="hero-flight hero-flight-front-ship">
+  <g class="hero-rocket">
+   <path class="hero-flame-outer" d="M-20 -4 Q-39 -8 -57 0 Q-39 8 -20 4Z"/>
+   <path class="hero-flame-inner" d="M-20 -2 Q-34 -4 -46 0 Q-34 4 -20 2Z"/>
+   <path class="hero-wing" d="M-12 -5 L-23 -17 L3 -9 L10 -5Z M-12 5 L-23 17 L3 9 L10 5Z"/>
+   <path class="hero-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
+   <path class="hero-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/>
+   <circle cx="-22" cy="0" r="2.5" fill="#fff3df"/>
+  </g>
+  <animateMotion dur="18s" begin="-10s" repeatCount="indefinite" rotate="auto" calcMode="linear"><mpath href="#mars-front-front-b"/></animateMotion>
+  <animate attributeName="opacity" dur="18s" begin="-10s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.08;.9;1"/>
+ </g><g class="hero-flight hero-flight-front-ship">
+  <g class="hero-rocket">
+   <path class="hero-flame-outer" d="M-20 -4 Q-39 -8 -57 0 Q-39 8 -20 4Z"/>
+   <path class="hero-flame-inner" d="M-20 -2 Q-34 -4 -46 0 Q-34 4 -20 2Z"/>
+   <path class="hero-wing" d="M-12 -5 L-23 -17 L3 -9 L10 -5Z M-12 5 L-23 17 L3 9 L10 5Z"/>
+   <path class="hero-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
+   <path class="hero-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/>
+   <circle cx="-22" cy="0" r="2.5" fill="#fff3df"/>
+  </g>
+  <animateMotion dur="15s" begin="-3s" repeatCount="indefinite" rotate="auto" calcMode="linear"><mpath href="#mars-front-front-c"/></animateMotion>
+  <animate attributeName="opacity" dur="15s" begin="-3s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.08;.9;1"/>
+ </g><g class="hero-flight hero-flight-front-ship">
+  <g class="hero-rocket">
+   <path class="hero-flame-outer" d="M-20 -4 Q-39 -8 -57 0 Q-39 8 -20 4Z"/>
+   <path class="hero-flame-inner" d="M-20 -2 Q-34 -4 -46 0 Q-34 4 -20 2Z"/>
+   <path class="hero-wing" d="M-12 -5 L-23 -17 L3 -9 L10 -5Z M-12 5 L-23 17 L3 9 L10 5Z"/>
+   <path class="hero-hull" d="M-24 0 L-12 -7 L8 -8 Q20 -7 29 0 Q20 7 8 8 L-12 7Z"/>
+   <path class="hero-window" d="M13 -4 Q22 -2 24 0 Q22 2 13 4Z"/>
+   <circle cx="-22" cy="0" r="2.5" fill="#fff3df"/>
+  </g>
+  <animateMotion dur="20s" begin="-14s" repeatCount="indefinite" rotate="auto" calcMode="linear"><mpath href="#mars-front-front-d"/></animateMotion>
+  <animate attributeName="opacity" dur="20s" begin="-14s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.08;.9;1"/>
+ </g>
+ </svg>
+
           <div class="globe-tag globe-tag-top"><span class="globe-tag-dot"></span> CONNECTED / WORLDWIDE</div>
           <div class="globe-tag globe-tag-bottom"><b>01</b><span>IDEAS INTO SYSTEMS</span></div><div class="globe-scan"></div>
         </div>
