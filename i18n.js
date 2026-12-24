@@ -25,7 +25,7 @@
     'Custom dashboards & forms':'Dashboards en formulieren op maat','Internal business tools':'Interne bedrijfstools','Workflow-focused interfaces':'Interfaces gericht op werkprocessen','Discuss your app':'Bespreek je app',
     'Learn to turn your own ideas into working websites and digital tools with practical, personal guidance — even if you\'re starting from zero.':'Leer je eigen ideeën omzetten in werkende websites en digitale tools met praktische, persoonlijke begeleiding — ook als je vanaf nul begint.',
     'Build websites with AI':'Websites bouwen met AI','Turn ideas into working tools':'Ideeën omzetten in werkende tools','GitHub, Vercel & publishing':'GitHub, Vercel en publiceren','Explore 1-on-1 learning':'Ontdek 1-op-1 begeleiding',
-    'TOOLFORGE / DEMO LAB':'TOOLFORGE / DEMO LAB','Don\'t just take our word for it.':'Neem het niet alleen van ons aan.','Try the tools.':'Probeer de tools.','Explore working concept demos: a quote calculator, booking flow and business dashboard.':'Probeer werkende conceptdemo’s: een offertecalculator, boekingsproces en bedrijfsdashboard.',
+    'TOOLFORGE / DEMO LAB':'TOOLFORGE / DEMO LAB','Don\'t just take our word for it.':'Neem het niet alleen van ons aan.','Try the tools.':'Probeer de tools.','Explore working concept demos: a quote calculator, booking flow and business dashboard.':'Ontdek zes interactieve conceptdemo’s: offertes, planning, dashboards, CRM, voorraadbeheer en workflowautomatisering.',
     '02 / TRY A MINI DEMO':'02 / PROBEER EEN MINI-DEMO','See the idea.':'Zie het idee.','Feel the difference.':'Ervaar het verschil.','A good tool makes a complicated task feel simple. Try this sample quote calculator — the real version is tailored to your services, prices and rules.':'Een goede tool maakt ingewikkeld werk eenvoudig. Probeer deze voorbeeldcalculator — de echte versie wordt afgestemd op jouw diensten, prijzen en voorwaarden.',
     'SAMPLE DEMO — NOT A LIVE CUSTOMER QUOTE':'VOORBEELD — GEEN ECHTE KLANTENOFFERTЕ','QUICK QUOTE BUILDER':'SNELLE OFFERTECALCULATOR','Choose a service':'Kies een dienst','Standard service — €150':'Standaarddienst — €150','Premium service — €250':'Premiumdienst — €250','Complete package — €400':'Compleet pakket — €400','Quantity':'Aantal','Priority delivery':'Spoedlevering','+15% of subtotal':'+15% van subtotaal','ESTIMATED TOTAL':'GESCHAT TOTAAL','Illustrative pricing only. Your actual calculator can use any pricing rules you need.':'Dit zijn voorbeeldprijzen. Je eigen calculator kan elke gewenste prijsregel gebruiken.',
     '02 / THE PROCESS':'02 / HET PROCES','From rough idea':'Van eerste idee','to ready-to-use.':'naar klaar voor gebruik.','No mystery process or endless development cycle. We keep the scope clear, build what matters and make the handover straightforward.':'Geen onduidelijk proces of eindeloos ontwikkeltraject. We houden de opdracht helder, bouwen wat nodig is en zorgen voor een soepele oplevering.',
@@ -85,7 +85,7 @@
     'Your enquiry could not be sent. Please try again or copy your details and contact ToolForge directly.':'Je aanvraag kon niet worden verstuurd. Probeer het opnieuw of kopieer je gegevens en neem rechtstreeks contact op met ToolForge.'
   });
   Object.assign(translations, {
-    "$299":"€280", "$499":"€467", "$799":"€748", "$70":"€66",
+    "$299":"€280", "$499":"€467", "$799":"€748", "$70":"€70",
     "/ hour":"/ uur",
     "FREE PREVIEW":"GRATIS PREVIEW",
     "See what you’re getting before you pay.":"Bekijk wat je krijgt voordat je betaalt.",
@@ -99,7 +99,7 @@
     "I build the approved tool, complete the agreed review rounds and launch it on your domain.":"Ik bouw de goedgekeurde tool, rond de afgesproken correctierondes af en zet deze live op jouw domein.",
     "Do I have to pay before I see a preview?":"Moet ik betalen voordat ik een preview zie?",
     "No. You receive a tailored preview first, at no cost. Payment is only due after you approve the preview and the final fixed quote.":"Nee. Je ontvangt eerst gratis een preview op maat. Je betaalt pas nadat je de preview en de definitieve vaste offerte hebt goedgekeurd.",
-    "A personal 1-on-1 session costs $70 for 60 minutes.":"Een persoonlijke 1-op-1 sessie kost €66 voor 60 minuten."
+    "A personal 1-on-1 session costs $70 for 60 minutes.":"Een persoonlijke 1-op-1 sessie kost €70 voor 60 minuten."
   });
   if (!nl) return;
   document.documentElement.lang = 'nl';
@@ -110,9 +110,6 @@
     const key = node.nodeValue.trim();
     if (translations[key]) node.nodeValue = node.nodeValue.replace(key, translations[key]);
   }
-  document.title = location.pathname.includes('demos') ? 'Live demo’s — ToolForge' : 'ToolForge — Praktische tools voor jouw bedrijf';
-  const desc = document.querySelector('meta[name="description"]');
-  if (desc) desc.content = location.pathname.includes('demos') ? 'Ontdek interactieve ToolForge conceptdemo’s: offertecalculator, boekingssysteem en bedrijfsdashboard.' : 'ToolForge bouwt praktische offertecalculators, boekingssystemen en webtools voor moderne bedrijven.';
   document.querySelectorAll('a[href]').forEach(a => {
     const href = a.getAttribute('href');
     if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
@@ -128,7 +125,7 @@
       'Starter — $299':'Starter — €280',
       'Pro — $499':'Pro — €467',
       'Custom — $799':'Maatwerk — €748',
-      'ToolForge Learn — 1-on-1 session ($70 / 60 minutes)':'ToolForge Learn — 1-op-1 sessie (€66 / 60 minuten)'
+      'ToolForge Learn — 1-on-1 session ($70 / 60 minutes)':'ToolForge Learn — 1-op-1 sessie (€70 / 60 minuten)'
     };
     if (localizedPackages[link.dataset.package]) link.dataset.package = localizedPackages[link.dataset.package];
   });
