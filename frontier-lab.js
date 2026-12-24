@@ -38,16 +38,14 @@ voiceForm?.addEventListener('submit',async e=>{
  try{
   const response=await fetch('/api/frontier-ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:'chat',messages:voiceHistory.slice(-12)})});
   const data=await response.json();if(!response.ok)throw Error(data.error||copy.fallback);
-  pending.querySelector('p').textContent=data.reply;voiceHistory.push({role:'assistant',text:data.reply});
+  pending.querySelector('p').textContent=data.reply;voiceHistory.push({role:'assistant',text:data.reply});if(window.forgeSpeakReply)window.forgeSpeakReply(data.reply);
  }catch(err){pending.querySelector('p').textContent=(nl?'AI tijdelijk niet beschikbaar: ':'AI temporarily unavailable: ')+err.message;voiceHistory.pop()}
  finally{voiceBusy=false;if(send){send.disabled=false;send.textContent=nl?'Verstuur ↗':'Send ↗'};chat.scrollTop=chat.scrollHeight}
 });
-if(chat){const controls=document.createElement('div');controls.className='voice-tools';controls.innerHTML='<button type="button" id="voice-speak">'+(nl?'Antwoord voorlezen':'Read reply aloud')+'</button><button type="button" id="voice-listen">'+(nl?'Spreekvraag':'Speak')+'</button><span id="voice-capability"></span>';chat.parentNode.insertBefore(controls,chat.nextSibling);
- let lastReply=copy.greet;
- const observer=new MutationObserver(()=>{const p=chat.querySelector('.chat-line.agent:last-child p');if(p)lastReply=p.textContent});
- observer.observe(chat,{childList:true,subtree:true});
- $('voice-speak')?.addEventListener('click',()=>{if(!('speechSynthesis'in window))return;$('voice-capability').textContent=nl?'Voorlezen gestart':'Speaking';const u=new SpeechSynthesisUtterance(lastReply);u.lang=nl?'nl-NL':'en-US';speechSynthesis.cancel();speechSynthesis.speak(u)});
+if(chat){const controls=document.createElement('div');controls.className='voice-tools';controls.innerHTML='<button type="button" id="voice-listen">'+(nl?'Spreekvraag':'Speak')+'</button><span id="voice-capability"></span>';chat.parentNode.insertBefore(controls,chat.nextSibling);
+ const speakReply=message=>{if(!('speechSynthesis'in window)||!message)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(message);u.lang=nl?'nl-NL':'en-US';u.rate=1;speechSynthesis.speak(u);$('voice-capability').textContent=nl?'Antwoord wordt uitgesproken…':'Speaking reply…'}catch(e){$('voice-capability').textContent=nl?'Gesproken antwoord niet beschikbaar':'Spoken reply unavailable'}};
  $('voice-listen')?.addEventListener('click',()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('voice-capability').textContent=nl?'Spraakherkenning niet beschikbaar in deze browser':'Speech recognition is not available in this browser';return}const r=new SR();r.lang=nl?'nl-NL':'en-US';r.onresult=e=>{voiceInput.value=e.results[0][0].transcript;voiceForm.requestSubmit()};r.onerror=()=>{$('voice-capability').textContent=nl?'Spraakherkenning niet beschikbaar':'Speech recognition unavailable'};r.start();$('voice-capability').textContent=nl?'Luisteren…':'Listening…'});
+ window.forgeSpeakReply=speakReply;
 }
 const task=$('agent-task'),agentButton=$('run-agent'),agentResult=$('agent-result');
 agentButton?.addEventListener('click',async()=>{
