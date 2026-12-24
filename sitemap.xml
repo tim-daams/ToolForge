@@ -25,4 +25,28 @@
     <xhtml:link rel="alternate" hreflang="nl" href="https://toolforge.agency/nl/demos"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://toolforge.agency/demos"/>
   </url>
+  <url>
+    <loc>https://toolforge.agency/projects</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolforge.agency/projects"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://toolforge.agency/nl/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolforge.agency/projects"/>
+  </url>
+  <url>
+    <loc>https://toolforge.agency/nl/projects</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolforge.agency/projects"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://toolforge.agency/nl/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolforge.agency/projects"/>
+  </url>
+  <url>
+    <loc>https://toolforge.agency/frontier-lab</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolforge.agency/frontier-lab"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://toolforge.agency/nl/frontier-lab"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolforge.agency/frontier-lab"/>
+  </url>
+  <url>
+    <loc>https://toolforge.agency/nl/frontier-lab</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolforge.agency/frontier-lab"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://toolforge.agency/nl/frontier-lab"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolforge.agency/frontier-lab"/>
+  </url>
 </urlset>
