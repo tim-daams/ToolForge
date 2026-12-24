@@ -1,113 +1,35 @@
-const SUPABASE_URL = 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
-const supabaseClient = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
-const nl = new URLSearchParams(location.search).get('lang') === 'nl';
-const copy = nl ? {
-  title:'Jouw ToolForge-account',intro:'Log in om je projectaanvragen te volgen of maak een account aan.',
-  email:'E-mailadres',password:'Wachtwoord',signIn:'Inloggen',signUp:'Account aanmaken',back:'Terug naar website',
-  note:'Je account toont aanvragen die je indient terwijl je bent ingelogd. Bestaande aanvragen worden niet automatisch aan een account gekoppeld.',
-  welcome:'Jouw aanvragen',open:'OPEN AANVRAGEN',openSub:'Nieuw of in behandeling',total:'TOTAAL',totalSub:'Al je aanvragen',
-  refresh:'Vernieuwen',signOut:'Uitloggen',privacy:'Alleen jij kunt je aanvragen bekijken. ToolForge kan de voortgang bijwerken.',
-  loading:'Je aanvragen laden…',empty:'Je hebt nog geen aanvragen. <a href="/nl/#contact">Dien je eerste aanvraag in</a> terwijl je bent ingelogd, dan verschijnt deze hier.',
-  new:'Ontvangen',in_progress:'In behandeling',closed:'Afgerond',loadError:'Je aanvragen konden niet worden geladen. Controleer of de database-update is uitgevoerd.',
-  signedOut:'Je bent uitgelogd.',signedIn:'Ingelogd. Je aanvragen worden geladen…',
-  checkEmail:'Je account is aangemaakt. Controleer je e-mail om je adres te bevestigen en log daarna in.',
-  signupError:'Account aanmaken is niet gelukt. Controleer je e-mailadres en probeer het opnieuw.',
-  loginError:'Inloggen mislukt. Controleer je e-mailadres en wachtwoord.',
-  dateLocale:'nl-NL'
-} : {
-  title:'Your ToolForge account',intro:'Sign in to follow your project enquiries, or create an account to get started.',
-  email:'Email address',password:'Password',signIn:'Sign in',signUp:'Create account',back:'Back to website',
-  note:'Your account only shows enquiries submitted while you are signed in. Existing enquiries are not automatically linked to an account.',
-  welcome:'Your enquiries',open:'OPEN ENQUIRIES',openSub:'New or in progress',total:'TOTAL',totalSub:'All your enquiries',
-  refresh:'Refresh',signOut:'Sign out',privacy:'Only you can view your enquiries. ToolForge can update their progress.',
-  loading:'Loading your enquiries…',empty:'You have no enquiries yet. <a href="/#contact">Send your first enquiry</a> while signed in and it will appear here.',
-  new:'Received',in_progress:'In progress',closed:'Completed',loadError:'Your enquiries could not be loaded. Check that the database update has been applied.',
-  signedOut:'You are signed out.',signedIn:'Signed in. Loading your enquiries…',
-  checkEmail:'Your account has been created. Check your email to confirm your address, then sign in.',
-  signupError:'Account creation failed. Check your email address and try again.',
-  loginError:'Sign-in failed. Check your email address and password.',
-  dateLocale:'en-GB'
+const SUPABASE_URL='https://hhlgruvqbxzdtktlhhrt.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
+const supabaseClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
+const nl=new URLSearchParams(location.search).get('lang')==='nl';
+const words={
+en:{secure:'SECURE CUSTOMER PORTAL',workspace:'WORKSPACE',overview:'Overview',projects:'My projects',profile:'My profile',needHelp:'Need a hand?',helpText:'Have a question about a project? Get in touch.',contactUs:'Contact ToolForge ↗',signOut:'Sign out',accountActive:'ACCOUNT ACTIVE',backSite:'← Back to website',overviewEyebrow:'YOUR SPACE / AT A GLANCE',hello:'Welcome back',overviewIntro:'Here’s what’s happening with your ToolForge projects.',newProject:'Start a project',activeProjects:'ACTIVE PROJECTS',activeSub:'Awaiting or in progress',allRequests:'TOTAL REQUESTS',totalSub:'All your submitted enquiries',completed:'COMPLETED',completedSub:'Requests marked complete',recentActivity:'RECENT ACTIVITY',latestProjects:'Your latest projects',viewAll:'View all',new:'Received',in_progress:'In progress',closed:'Completed',empty:'No projects yet. <a href="/#contact">Start your first project enquiry</a> and it will appear here.',loading:'Loading your projects…',loaded:'Your projects are up to date.',loadError:'Could not load your projects. ',projectsEyebrow:'YOUR SPACE / PROJECT HISTORY',allProjectsTitle:'My projects',projectsIntro:'Every enquiry you’ve sent to ToolForge, all in one place.',refresh:'Refresh',profileEyebrow:'YOUR SPACE / PERSONAL DETAILS',profileTitle:'My profile',profileIntro:'Keep your contact details up to date.',personalDetails:'Personal details',personalDetailsSub:'These details help us know who we’re working with.',fullName:'Full name',companyName:'Company name',phone:'Phone number',emailAddress:'Email address',saveChanges:'Save changes',security:'Security',securitySub:'Change your account password.',newPassword:'New password',confirmPassword:'Confirm new password',updatePassword:'Update password',securityNote:'Use a unique password you don’t use on other websites.',footerPrivate:'PRIVATE CUSTOMER AREA · YOUR DATA STAYS YOURS',yourIdeas:'Your next idea starts here.',yourIdeasText:'Tell us what you want to improve. We’ll help turn it into something useful.',discussIdea:'Discuss an idea ↗',authTitle:'Your workspace starts here.',authIntro:'Sign in to manage your projects, track progress and keep everything in one place.',email:'Email address',password:'Password',signIn:'Sign in to your account',signUp:'Create a free account',back:'Back to website ↗',authFootnote:'Your project information is private and only visible to you and the ToolForge team.',loginError:'Sign-in failed. Check your email and password.',signupError:'Account creation failed. ',checkEmail:'Account created. Check your email to confirm your address, then sign in.',signedOut:'You have signed out.',profileSaved:'Your profile has been updated.',profileError:'Could not save your profile. ',passwordSaved:'Your password has been updated.',passwordMismatch:'The passwords do not match.',passwordShort:'Use at least 8 characters.',passwordError:'Could not update your password. ',projectCount:'projects',dateLocale:'en-GB'},
+nl:{secure:'BEVEILIGDE KLANTOMGEVING',workspace:'WERKRUIMTE',overview:'Overzicht',projects:'Mijn projecten',profile:'Mijn profiel',needHelp:'Hulp nodig?',helpText:'Een vraag over je project? Neem gerust contact op.',contactUs:'Contact met ToolForge ↗',signOut:'Uitloggen',accountActive:'ACCOUNT ACTIEF',backSite:'← Terug naar website',overviewEyebrow:'JOUW OMGEVING / IN ÉÉN OOGOPSLAG',hello:'Welkom terug',overviewIntro:'Dit is de actuele stand van je ToolForge-projecten.',newProject:'Start een project',activeProjects:'ACTIEVE PROJECTEN',activeSub:'Nieuw of in behandeling',allRequests:'TOTALE AANVRAGEN',totalSub:'Al je ingediende aanvragen',completed:'AFGEROND',completedSub:'Aanvragen die zijn afgerond',recentActivity:'RECENTE ACTIVITEIT',latestProjects:'Je nieuwste projecten',viewAll:'Alles bekijken',new:'Ontvangen',in_progress:'In behandeling',closed:'Afgerond',empty:'Nog geen projecten. <a href="/nl/#contact">Dien je eerste projectaanvraag in</a>; deze verschijnt dan hier.',loading:'Je projecten laden…',loaded:'Je projecten zijn bijgewerkt.',loadError:'Je projecten konden niet worden geladen. ',projectsEyebrow:'JOUW OMGEVING / PROJECTGESCHIEDENIS',allProjectsTitle:'Mijn projecten',projectsIntro:'Al je aanvragen bij ToolForge overzichtelijk bij elkaar.',refresh:'Vernieuwen',profileEyebrow:'JOUW OMGEVING / PERSOONLIJKE GEGEVENS',profileTitle:'Mijn profiel',profileIntro:'Houd je contactgegevens actueel.',personalDetails:'Persoonlijke gegevens',personalDetailsSub:'Zo weten we met wie we samenwerken.',fullName:'Volledige naam',companyName:'Bedrijfsnaam',phone:'Telefoonnummer',emailAddress:'E-mailadres',saveChanges:'Wijzigingen opslaan',security:'Beveiliging',securitySub:'Wijzig het wachtwoord van je account.',newPassword:'Nieuw wachtwoord',confirmPassword:'Bevestig nieuw wachtwoord',updatePassword:'Wachtwoord wijzigen',securityNote:'Gebruik een uniek wachtwoord dat je niet op andere websites gebruikt.',footerPrivate:'PRIVÉ KLANTOMGEVING · JOUW GEGEVENS BLIJVEN VAN JOU',yourIdeas:'Je volgende idee begint hier.',yourIdeasText:'Vertel ons wat je wilt verbeteren. Samen maken we er iets bruikbaars van.',discussIdea:'Idee bespreken ↗',authTitle:'Jouw werkruimte begint hier.',authIntro:'Log in om je projecten te beheren, de voortgang te volgen en alles bij elkaar te houden.',email:'E-mailadres',password:'Wachtwoord',signIn:'Inloggen op je account',signUp:'Gratis account aanmaken',back:'Terug naar website ↗',authFootnote:'Je projectinformatie is privé en alleen zichtbaar voor jou en het ToolForge-team.',loginError:'Inloggen mislukt. Controleer je e-mailadres en wachtwoord.',signupError:'Account aanmaken is niet gelukt. ',checkEmail:'Je account is aangemaakt. Controleer je e-mail om je adres te bevestigen en log daarna in.',signedOut:'Je bent uitgelogd.',profileSaved:'Je profiel is bijgewerkt.',profileError:'Je profiel kon niet worden opgeslagen. ',passwordSaved:'Je wachtwoord is bijgewerkt.',passwordMismatch:'De wachtwoorden komen niet overeen.',passwordShort:'Gebruik minimaal 8 tekens.',passwordError:'Het wachtwoord kon niet worden gewijzigd. ',projectCount:'projecten',dateLocale:'nl-NL'}
 };
-document.documentElement.lang = nl ? 'nl' : 'en';
-document.title = nl ? 'Klantaccount — ToolForge' : 'Customer account — ToolForge';
-document.getElementById('authTitle').textContent=copy.title;
-document.getElementById('authIntro').textContent=copy.intro;
-document.querySelector('label[for="accountEmail"]').textContent=copy.email;
-document.querySelector('label[for="accountPassword"]').textContent=copy.password;
-document.getElementById('signInButton').textContent=copy.signIn;
-document.getElementById('signUpButton').textContent=copy.signUp;
-document.querySelector('.back-link').textContent=copy.back;
-document.querySelector('.account-panel .dashboard-footnote').textContent=copy.note;
-document.getElementById('welcomeTitle').textContent=copy.welcome;
-document.getElementById('openLabel').textContent=copy.open;
-document.getElementById('openSub').textContent=copy.openSub;
-document.getElementById('totalLabel').textContent=copy.total;
-document.getElementById('totalSub').textContent=copy.totalSub;
-document.getElementById('requestsHeading').textContent=copy.welcome;
-document.getElementById('reloadButton').textContent=copy.refresh;
-document.getElementById('signOutButton').textContent=copy.signOut;
-document.getElementById('privacyNote').textContent=copy.privacy;
-document.getElementById('requestsNotice').textContent=copy.loading;
-const authPanel=document.getElementById('authPanel'), dashboard=document.getElementById('accountDashboard');
-const authForm=document.getElementById('authForm'), authNotice=document.getElementById('authNotice');
-const requestsNotice=document.getElementById('requestsNotice'), requestList=document.getElementById('requestList');
-let currentUser=null, busy=false;
-function notice(el,message,error=false){el.textContent=message;el.classList.toggle('error',error);}
-function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function date(value){return new Intl.DateTimeFormat(copy.dateLocale,{dateStyle:'medium',timeStyle:'short'}).format(new Date(value));}
-function showDashboard(user){currentUser=user;authPanel.hidden=!!user;dashboard.hidden=!user;if(user)document.getElementById('accountEmailLabel').textContent=user.email||'';}
-async function loadRequests(){
-  if(!currentUser)return;
-  notice(requestsNotice,copy.loading);
-  const {data,error}=await supabaseClient.from('leads').select('id,created_at,project,message,status').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);
-  if(error){notice(requestsNotice,copy.loadError+' '+error.message,true);requestList.innerHTML='';return;}
-  const rows=data||[];
-  document.getElementById('requestCount').textContent=rows.length;
-  document.getElementById('openCount').textContent=rows.filter(r=>r.status!=='closed').length;
-  notice(requestsNotice,rows.length?(nl?'Aanvragen geladen.':'Enquiries loaded.'):(nl?'Nog geen aanvragen gevonden.':'No enquiries found.'));
-  if(!rows.length){requestList.innerHTML='<div class="account-empty">'+copy.empty+'</div>';return;}
-  requestList.innerHTML=rows.map(row=>{
-    const status=copy[row.status]||row.status;
-    return '<article class="request-card"><div class="lead-top"><div><h3>'+escapeHtml(row.project|| (nl?'Algemene aanvraag':'General enquiry'))+'</h3><div class="request-date">'+escapeHtml(date(row.created_at))+'</div></div></div><div class="request-message">'+escapeHtml(row.message|| (nl?'Geen aanvullende informatie.':'No additional details.'))+'</div><span class="status-pill '+escapeHtml(row.status)+'">'+escapeHtml(status)+'</span></article>';
-  }).join('');
-}
-authForm.addEventListener('submit',async event=>{
-  event.preventDefault();if(busy)return;
-  if(!supabaseClient){notice(authNotice,nl?'De accountservice kon niet laden. Vernieuw de pagina of probeer het later opnieuw.':'The account service could not load. Refresh the page or try again later.',true);return;}
-  busy=true;
-  const button=document.getElementById('signInButton');button.disabled=true;
-  notice(authNotice,nl?'Bezig met inloggen…':'Signing in…');
-  const email=document.getElementById('accountEmail').value.trim();
-  const password=document.getElementById('accountPassword').value;
-  const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
-  busy=false;button.disabled=false;
-  if(error){notice(authNotice,copy.loginError,true);return;}
-  showDashboard(data.user);await loadRequests();
-});
-document.getElementById('signUpButton').addEventListener('click',async()=>{
-  if(busy)return;
-  if(!supabaseClient){notice(authNotice,nl?'De accountservice kon niet laden. Vernieuw de pagina of probeer het later opnieuw.':'The account service could not load. Refresh the page or try again later.',true);return;}
-  busy=true;
-  const button=document.getElementById('signUpButton');button.disabled=true;
-  notice(authNotice,nl?'Account aanmaken…':'Creating your account…');
-  const email=document.getElementById('accountEmail').value.trim();
-  const password=document.getElementById('accountPassword').value;
-  if(!email||password.length<8){busy=false;button.disabled=false;notice(authNotice,nl?'Vul een geldig e-mailadres en een wachtwoord van minimaal 8 tekens in.':'Enter a valid email address and a password of at least 8 characters.',true);return;}
-  const {data,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:location.origin+(nl?'/account?lang=nl':'/account')}});
-  busy=false;button.disabled=false;
-  if(error){notice(authNotice,copy.signupError+' '+error.message,true);return;}
-  if(data.session&&data.user){showDashboard(data.user);notice(authNotice,nl?'Account aangemaakt.':'Account created.');await loadRequests();}
-  else notice(authNotice,copy.checkEmail);
-});
-document.getElementById('signOutButton').addEventListener('click',async()=>{await supabaseClient.auth.signOut();currentUser=null;showDashboard(null);notice(authNotice,copy.signedOut);});
-document.getElementById('reloadButton').addEventListener('click',loadRequests);
-if(supabaseClient){
-  supabaseClient.auth.onAuthStateChange((_event,session)=>{
-    if(session?.user){showDashboard(session.user);loadRequests();}
-    else if(currentUser){currentUser=null;showDashboard(null);}
-  });
-  (async()=>{try{const {data}=await supabaseClient.auth.getSession();if(data.session?.user){showDashboard(data.session.user);await loadRequests();}}catch(error){notice(authNotice,(nl?'Accountservicefout: ':'Account service error: ')+error.message,true);}})();
-}else{
-  notice(authNotice,nl?'De accountservice kon niet laden. Controleer je internetverbinding en vernieuw de pagina.':'The account service could not load. Check your internet connection and refresh the page.',true);
-}
+const t=words[nl?'nl':'en'];
+document.documentElement.lang=nl?'nl':'en';document.title=nl?'ToolForge — Klantomgeving':'ToolForge — Customer portal';
+document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(t[key])el.textContent=t[key];});
+document.getElementById('authTitle').textContent=t.authTitle;document.getElementById('authIntro').textContent=t.authIntro;
+document.querySelector('label[for="accountEmail"]').textContent=t.email;document.querySelector('label[for="accountPassword"]').textContent=t.password;
+document.getElementById('signInButton').textContent=t.signIn;document.getElementById('signUpButton').textContent=t.signUp;
+document.querySelector('.back-link').textContent=t.back;document.getElementById('authFootnote').textContent=t.authFootnote;
+const $=id=>document.getElementById(id),authPanel=$('authPanel'),dashboard=$('accountDashboard'),authNotice=$('authNotice'),requestsNotice=$('requestsNotice');
+let currentUser=null,requests=[],busy=false;
+function notice(el,msg,error=false){el.textContent=msg;el.classList.toggle('error',error);}
+function safe(v=''){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function date(v){return new Intl.DateTimeFormat(t.dateLocale,{dateStyle:'medium'}).format(new Date(v));}
+function initials(name,email){const s=(name||email||'TF').trim();return s.split(/[\s@._-]+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join('')||'TF';}
+function showDashboard(user){currentUser=user;authPanel.hidden=!!user;dashboard.hidden=!user;if(user){const meta=user.user_metadata||{},name=meta.full_name||meta.name||'';const first=name.split(' ')[0]||(user.email||'').split('@')[0]||'there';$('welcomeName').textContent=first;$('sidebarName').textContent=name||first;$('sidebarEmail').textContent=user.email||'';$('userAvatar').textContent=initials(name,user.email);$('profileName').value=name;$('profileCompany').value=meta.company_name||'';$('profilePhone').value=meta.phone||'';$('profileEmail').value=user.email||'';}}
+function projectCard(row){const status=t[row.status]||row.status||t.new;return '<article class="portal-project-card"><div class="project-card-main"><div class="project-card-icon">⌘</div><div class="project-card-copy"><h3>'+safe(row.project||(nl?'Algemene aanvraag':'General enquiry'))+'</h3><span>'+safe(date(row.created_at))+' · TF-'+String(row.id).padStart(4,'0')+'</span></div></div><div class="project-card-bottom"><p>'+safe(row.message||(nl?'Geen aanvullende informatie.':'No additional details.'))+'</p><span class="portal-status '+safe(row.status)+'"><i></i>'+safe(status)+'</span></div></article>';}
+function renderProjects(){const open=requests.filter(r=>r.status!=='closed').length,closed=requests.filter(r=>r.status==='closed').length;$('openCount').textContent=open;$('requestCount').textContent=requests.length;$('closedCount').textContent=closed;$('navProjectCount').textContent=requests.length;$('projectResultLabel').textContent=requests.length+' '+t.projectCount;const empty='<div class="portal-empty"><span>✦</span><h3>'+ (nl?'Je eerste project begint hier.':'Your first project starts here.')+'</h3><p>'+t.empty+'</p></div>';const cards=requests.length?requests.map(projectCard).join(''):empty;$('overviewList').innerHTML=requests.slice(0,3).map(projectCard).join('')||empty;$('projectList').innerHTML=cards;notice(requestsNotice,t.loaded);}
+async function loadRequests(){if(!currentUser||!supabaseClient)return;notice(requestsNotice,t.loading);const {data,error}=await supabaseClient.from('leads').select('id,created_at,project,message,status').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(100);if(error){notice(requestsNotice,t.loadError+error.message,true);$('overviewList').innerHTML='';$('projectList').innerHTML='';return;}requests=data||[];renderProjects();}
+function switchView(view){document.querySelectorAll('.portal-view').forEach(el=>el.classList.toggle('active',el.id==='view-'+view));document.querySelectorAll('.portal-nav-item').forEach(el=>el.classList.toggle('active',el.dataset.view===view));$('breadcrumbCurrent').textContent=view.toUpperCase();if(view==='profile'&&currentUser)showDashboard(currentUser);window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.portal-nav-item').forEach(btn=>btn.addEventListener('click',()=>switchView(btn.dataset.view)));
+$('viewAllButton').addEventListener('click',()=>switchView('projects'));$('reloadButton').addEventListener('click',loadRequests);
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();if(busy)return;if(!supabaseClient){notice(authNotice,nl?'Accountservice niet beschikbaar. Vernieuw de pagina.':'Account service unavailable. Refresh the page.',true);return;}busy=true;const b=$('signInButton');b.disabled=true;notice(authNotice,nl?'Bezig met inloggen…':'Signing in…');try{const {data,error}=await supabaseClient.auth.signInWithPassword({email:$('accountEmail').value.trim(),password:$('accountPassword').value});if(error)throw error;showDashboard(data.user);await loadRequests();}catch(err){notice(authNotice,t.loginError,true);}finally{busy=false;b.disabled=false;}});
+$('signUpButton').addEventListener('click',async()=>{if(busy)return;if(!supabaseClient){notice(authNotice,nl?'Accountservice niet beschikbaar.':'Account service unavailable.',true);return;}const email=$('accountEmail').value.trim(),password=$('accountPassword').value;if(!email||password.length<8){notice(authNotice,nl?'Vul een geldig e-mailadres en minimaal 8 tekens wachtwoord in.':'Enter a valid email and a password of at least 8 characters.',true);return;}busy=true;$('signUpButton').disabled=true;notice(authNotice,nl?'Account aanmaken…':'Creating your account…');try{const {data,error}=await supabaseClient.auth.signUp({email,password,options:{emailRedirectTo:location.origin+(nl?'/account?lang=nl':'/account')}});if(error)throw error;if(data.session&&data.user){showDashboard(data.user);await loadRequests();}else notice(authNotice,t.checkEmail);}catch(err){notice(authNotice,t.signupError+err.message,true);}finally{busy=false;$('signUpButton').disabled=false;}});
+$('signOutButton').addEventListener('click',async()=>{await supabaseClient.auth.signOut();currentUser=null;requests=[];showDashboard(null);notice(authNotice,t.signedOut);});
+$('profileForm').addEventListener('submit',async e=>{e.preventDefault();if(!currentUser)return;const b=$('saveProfileButton');b.disabled=true;notice($('profileNotice'),nl?'Opslaan…':'Saving…');try{const {data,error}=await supabaseClient.auth.updateUser({data:{full_name:$('profileName').value.trim(),company_name:$('profileCompany').value.trim(),phone:$('profilePhone').value.trim()}});if(error)throw error;showDashboard(data.user);notice($('profileNotice'),t.profileSaved);}catch(err){notice($('profileNotice'),t.profileError+err.message,true);}finally{b.disabled=false;}});
+$('passwordForm').addEventListener('submit',async e=>{e.preventDefault();const p=$('newPassword').value,c=$('confirmPassword').value;if(p.length<8){notice($('passwordNotice'),t.passwordShort,true);return;}if(p!==c){notice($('passwordNotice'),t.passwordMismatch,true);return;}const b=$('passwordForm').querySelector('[type=submit]');b.disabled=true;notice($('passwordNotice'),nl?'Wachtwoord wijzigen…':'Updating password…');try{const {error}=await supabaseClient.auth.updateUser({password:p});if(error)throw error;$('passwordForm').reset();notice($('passwordNotice'),t.passwordSaved);}catch(err){notice($('passwordNotice'),t.passwordError+err.message,true);}finally{b.disabled=false;}});
+if(supabaseClient){supabaseClient.auth.onAuthStateChange((_event,session)=>{if(session?.user){if(!currentUser||currentUser.id!==session.user.id){showDashboard(session.user);loadRequests();}}else if(currentUser){currentUser=null;showDashboard(null);}});(async()=>{try{const {data,error}=await supabaseClient.auth.getSession();if(error)throw error;if(data.session?.user){showDashboard(data.session.user);await loadRequests();}}catch(err){notice(authNotice,(nl?'Accountfout: ':'Account error: ')+err.message,true);}})();}else notice(authNotice,nl?'Accountservice kon niet laden. Vernieuw de pagina.':'The account service could not load. Refresh the page.',true);
+$('portalYear').textContent=new Date().getFullYear();
