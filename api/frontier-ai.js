@@ -40,7 +40,7 @@ export default async function handler(req, res) {
     }
     const text = result.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
     if (!text) return json(res, 502, { error: 'The AI returned an empty response. Please try again.' });
-    if (mode === 'chat') return json(res, 200, { reply: text });
+    if (mode === 'chat' || mode === 'sitechat') return json(res, 200, { reply: text });
     let plan;
     try { plan = JSON.parse(text); } catch { return json(res, 502, { error: 'The AI returned an invalid plan. Please try again.' }); }
     if (!Array.isArray(plan.steps) || !plan.steps.length) return json(res, 502, { error: 'The AI returned an incomplete plan. Please try again.' });
