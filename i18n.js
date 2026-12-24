@@ -37,7 +37,7 @@
     'Starting prices are indicative. Third-party services, hosting, payment fees and ongoing maintenance are quoted separately where applicable.':'Vanafprijzen zijn indicatief. Diensten van derden, hosting, transactiekosten en doorlopend onderhoud worden waar nodig apart berekend.',
     '04 / GOOD TO KNOW':'04 / GOED OM TE WETEN','Questions,':'Vragen,','answered.':'beantwoord.','A few things worth knowing before we start.':'Een paar dingen om te weten voordat we beginnen.',
     'Can I learn to build my own website or tool?':'Kan ik leren mijn eigen website of tool te bouwen?','Yes. ToolForge Learn offers personal 1-on-1 guidance. Bring an idea or start with the basics — we can work on AI tools, websites, digital products, GitHub and publishing.':'Zeker. ToolForge Learn biedt persoonlijke 1-op-1 begeleiding. Kom met een idee of begin bij de basis. We kunnen werken aan AI-tools, websites, digitale producten, GitHub en publiceren.',
-    'How much does ToolForge Learn cost?':'Wat kost ToolForge Learn?','A personal 1-on-1 session costs €70 for 60 minutes.':'Een persoonlijke 1-op-1 sessie kost €70 voor 60 minuten.',
+    'How much does ToolForge Learn cost?':'Wat kost ToolForge Learn?','A personal 1-on-1 session costs €66 for 60 minutes.':'Een persoonlijke 1-op-1 sessie kost €66 voor 60 minuten.',
     'Do I need to know exactly what I want?':'Moet ik precies weten wat ik wil?','No. You only need to explain the problem or task you want to improve. We can define the right solution together.':'Nee. Je hoeft alleen uit te leggen welk probleem of welke taak je wilt verbeteren. Samen bepalen we de juiste oplossing.',
     'Can the tool match my existing brand?':'Kan de tool aansluiten bij mijn bestaande huisstijl?','Yes. The interface can be designed to fit your logo, colours and overall brand experience.':'Ja. De interface kan worden afgestemd op je logo, kleuren en complete merkbeleving.',
     'Will it work on mobile?':'Werkt het ook op mobiel?','Every project is designed to work across modern desktop, tablet and mobile screens.':'Elk project wordt geschikt gemaakt voor moderne desktop-, tablet- en mobiele schermen.',
@@ -85,7 +85,7 @@
     'Your enquiry could not be sent. Please try again or copy your details and contact ToolForge directly.':'Je aanvraag kon niet worden verstuurd. Probeer het opnieuw of kopieer je gegevens en neem rechtstreeks contact op met ToolForge.'
   });
   Object.assign(translations, {
-    "$299":"€280", "$499":"€467", "$799":"€748", "$70":"€70",
+    "$299":"€280", "$499":"€467", "$799":"€748", "$70":"€66",
     "/ hour":"/ uur",
     "FREE PREVIEW":"GRATIS PREVIEW",
     "See what you’re getting before you pay.":"Bekijk wat je krijgt voordat je betaalt.",
@@ -99,7 +99,7 @@
     "I build the approved tool, complete the agreed review rounds and launch it on your domain.":"Ik bouw de goedgekeurde tool, rond de afgesproken correctierondes af en zet deze live op jouw domein.",
     "Do I have to pay before I see a preview?":"Moet ik betalen voordat ik een preview zie?",
     "No. You receive a tailored preview first, at no cost. Payment is only due after you approve the preview and the final fixed quote.":"Nee. Je ontvangt eerst gratis een preview op maat. Je betaalt pas nadat je de preview en de definitieve vaste offerte hebt goedgekeurd.",
-    "A personal 1-on-1 session costs $70 for 60 minutes.":"Een persoonlijke 1-op-1 sessie kost €70 voor 60 minuten."
+    "A personal 1-on-1 session costs $70 for 60 minutes.":"Een persoonlijke 1-op-1 sessie kost €66 voor 60 minuten."
   });
   if (!nl) return;
   document.documentElement.lang = 'nl';
@@ -126,7 +126,7 @@
       'Starter — $299':'Starter — €280',
       'Pro — $499':'Pro — €467',
       'Custom — $799':'Maatwerk — €748',
-      'ToolForge Learn — 1-on-1 session ($70 / 60 minutes)':'ToolForge Learn — 1-op-1 sessie (€70 / 60 minuten)'
+      'ToolForge Learn — 1-on-1 session ($70 / 60 minutes)':'ToolForge Learn — 1-op-1 sessie (€66 / 60 minuten)'
     };
     if (localizedPackages[link.dataset.package]) link.dataset.package = localizedPackages[link.dataset.package];
   });
