@@ -514,3 +514,17 @@ body.mars-theme .pin-f{bottom:7%;right:22%}
  body.mars-theme .pin-f{bottom:7%;right:1%}
 }
 @media(prefers-reduced-motion:reduce){body.mars-theme .mc-pin{transition:none}}
+
+/* Slow orbital spin for the central planet visual */
+body.mars-theme .mc-planet{
+  transform-origin:50% 50%;
+  animation:toolforge-planet-spin 72s linear infinite;
+  will-change:transform;
+}
+@keyframes toolforge-planet-spin{
+  from{transform:rotate(0deg)}
+  to{transform:rotate(360deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  body.mars-theme .mc-planet{animation:none;will-change:auto}
+}
