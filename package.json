@@ -1,0 +1,8 @@
+{
+  "name": "toolforge-site",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/flags-core": "^1.11.0"
+  }
+}
