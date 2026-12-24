@@ -4,3 +4,44 @@
 .project-disclaimer{max-width:720px;margin:22px 0 0;color:#7f93a8;font-size:12px;line-height:1.65}
 .modal-note{margin:0;color:#9aafc4;font-size:12px;line-height:1.5}
 .project-card-content>p:not(.project-subtitle):not(.project-who){min-height:0}
+
+/* Mars mission-control identity for the Projects archive */
+.projects-page .projects-hero-visual{isolation:isolate;background:radial-gradient(ellipse at 52% 48%,rgba(175,77,43,.13),transparent 58%)}
+.projects-page .project-visual-grid{background-image:linear-gradient(rgba(222,116,75,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(222,116,75,.10) 1px,transparent 1px)}
+.projects-page .project-orbit{border-color:rgba(224,119,76,.38);box-shadow:0 0 22px rgba(183,79,47,.10)}
+.projects-page .orbit-a{animation:projectOrbitA 28s linear infinite}
+.projects-page .orbit-b{animation:projectOrbitB 36s linear infinite}
+.projects-page .orbit-c{border-color:rgba(244,166,112,.25);opacity:.7}
+.projects-page .project-core{width:218px;height:218px;overflow:visible;background:transparent;border:0;box-shadow:none;position:relative;isolation:isolate;gap:6px}
+.projects-page .project-core:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:188px;height:188px;border-radius:50%;transform:translate(-50%,-50%);background:
+ radial-gradient(ellipse at 27% 24%,rgba(255,215,166,.82) 0 2%,transparent 3%),
+ radial-gradient(ellipse at 67% 31%,rgba(73,28,27,.56) 0 4%,transparent 5%),
+ radial-gradient(ellipse at 38% 67%,rgba(67,27,29,.46) 0 7%,transparent 8%),
+ radial-gradient(ellipse at 73% 72%,rgba(239,153,103,.55) 0 5%,transparent 6%),
+ radial-gradient(ellipse at 20% 54%,rgba(71,30,31,.38) 0 8%,transparent 9%),
+ radial-gradient(circle at 32% 26%,#f0b17d 0,#c66d4c 22%,#9e4938 49%,#692d2e 75%,#291b26 100%);
+ box-shadow:inset -22px -18px 34px rgba(15,9,17,.75),inset 10px 8px 18px rgba(255,205,158,.28),0 0 30px rgba(204,93,55,.24),0 0 85px rgba(188,74,45,.18);
+ animation:marsSurfaceDrift 32s linear infinite}
+.projects-page .project-core:after{content:"";position:absolute;z-index:-2;left:50%;top:50%;width:236px;height:236px;border:1px solid rgba(241,153,104,.48);border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg) scaleY(.42);box-shadow:0 0 24px rgba(226,111,68,.16);animation:marsHalo 9s ease-in-out infinite alternate}
+.projects-page .project-core>span{font-size:48px;letter-spacing:-5px;color:#fff0df;text-shadow:0 2px 18px rgba(50,13,16,.9),0 0 24px rgba(255,177,128,.48)}
+.projects-page .project-core>b{font-size:9px;letter-spacing:2.2px;color:#fff0e3;text-shadow:0 1px 9px #401b1b;line-height:1.45}
+.projects-page .project-core>small{font-size:7px;letter-spacing:1.3px;color:#ffd0ad;text-shadow:0 1px 8px #401b1b}
+.projects-page .project-float{border-color:rgba(193,103,69,.62);background:linear-gradient(135deg,rgba(42,25,29,.96),rgba(15,21,31,.96));box-shadow:0 12px 35px #0009,0 0 20px rgba(193,83,49,.12)}
+.projects-page .project-float i,.projects-page .project-float b{color:#ffad7d}
+.projects-page .project-coordinate{color:#bd8065}
+.projects-page .project-card-visual{background:radial-gradient(ellipse at 72% 18%,rgba(171,77,47,.32),transparent 57%),linear-gradient(145deg,#171a24,#0c131d)}
+.projects-page .project-card-visual:before{background-image:linear-gradient(rgba(227,135,94,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(227,135,94,.08) 1px,transparent 1px)}
+.projects-page .project-card-mark{border-color:#8f503f;background:#2b1d22;color:#ffb184}
+.projects-page .project-demo-state{color:#ffc19b;border-color:#94563f}
+.projects-page .project-demo-state.is-showcase{color:#b6a49a;border-color:#5a4946}
+.projects-page .project-filter:hover,.projects-page .project-filter.active{border-color:#c46c4b;background:#38221f;color:#fff0e6}
+.projects-page .project-filter span,.projects-page .project-card-open span{color:#ffad7d}
+.projects-page .project-card-open:hover{border-color:#c46c4b;background:#2c1e20}
+.projects-page .project-intro-inner h2 em{color:#e9956b}
+.projects-page .project-method .eyebrow,.projects-page .project-archive .eyebrow{color:#e09a75}
+@keyframes marsSurfaceDrift{from{transform:translate(-50%,-50%) rotate(0)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes marsHalo{from{transform:translate(-50%,-50%) rotate(-31deg) scaleY(.42)}to{transform:translate(-50%,-50%) rotate(8deg) scaleY(.42)}}
+@keyframes projectOrbitA{from{transform:rotate(-25deg)}to{transform:rotate(335deg)}}
+@keyframes projectOrbitB{from{transform:rotate(38deg)}to{transform:rotate(398deg)}}
+@media(max-width:700px){.projects-page .project-core{width:184px;height:184px}.projects-page .project-core:before{width:158px;height:158px}.projects-page .project-core:after{width:198px;height:198px}.projects-page .project-core>span{font-size:40px}.projects-page .project-float{padding:10px 11px;font-size:8px}}
+@media(prefers-reduced-motion:reduce){.projects-page .project-orbit,.projects-page .project-core:before,.projects-page .project-core:after{animation:none!important}}
