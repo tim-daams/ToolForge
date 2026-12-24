@@ -95,3 +95,19 @@ body.mars-theme .rank-row strong,body.mars-theme .page-rank-row>b,body.mars-them
 @media(max-width:850px){body.mars-theme .nav-links{background:#100c0c;border-color:#754a39}}
 @media(max-width:650px){body.mars-theme .site-header{background:rgba(12,9,9,.95)}}
 @media(prefers-reduced-motion:reduce){body.mars-theme *{scroll-behavior:auto!important}}
+
+
+/* Brand identity stays in the original ToolForge colours. */
+body.mars-theme .site-header .brand-mark,
+body.mars-theme .site-footer .brand-mark {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+body.mars-theme .brand-name span {
+  color: #2eabff;
+}
+body.mars-theme .core-logo {
+  filter: drop-shadow(0 0 25px #148aff50);
+}
