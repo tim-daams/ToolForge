@@ -125,3 +125,430 @@
 .demo-inline-cta:hover{transform:translateY(-2px);border-color:#45c7ff;background:linear-gradient(120deg,#143b58,#10263a);box-shadow:0 8px 24px #078bd52b}
 .demo-inline-cta:focus-visible{outline:2px solid #55d5ff;outline-offset:3px}
 @media(max-width:650px){.demo-inline-cta{margin-top:19px;padding:12px 14px;min-height:42px}}
+
+
+/* MARS EXPEDITION — Demo Lab visual system, preview branch only */
+body.mars-theme .demo-hero {
+  position:relative;
+  isolation:isolate;
+}
+body.mars-theme .demo-hero:after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:clamp(280px,44vw,570px);
+  aspect-ratio:1;
+  right:-4%;
+  top:4%;
+  border-radius:50%;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 30% 26%,rgba(255,209,164,.62),transparent 13%),
+    radial-gradient(ellipse at 72% 61%,rgba(65,24,24,.76) 0 5%,transparent 6%),
+    radial-gradient(ellipse at 35% 74%,rgba(79,29,25,.5) 0 3%,transparent 4%),
+    radial-gradient(ellipse at 62% 25%,rgba(255,185,132,.35),transparent 25%),
+    radial-gradient(circle at 34% 30%,#f2a071 0,#c45b43 39%,#873d38 67%,#321d2b 78%,transparent 79%);
+  box-shadow:inset -28px -22px 65px rgba(5,7,15,.9),0 0 95px rgba(204,83,53,.17);
+  opacity:.3;
+  filter:saturate(.88);
+}
+body.mars-theme .demo-hero .eyebrow,
+body.mars-theme .demo-section-heading .eyebrow {
+  color:#e99a70;
+}
+body.mars-theme .demo-hero-meta { color:#d28a69; }
+body.mars-theme .demo-disclosure {
+  background:linear-gradient(110deg,rgba(65,34,32,.7),rgba(15,20,31,.94));
+  border-color:rgba(211,103,69,.32);
+  box-shadow:0 12px 38px rgba(0,0,0,.18);
+}
+body.mars-theme .demo-disclosure>span {
+  color:#f0a078;
+}
+body.mars-theme .demo-jump-nav {
+  border-color:rgba(207,104,72,.25);
+  background:rgba(16,14,21,.83);
+  box-shadow:0 12px 34px rgba(0,0,0,.24),0 0 25px rgba(196,76,48,.07);
+}
+body.mars-theme .demo-jump-nav a { color:#b9a39a; }
+body.mars-theme .demo-jump-nav a:hover,
+body.mars-theme .demo-jump-nav a.is-current {
+  color:#ffe0c5;
+  border-color:rgba(232,133,91,.58);
+  background:linear-gradient(120deg,rgba(116,48,38,.56),rgba(63,35,37,.44));
+}
+body.mars-theme .demo-grid-section,
+body.mars-theme .micro-reel-section {
+  position:relative;
+}
+body.mars-theme .demo-grid-section:before,
+body.mars-theme .micro-reel-section:before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  width:420px;
+  height:420px;
+  left:-260px;
+  top:5%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(172,65,43,.16),transparent 68%);
+  pointer-events:none;
+}
+body.mars-theme .demo-card {
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(164,69,49,.16),transparent 54%),
+    linear-gradient(145deg,#211922,#101521 68%);
+  border-color:rgba(181,104,79,.32);
+  box-shadow:0 14px 36px rgba(0,0,0,.2),inset 0 1px rgba(255,224,202,.035);
+}
+body.mars-theme .demo-card:after {
+  content:"";
+  position:absolute;
+  width:115px;
+  height:115px;
+  right:-54px;
+  top:-58px;
+  border-radius:50%;
+  border:1px solid rgba(241,155,111,.17);
+  box-shadow:0 0 0 12px rgba(220,119,83,.025),0 0 0 26px rgba(220,119,83,.02);
+  transition:transform .45s ease,opacity .45s ease;
+  opacity:.7;
+}
+body.mars-theme .demo-card:hover {
+  transform:translateY(-6px);
+  border-color:rgba(244,145,99,.75);
+  box-shadow:0 22px 48px rgba(0,0,0,.34),0 0 32px rgba(195,76,49,.13);
+}
+body.mars-theme .demo-card:hover:after { transform:scale(1.35);opacity:1; }
+body.mars-theme .demo-card-icon,
+body.mars-theme .app-icon,
+body.mars-theme .dashboard-avatar,
+body.mars-theme .portfolio-mark {
+  color:#f2a276;
+  border-color:rgba(224,126,87,.52);
+  background:linear-gradient(145deg,#492624,#211e2a);
+  box-shadow:0 0 24px rgba(199,79,49,.13);
+}
+body.mars-theme .demo-card-number,
+body.mars-theme .demo-card-link,
+body.mars-theme .app-title-row small,
+body.mars-theme .dashboard-top small,
+body.mars-theme .quote-result small,
+body.mars-theme .extras-heading,
+body.mars-theme .jobs-head small,
+body.mars-theme .reel-kicker,
+body.mars-theme .reel-copy>span,
+body.mars-theme .micro-strip-visual span,
+body.mars-theme .micro-strip>div:last-child small,
+body.mars-theme .chart-heading small {
+  color:#e49a72;
+}
+body.mars-theme .demo-card-link,
+body.mars-theme .quote-result strong,
+body.mars-theme .demo-label strong,
+body.mars-theme .crm-stats b,
+body.mars-theme .inventory-summary b {
+  color:#f0a477;
+}
+body.mars-theme .demo-block {
+  border-color:rgba(205,113,80,.2);
+}
+body.mars-theme .app-window {
+  border-color:rgba(213,119,83,.42);
+  background:#100f18;
+  box-shadow:0 30px 85px rgba(0,0,0,.52),0 0 42px rgba(185,69,45,.11);
+}
+body.mars-theme .app-window:hover {
+  border-color:rgba(245,151,104,.76);
+  box-shadow:0 36px 95px rgba(0,0,0,.58),0 0 46px rgba(205,84,53,.18);
+}
+body.mars-theme .app-window-head {
+  background:linear-gradient(100deg,#302027,#171923);
+  border-color:rgba(203,112,79,.22);
+}
+body.mars-theme .app-window-head i { background:#a65d4d; }
+body.mars-theme .app-window-head b { color:#f0a477; }
+body.mars-theme .app-pad {
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(151,65,48,.08),transparent 50%),
+    #100f18;
+}
+body.mars-theme .demo-tags span {
+  color:#e3b69e;
+  border-color:rgba(193,112,82,.35);
+  background:rgba(74,42,39,.32);
+}
+body.mars-theme .demo-tags span:hover {
+  border-color:#e88a60;
+  background:#3a2427;
+}
+body.mars-theme .demo-control,
+body.mars-theme .status-select,
+body.mars-theme .lead-stage,
+body.mars-theme .time-slot,
+body.mars-theme .stock-actions button {
+  background:#1b1922;
+  border-color:#61403b;
+  color:#f1dfd4;
+}
+body.mars-theme .demo-control:focus,
+body.mars-theme .time-slot.selected,
+body.mars-theme .time-slot:hover {
+  border-color:#ef9166;
+  background:#3a2427;
+  color:#ffe0c5;
+}
+body.mars-theme .range-input,
+body.mars-theme .demo-checks input { accent-color:#e8754f; }
+body.mars-theme .demo-checks span,
+body.mars-theme .stock-count,
+body.mars-theme .workflow-node>span { color:#ef9c70; }
+body.mars-theme .quote-result,
+body.mars-theme .booking-summary,
+body.mars-theme .job-list,
+body.mars-theme .job-row,
+body.mars-theme .chart-panel,
+body.mars-theme .crm-column,
+body.mars-theme .inventory-row {
+  border-color:rgba(184,112,88,.25);
+}
+body.mars-theme .metric-grid article,
+body.mars-theme .booking-summary,
+body.mars-theme .chart-panel,
+body.mars-theme .crm-column,
+body.mars-theme .lead-card,
+body.mars-theme .inventory-summary article {
+  background:linear-gradient(145deg,#211b23,#151722);
+  border-color:rgba(190,117,89,.29);
+}
+body.mars-theme .metric-grid article strong { color:#ffe6d4; }
+body.mars-theme .metric-grid article span,
+body.mars-theme .metric-grid article small { color:#b29488; }
+body.mars-theme .job-avatar {
+  background:#3a2427;
+  color:#f1ae83;
+}
+body.mars-theme .dashboard-feedback {
+  background:#352329;
+  color:#ffc49c;
+}
+body.mars-theme .bar-chart i {
+  background:linear-gradient(180deg,#ffc08b,#d15d43 72%,#793d3d);
+}
+body.mars-theme .trend-line { stroke:#f19a6c; }
+body.mars-theme .trend-area { fill:url(#trendFill); }
+body.mars-theme .trend-point { fill:#ffd0a5;stroke:#9b4537; }
+body.mars-theme .reel-scene {
+  background:
+    radial-gradient(circle at 78% 16%,rgba(194,76,50,.24),transparent 36%),
+    linear-gradient(145deg,#35212a,#111521 72%);
+}
+body.mars-theme .reel-result,
+body.mars-theme .reel-nodes i,
+body.mars-theme .workflow-node {
+  border-color:rgba(225,126,84,.48);
+  background:linear-gradient(110deg,#44272a,#211c27);
+}
+body.mars-theme .reel-arrow,
+body.mars-theme .reel-nodes b { color:#f0a477; }
+body.mars-theme .reel-result b { color:#ffd0a5; }
+body.mars-theme .reel-pulse-line {
+  background:linear-gradient(90deg,transparent,#ed865b,transparent);
+  background-size:200% 100%;
+}
+body.mars-theme .reel-chart i {
+  background:linear-gradient(180deg,#ffc18d,#d15e43);
+}
+body.mars-theme .reel-stat {
+  background:#241b24;
+  border-color:rgba(219,125,86,.43);
+}
+body.mars-theme .reel-stat b { color:#f5b98d; }
+body.mars-theme .micro-reel {
+  border-color:rgba(195,111,82,.34);
+  background:#15131d;
+  box-shadow:0 18px 42px rgba(0,0,0,.2);
+}
+body.mars-theme .micro-strip {
+  border-color:rgba(195,111,82,.25);
+}
+body.mars-theme .micro-strip-visual {
+  background:linear-gradient(120deg,#302027,#191923);
+  border-color:rgba(204,119,83,.36);
+}
+body.mars-theme .micro-strip-visual b { color:#f1a276; }
+body.mars-theme .demo-cta {
+  background:
+    radial-gradient(circle at 82% 50%,rgba(183,67,44,.22),transparent 35%),
+    linear-gradient(110deg,#211820,#0c111d 70%);
+  border-color:rgba(205,111,78,.28);
+}
+body.mars-theme .portfolio-status,
+body.mars-theme .demo-lab-promo {
+  background:linear-gradient(115deg,#332027,#151722 72%);
+  border-color:rgba(205,111,78,.36);
+  box-shadow:0 16px 42px rgba(0,0,0,.22);
+}
+body.mars-theme .status-progress { color:#ffd0a5;background:#4a2929; }
+body.mars-theme .status-done { color:#9ce0b8;background:#18352e; }
+body.mars-theme .status-new { color:#f5c48d;background:#44301e; }
+body.mars-theme .workflow-state {
+  color:#ffd0a5;
+  border-color:#86513c;
+  background:#3a2528;
+}
+body.mars-theme .nav-links a.active:after {
+  background:linear-gradient(90deg,#d65a3c,#f4b17e);
+}
+body.mars-theme .nav-demo-featured {
+  color:#f3a277;
+}
+@media(max-width:900px) {
+  body.mars-theme .demo-hero:after { right:-18%;top:9%;opacity:.19; }
+}
+@media(max-width:650px) {
+  body.mars-theme .demo-hero:after {
+    width:88vw;right:-42%;top:4%;opacity:.15;
+  }
+  body.mars-theme .demo-card {
+    background:radial-gradient(ellipse at 100% 0%,rgba(164,69,49,.13),transparent 55%),linear-gradient(145deg,#211922,#101521 68%);
+  }
+  body.mars-theme .app-window { box-shadow:0 18px 48px rgba(0,0,0,.48),0 0 24px rgba(185,69,45,.08); }
+}
+@media(prefers-reduced-motion:reduce) {
+  body.mars-theme .demo-card,
+  body.mars-theme .demo-card:after { transition:none!important; }
+}
+
+
+/* Cinematic Mars artwork — replaces the placeholder gradient sphere */
+body.mars-theme .demo-hero { overflow:hidden; }
+body.mars-theme .demo-hero:before {
+  content:"";position:absolute;z-index:-2;pointer-events:none;
+  width:clamp(390px,58vw,760px);aspect-ratio:1;right:-11%;top:-12%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(218,91,58,.23) 0%,rgba(160,60,48,.12) 42%,transparent 69%);
+  filter:blur(18px);
+}
+body.mars-theme .demo-hero:after {
+  width:clamp(330px,49vw,640px);aspect-ratio:1;right:-5%;top:-1%;
+  border-radius:0;background:url('/assets/mars-planet.svg') center/contain no-repeat;
+  box-shadow:none;filter:drop-shadow(0 26px 52px rgba(0,0,0,.42));
+  opacity:.94;
+}
+@media(max-width:900px){
+  body.mars-theme .demo-hero:after{right:-19%;top:5%;opacity:.72}
+}
+@media(max-width:650px){
+  body.mars-theme .demo-hero:before{width:88vw;right:-38%;top:2%;opacity:.7}
+  body.mars-theme .demo-hero:after{width:86vw;right:-39%;top:3%;opacity:.38}
+}
+
+
+
+
+/* MISSION CONTROL ART DIRECTION — preview branch */
+body.mars-theme{background:#0b0909;color:#e8ddd5;background-image:radial-gradient(ellipse at 50% 0%,#40201755,transparent 52%),linear-gradient(180deg,#0b0909,#100d0d 55%,#09090b)}
+body.mars-theme .ambient{display:none}
+body.mars-theme .demo-hero{display:none}
+body.mars-theme .mission-control{padding-top:112px;padding-bottom:38px;max-width:1480px}
+.mc-topline,.mc-top-meta,.mc-heading,.mc-bottomline,.mc-panel-title,.mc-mission-head,.mc-mission small,.mc-map-head,.mc-map-foot,.mc-energy-legend,.mc-reading{display:flex;align-items:center;justify-content:space-between}
+.mc-topline,.mc-kicker,.mc-panel-title,.mc-mission-head,.mc-alert>span,.mc-mini-footer,.mc-map-head,.mc-map-foot,.mc-terrain-card small,.mc-terrain-card>div>span,.mc-reading>span,.mc-reading em,.mc-signal>span,.mc-signal>small,.mc-energy-legend,.mc-coord-input,.mc-bottomline{font:9px 'DM Mono',monospace;letter-spacing:.11em}
+.mc-topline{color:#c3a99a;padding-bottom:18px;border-bottom:1px solid #6c3a2b55}.mc-live-dot,.mc-key-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#c43d0f;box-shadow:0 0 12px #c43d0f;margin-right:8px}.mc-sep{color:#654a42;margin:0 8px}.mc-top-meta{gap:20px;color:#87766e}.mc-status{color:#9eae8d}.mc-heading{padding:27px 0 25px;align-items:end}.mc-kicker{color:#b16b4d}.mc-heading h1{font-size:clamp(38px,5vw,62px);line-height:.98;letter-spacing:-.06em;margin:12px 0;color:#f0e5dc}.mc-heading h1 em{font-style:normal;color:#d36b43}.mc-heading p{color:#a4948c;font-size:13px;margin:12px 0 0}.mc-explore{border:1px solid #8a422c;padding:12px 16px;color:#f1b18f;font:9px 'DM Mono',monospace;letter-spacing:.1em}.mc-explore span{font-size:15px;margin-left:12px}.mc-layout{display:grid;grid-template-columns:minmax(205px,.78fr) minmax(400px,1.8fr) minmax(205px,.78fr);gap:12px;align-items:stretch}.mc-sidebar,.mc-telemetry,.mc-planet-panel{min-width:0;background:linear-gradient(150deg,#1a1515,#100f11 72%);border:1px solid #60402f66;box-shadow:0 18px 48px #0006}.mc-sidebar,.mc-telemetry{padding:17px 15px}.mc-panel-title{color:#d2b5a5;padding-bottom:15px;border-bottom:1px solid #62402f55}.mc-panel-title b{color:#dc855e;font-weight:400}.mc-mission{padding:15px 0;border-bottom:1px solid #54372e55}.mc-mission-head{font-size:8px;color:#99847a}.mc-mission-head span{color:#b0a28e}.mc-mission.is-active .mc-mission-head span{color:#e48a5c}.mc-mission strong{display:block;color:#e5d7cf;font-size:12px;margin:9px 0}.mc-progress{height:3px;background:#3a2b29}.mc-progress i{display:block;height:100%;background:linear-gradient(90deg,#8b3022,#ed8755)}.mc-mission small{font-size:8px;color:#8e7c73;margin-top:8px}.mc-mission small b{color:#e4a47f;font-weight:400}.mc-alert{margin-top:17px;padding:13px;background:#3b201b77;border:1px solid #9a4a3155}.mc-alert>span{color:#e28b62}.mc-alert strong{display:block;font-size:11px;color:#f0d7c8;margin:9px 0 5px}.mc-alert p{font-size:9px;line-height:1.55;color:#b29a8c;margin:0 0 12px}.mc-alert div{font:8px 'DM Mono',monospace;color:#d79b78}.mc-alert div i{display:inline-block;width:5px;height:5px;border-radius:50%;background:#e0804d;margin-right:6px}.mc-mini-footer{display:flex;justify-content:space-between;color:#76645c;margin-top:20px;font-size:8px}.mc-mini-footer b{color:#c5a18e;font-weight:400}.mc-planet-panel{position:relative;padding:16px;overflow:hidden}.mc-map-head{position:relative;z-index:3;color:#bba397;font-size:8px}.mc-map-head span:last-child{color:#8f786d}.mc-planet-stage{height:450px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#44251d55,transparent 60%),linear-gradient(135deg,#100e10,#161011 55%,#0d0e11)}.mc-planet{width:min(84%,430px);aspect-ratio:1;object-fit:cover;border-radius:50%;position:relative;z-index:1;box-shadow:inset -28px -15px 55px #000b,0 0 65px #b84d2a35;filter:saturate(.88) contrast(1.05);mask-image:radial-gradient(circle,#000 65%,#000b 72%,transparent 73%)}.mc-planet-halo{position:absolute;width:72%;aspect-ratio:1;border-radius:50%;background:#a64b2b33;filter:blur(35px)}.mc-grid-overlay{position:absolute;z-index:2;inset:12% 9%;border-radius:50%;opacity:.22;background:repeating-linear-gradient(0deg,transparent 0 45px,#e6a47b44 46px 47px),repeating-linear-gradient(90deg,transparent 0 45px,#e6a47b44 46px 47px);mask-image:radial-gradient(circle,transparent 0 49%,#000 50% 51%,transparent 52%)}.mc-orbit-ring{position:absolute;z-index:2;width:88%;height:34%;border:1px solid #e4a17a66;border-radius:50%;transform:rotate(-21deg)}.mc-pin{position:absolute;z-index:4;font:8px 'DM Mono',monospace;color:#f4c6a9;padding:5px 7px;background:#130e0de0;border:1px solid #b75a3d88}.mc-pin i{display:inline-block;width:5px;height:5px;background:#fa8b5a;border-radius:50%;margin-right:5px;box-shadow:0 0 8px #fa8b5a}.pin-a{top:29%;left:18%}.pin-b{top:56%;right:12%}.pin-c{bottom:20%;left:27%}.mc-coordinates{position:absolute;z-index:4;bottom:15px;left:15px;font:8px/1.7 'DM Mono',monospace;color:#c0a99b;background:#100d0dd9;padding:8px 10px;border-left:2px solid #c45c39}.mc-coordinates b{color:#e78d62;font-weight:400}.mc-map-foot{padding-top:12px;border-top:1px solid #64433355;color:#8e7a70;font-size:7px}.mc-key-dot{width:5px;height:5px}.mc-key-dot.muted{background:#77748d;box-shadow:none}.mc-terrain-card{position:absolute;z-index:5;right:24px;bottom:49px;width:210px;padding:7px;background:#171214;border:1px solid #8c4a3466;box-shadow:0 12px 30px #0009;display:grid;grid-template-columns:1fr auto;gap:8px}.mc-terrain-image{grid-column:1/-1;height:78px;position:relative;background:linear-gradient(160deg,transparent 30%,#22151299),repeating-linear-gradient(155deg,#78503b 0 2px,#3c2927 3px 7px,#9c6748 8px 9px);overflow:hidden}.mc-terrain-image:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 65%,#c88a5a66,transparent 38%),linear-gradient(20deg,transparent 40%,#1d1517aa 41% 47%,transparent 48%)}.mc-terrain-image span{position:absolute;left:8px;top:8px;font:7px 'DM Mono',monospace;color:#f0c2a2}.mc-terrain-image b{position:absolute;right:8px;bottom:5px;color:#f1b18f}.mc-terrain-card small,.mc-terrain-card>div>span{display:block;color:#a27e6a;font-size:7px}.mc-terrain-card strong{display:block;color:#ead6c9;font-size:10px;margin:5px 0}.mc-terrain-arrow{color:#e58a5c}.mc-reading{position:relative;display:block;padding:13px 0;border-bottom:1px solid #5b3b3055}.mc-reading>span{display:block;color:#927e74;font-size:7px}.mc-reading strong{display:block;color:#e9d8cd;font:500 27px 'Manrope',sans-serif;margin-top:6px}.mc-reading strong small{font-size:11px;color:#c48a6b}.mc-reading em{position:absolute;right:0;top:14px;color:#a7ad8a;font-size:7px;font-style:normal}.mc-reading em.warning{color:#e48c60}.mc-reading strong.mc-dust{font-size:15px;color:#e3a276;margin-top:11px}.mc-signal{padding:14px 0;border-bottom:1px solid #5b3b3055}.mc-signal>span,.mc-signal>small{display:block;color:#947e74;font-size:7px}.mc-signal b{display:flex;gap:3px;margin:9px 0}.mc-signal b i{height:13px;flex:1;background:#b84e2d}.mc-signal b i:nth-child(n+9){background:#59413b}.mc-energy{padding-top:15px}.mc-energy-ring{width:104px;height:104px;border-radius:50%;margin:16px auto;display:grid;place-items:center;background:conic-gradient(#c54a28 0 51%,#554b68 51% 100%);position:relative}.mc-energy-ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#171315}.mc-energy-ring>div{z-index:1;text-align:center}.mc-energy-ring strong{display:block;font-size:21px;color:#f2c5a8}.mc-energy-ring small{font:7px 'DM Mono',monospace;color:#9d877c}.mc-energy-legend{display:grid;gap:8px;color:#a58d81;font-size:7px}.mc-energy-legend span{display:flex;align-items:center;gap:6px}.mc-energy-legend i{width:6px;height:6px;background:#c54a28}.mc-energy-legend span:nth-child(2) i{background:#554b68}.mc-energy-legend b{margin-left:auto;color:#e3c3b0;font-weight:400}.mc-coord-input{margin-top:15px;padding:10px 0;border-top:1px solid #5b3b3055;color:#947e74;font-size:7px}.mc-coord-input b{display:block;color:#d5b19c;font-size:8px;margin-top:7px;font-weight:400}.mc-bottomline{padding-top:17px;color:#816e65;font-size:8px}.mc-bottomline b{color:#d37a52;margin-left:7px}
+body.mars-theme .demo-disclosure{background:#171214;border:1px solid #64402f66;border-radius:3px}
+body.mars-theme .demo-disclosure>span{color:#df916b}body.mars-theme .demo-disclosure p{color:#b5a39a}
+body.mars-theme .demo-jump-nav{background:#110f10ed;border:1px solid #62433377;border-radius:3px;box-shadow:0 10px 28px #0008}
+body.mars-theme .demo-jump-nav a.is-current{background:#40231c;color:#f1b18f;border-color:#a04d31;box-shadow:none}
+body.mars-theme .demo-grid-section,body.mars-theme .micro-reel-section{padding-top:80px}
+body.mars-theme .demo-section-heading h2,body.mars-theme .demo-intro h2{color:#efe1d7}
+body.mars-theme .demo-card-grid{gap:12px}
+body.mars-theme .demo-card{border:1px solid #63402f77;border-radius:3px;background:linear-gradient(145deg,#21191a,#111114);box-shadow:none;min-height:220px}
+body.mars-theme .demo-card:before{display:none}
+body.mars-theme .demo-card:hover{border-color:#c45c39;box-shadow:0 12px 35px #0007;transform:translateY(-3px)}
+body.mars-theme .demo-card-icon{background:#38221e;border:1px solid #75402e;color:#e99a72;border-radius:2px}
+body.mars-theme .demo-card-number,body.mars-theme .demo-card-link{color:#d68a66}
+body.mars-theme .demo-card strong{color:#f0e3da}
+body.mars-theme .demo-card small{color:#a9968c}
+body.mars-theme .app-window{border:1px solid #67463288;border-radius:3px;background:#151113;box-shadow:0 18px 45px #0008}
+body.mars-theme .app-window:before{display:none}
+body.mars-theme .app-window-head{background:#21191a;border-bottom:1px solid #63402f77;color:#aa8f81}
+body.mars-theme .app-window-head b{color:#df865e}
+body.mars-theme .app-pad{background:#151315}
+body.mars-theme .demo-control,body.mars-theme .lead-stage,body.mars-theme .time-slot,body.mars-theme .stock-actions button{background:#211b1c;border:1px solid #624536;color:#e8d9cf;border-radius:2px}
+body.mars-theme .quote-result,body.mars-theme .booking-summary,body.mars-theme .chart-panel,body.mars-theme .crm-column,body.mars-theme .inventory-summary article,body.mars-theme .job-list{background:#1b1718;border:1px solid #604333;border-radius:2px}
+body.mars-theme .metric-grid article,body.mars-theme .lead-card,body.mars-theme .workflow-node{background:#211a1b;border:1px solid #604333;border-radius:2px}
+body.mars-theme .metric-grid article strong,body.mars-theme .quote-result strong,body.mars-theme .crm-stats b,body.mars-theme .inventory-summary b{color:#e9a47f}
+body.mars-theme .bar-chart i{background:linear-gradient(180deg,#e7a078,#9b3925)}
+body.mars-theme .trend-line{stroke:#e88a60;filter:drop-shadow(0 0 4px #d45d39)}
+body.mars-theme .trend-point{fill:#f4c5a4;stroke:#9b3925}
+body.mars-theme .demo-cta{background:#21191a;border:1px solid #684433;border-radius:3px}
+body.mars-theme .demo-cta h2{color:#f1e2d8}
+@media(max-width:1050px){.mc-layout{grid-template-columns:210px minmax(0,1fr)}.mc-telemetry{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:0 15px}.mc-telemetry>.mc-panel-title,.mc-energy,.mc-coord-input{grid-column:1/-1}.mc-reading{padding:10px 0}.mc-planet-stage{height:390px}}
+@media(max-width:680px){body.mars-theme .mission-control{padding-top:88px;padding-bottom:24px}.mc-topline{align-items:flex-start;gap:10px;font-size:7px}.mc-top-meta{gap:6px;flex-wrap:wrap;justify-content:flex-end;font-size:6px}.mc-heading{display:block;padding:22px 0}.mc-heading h1{font-size:43px}.mc-heading p{max-width:290px;font-size:11px}.mc-explore{display:inline-block;margin-top:18px;font-size:8px}.mc-layout{grid-template-columns:1fr;gap:9px}.mc-sidebar{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.mc-sidebar>.mc-panel-title,.mc-alert,.mc-mini-footer{grid-column:1/-1}.mc-mission{padding:11px 0}.mc-planet-panel{grid-row:1}.mc-planet-stage{height:330px}.mc-planet{width:min(83vw,330px)}.mc-terrain-card{right:10px;bottom:35px;width:164px}.mc-terrain-image{height:55px}.mc-telemetry{grid-template-columns:repeat(2,1fr);padding:13px}.mc-telemetry>.mc-panel-title,.mc-energy,.mc-coord-input{grid-column:1/-1}.mc-reading strong{font-size:23px}.mc-bottomline{font-size:6px;gap:8px}.mc-bottomline span:last-child{text-align:right}}
+@media(prefers-reduced-motion:reduce){.mc-planet,.mc-explore{transition:none!important}}
+
+/* Six interactive tool markers integrated into the Demo Lab globe */
+body.mars-theme .mc-pin{display:flex;align-items:center;gap:6px;min-height:30px;padding:7px 9px;text-decoration:none;white-space:nowrap;letter-spacing:.035em;border:1px solid #a85b4077;background:linear-gradient(110deg,#100d0df2,#241714ed);box-shadow:0 5px 18px #0008;backdrop-filter:blur(8px);transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+body.mars-theme .mc-pin b{font-size:7px;color:#d47b56;font-weight:500}
+body.mars-theme .mc-pin>span{color:#d88761;margin-left:2px;font-size:10px}
+body.mars-theme .mc-pin:hover,body.mars-theme .mc-pin:focus-visible{z-index:8;transform:translateY(-3px) scale(1.035);border-color:#f0a078;background:#392019;box-shadow:0 8px 24px #000b,0 0 18px #c45c3940;outline:none}
+body.mars-theme .mc-pin:focus-visible{outline:2px solid #f0a078;outline-offset:3px}
+body.mars-theme .pin-a{top:18%;left:5%}
+body.mars-theme .pin-b{top:35%;right:3%}
+body.mars-theme .pin-c{top:65%;left:4%}
+body.mars-theme .pin-d{top:12%;right:15%}
+body.mars-theme .pin-e{bottom:15%;left:34%}
+body.mars-theme .pin-f{bottom:7%;right:22%}
+@media(max-width:1050px){body.mars-theme .mc-pin{min-height:27px;padding:6px 7px;font-size:7px}}
+@media(max-width:680px){
+ body.mars-theme .mc-planet-stage{height:390px}
+ body.mars-theme .mc-pin{font-size:6px;min-height:25px;padding:5px 6px;gap:4px}
+ body.mars-theme .mc-pin b{font-size:6px}
+ body.mars-theme .pin-a{top:8%;left:1%}
+ body.mars-theme .pin-b{top:28%;right:0}
+ body.mars-theme .pin-c{top:51%;left:0}
+ body.mars-theme .pin-d{top:8%;right:1%}
+ body.mars-theme .pin-e{bottom:17%;left:2%}
+ body.mars-theme .pin-f{bottom:7%;right:1%}
+}
+@media(prefers-reduced-motion:reduce){body.mars-theme .mc-pin{transition:none}}
+
+
+
+/* CSS texture-wrap globe: robust fallback without WebGL or cross-origin canvas */
+body.mars-theme .mc-planet-canvas{display:none!important}
+body.mars-theme .mc-planet{display:none!important}
+body.mars-theme .mc-globe-surface{
+ position:absolute;z-index:1;width:min(84%,430px);aspect-ratio:1;border-radius:50%;
+ background-image:
+  radial-gradient(ellipse at 29% 24%,#ffffff22 0%,#ffffff08 28%,transparent 48%),
+  linear-gradient(90deg,#09090d00 48%,#08080caa 100%),
+  url("https://mars.nasa.gov/system/downloadable_items/39175_global-color-views-mars-PIA00407.jpg");
+ background-repeat:no-repeat,no-repeat,repeat-x;
+ background-size:100% 100%,100% 100%,200% 100%;
+ background-position:center,center,0% 50%;
+ box-shadow:inset -34px -15px 48px #030306c9,inset 9px 5px 22px #ffd0a01a,0 0 70px #bc573344,0 22px 42px #0009;
+ animation:toolforge-globe-roll 42s linear infinite;
+ will-change:background-position;
+}
+body.mars-theme .mc-globe-surface:after{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:radial-gradient(ellipse at 28% 22%,#fff2 0%,transparent 35%),linear-gradient(90deg,transparent 58%,#07070bd9 100%);
+ pointer-events:none;
+}
+@keyframes toolforge-globe-roll{
+ from{background-position:center,center,0% 50%}
+ to{background-position:center,center,200% 50%}
+}
+@media(max-width:680px){body.mars-theme .mc-globe-surface{width:min(83vw,330px)}}
+@media(prefers-reduced-motion:reduce){body.mars-theme .mc-globe-surface{animation:none;will-change:auto}}
+
+/* Keep linked demo sections clear of the sticky site header */
+body.mars-theme #quote-demo,
+body.mars-theme #booking-demo,
+body.mars-theme #dashboard-demo,
+body.mars-theme #crm-demo,
+body.mars-theme #inventory-demo,
+body.mars-theme #workflow-demo{scroll-margin-top:112px}
