@@ -29,8 +29,8 @@ function renderRanks(targetId,items){
 }
 function normalizePagePath(value=''){
   let path=String(value||'/').split('?')[0].split('#')[0].trim()||'/';
-  path=path.replace(/\\/index\\.html$/i,'/').replace(/\\.html$/i,'');
-  if(path.length>1)path=path.replace(/\\/+$/,'');
+  path=path.replace(/\/index\.html$/i,'/').replace(/\.html$/i,'');
+  if(path.length>1)path=path.replace(/\/+$/,'');
   return path||'/';
 }
 function pageName(path){
