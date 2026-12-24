@@ -74,3 +74,95 @@
 /* Functional demo enhancements */
 .audit-score-row{display:flex;align-items:center;gap:15px;padding:13px 0;border-bottom:1px solid #754a3944}.audit-score-row>strong{font-size:35px;line-height:1;color:#e5a078;letter-spacing:-2px}.audit-score-row>strong small{font-size:11px;color:#987f72;letter-spacing:0}.audit-score-row b,.audit-score-row small{display:block}.audit-score-row b{font-size:10px;overflow-wrap:anywhere}.audit-score-row small{font-size:8px;color:#a99487;margin-top:4px}.audit-checks{display:grid}.report-metric{gap:10px}.report-metric .report-score{font-size:17px;min-width:20px}.audit-state{margin-left:auto;white-space:nowrap;font:7px 'DM Mono',monospace;font-style:normal;letter-spacing:.4px}.audit-state.good{color:#8dc49a}.audit-state.warn{color:#e5a078}.audit-ctas{font-size:9px;line-height:1.6;color:#c5a99a;margin:12px 0 0}.audit-ctas b{color:#e5a078}.voice-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:9px 0}.voice-tools button{border:1px solid #80513d;background:#211512;color:#e8b08c;border-radius:5px;padding:7px 10px;font:8px 'DM Mono',monospace;cursor:pointer}.voice-tools button:hover{border-color:#e58a62}.voice-tools span{font-size:8px;color:#a99487}.agent-objective{font-size:9px;line-height:1.6;color:#c9b3a5;margin:0 0 8px;overflow-wrap:anywhere}.agent-objective b,.agent-missing>b{color:#e5a078}.agent-missing{margin-top:12px;padding:10px;border:1px solid #a85b4077;border-radius:5px;color:#e8b08c;font-size:9px}.agent-missing ul{margin:7px 0 0;padding-left:17px;color:#c9b3a5;line-height:1.7}.agent-missing li::marker{color:#e58a62}
 @media(max-width:560px){.audit-state{font-size:6px}.audit-score-row>strong{font-size:30px}.voice-tools button{min-height:34px}}
+
+
+/* MOBILE DEMO UX — wider panels, readable type and comfortable controls */
+@media(max-width:560px){
+  .frontier-experiment,.frontier-experiment.reverse{
+    padding:20px 12px;
+    gap:22px;
+    margin-left:-2px;
+    margin-right:-2px;
+  }
+  .experiment-copy h2{font-size:clamp(34px,9vw,42px);letter-spacing:-2px}
+  .experiment-copy>p{font-size:14px;line-height:1.75}
+  .experiment-copy li{font-size:13px;line-height:1.55}
+  .experiment-tags span{font-size:9px}
+  .experiment-console{
+    width:100%;
+    min-width:0;
+    padding:17px 14px;
+    border-radius:11px;
+  }
+  .console-top{font-size:9px;letter-spacing:.7px;gap:8px;flex-wrap:wrap}
+  .console-top b{font-size:8px}
+  .experiment-console>label{font-size:10px;letter-spacing:.65px;margin:17px 0 9px}
+  .console-input-row{gap:9px}
+  .console-input-row input,.voice-form input,.experiment-console textarea{
+    width:100%;
+    min-height:48px;
+    padding:13px 12px;
+    font-size:16px;
+    line-height:1.45;
+    border-radius:7px;
+  }
+  .console-button{
+    min-height:47px;
+    padding:0 16px;
+    font-size:13px;
+    border-radius:7px;
+  }
+  .console-hint{font-size:10px;line-height:1.6}
+  .console-result,.agent-result{
+    margin-top:14px;
+    padding:14px 12px;
+    min-height:130px;
+    border-radius:8px;
+  }
+  .result-placeholder{min-height:105px;padding:8px}
+  .result-placeholder strong{font-size:13px}
+  .result-placeholder small{font-size:11px;line-height:1.5}
+  .shopper-report-head{align-items:flex-start;flex-direction:column;gap:6px}
+  .shopper-report-head strong{font-size:13px;overflow-wrap:anywhere}
+  .shopper-report-head span{font-size:9px}
+  .audit-score-row{gap:12px;padding:14px 0}
+  .audit-score-row>strong{font-size:34px;min-width:60px}
+  .audit-score-row b{font-size:12px;line-height:1.45}
+  .audit-score-row small{font-size:10px;line-height:1.5}
+  .report-metric{gap:10px;padding:12px 0}
+  .report-metric .report-score{font-size:18px;min-width:20px}
+  .report-metric b{font-size:12px;line-height:1.4}
+  .report-metric small{font-size:11px;line-height:1.55}
+  .audit-state{font-size:8px}
+  .audit-ctas,.report-footnote{font-size:10px;line-height:1.6}
+  .voice-identity{padding:14px 0}
+  .voice-identity strong{font-size:14px}
+  .voice-identity small{font-size:11px}
+  .voice-ready{font-size:9px}
+  .voice-chat{height:260px;min-height:220px;padding:12px;gap:10px}
+  .chat-line{max-width:94%;padding:11px 12px}
+  .chat-line b{font-size:9px}
+  .chat-line p{font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+  .voice-form{gap:8px;align-items:stretch}
+  .voice-form .console-button{min-width:92px;min-height:48px}
+  .voice-tools{gap:7px}
+  .voice-tools button{min-height:40px;padding:9px 11px;font-size:10px}
+  .voice-tools span{font-size:10px}
+  .agent-console textarea{min-height:120px}
+  .agent-options>label{font-size:10px;line-height:1.5}
+  .agent-options .console-button{width:100%;min-height:48px}
+  .agent-objective{font-size:11px;line-height:1.6}
+  .plan-heading strong{font-size:13px}
+  .plan-heading span{font-size:9px}
+  .plan-step{grid-template-columns:27px 1fr;gap:9px;padding:13px 0}
+  .plan-step>span{width:24px;height:24px;font-size:10px}
+  .plan-step b{font-size:12px;line-height:1.4}
+  .plan-step small{font-size:11px;line-height:1.55}
+  .plan-approval,.agent-missing{font-size:11px;line-height:1.6}
+  .agent-missing ul{font-size:11px}
+}
+@media(min-width:561px) and (max-width:850px){
+  .experiment-console{padding:20px}
+  .console-input-row input,.voice-form input,.experiment-console textarea{font-size:14px}
+  .console-button{min-height:44px;font-size:12px}
+}
