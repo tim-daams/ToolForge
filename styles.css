@@ -339,26 +339,52 @@
 @media(prefers-reduced-motion:reduce){.hero-exhaust{display:none!important}.hero-flame-outer,.hero-flame-inner{animation:none!important}}
 
 
-/* Clickable ToolForge giveaway banner */
-.giveaway-wrap{padding-top:26px;padding-bottom:24px}
-.giveaway-banner{display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;min-height:220px;overflow:hidden;border:1px solid #2778aa66;border-radius:14px;background:radial-gradient(ellipse at 82% 50%,#12446a88 0,transparent 58%),linear-gradient(115deg,#101d30,#0a1422 70%);box-shadow:0 16px 48px #0004;transition:border-color .2s,transform .2s,box-shadow .2s}
-.giveaway-banner:hover{transform:translateY(-3px);border-color:#45c8edaa;box-shadow:0 20px 55px #006dbb24}
-.giveaway-banner:focus-visible{outline:2px solid #63ddf2;outline-offset:4px}
-.giveaway-copy{padding:30px 34px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-.giveaway-kicker{display:flex;align-items:center;gap:9px;color:#75d8f4;font:500 9px 'DM Mono',monospace;letter-spacing:1.7px}
-.giveaway-kicker .pulse-dot{width:6px;height:6px}
-.giveaway-copy h2{max-width:510px;margin:17px 0 9px;font-size:clamp(23px,3vw,34px);line-height:1.12;letter-spacing:-1.3px}
-.giveaway-copy p{margin:0;color:#9bb0c6;font-size:12px;line-height:1.7}
-.giveaway-link{display:inline-flex;align-items:center;gap:9px;margin-top:22px;color:#a8eaff;font:700 9px 'DM Mono',monospace;letter-spacing:1px}
-.giveaway-link b{font-size:14px;color:#52d9f1}
-.giveaway-media{position:relative;min-height:220px;overflow:hidden;background:#07101d}
-.giveaway-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1725 0%,transparent 24%),linear-gradient(0deg,#07101d35,transparent 35%);pointer-events:none}
-.giveaway-media video{display:block;width:100%;height:100%;min-height:220px;object-fit:cover;object-position:center}
-.giveaway-x-mark{position:absolute;right:15px;bottom:13px;z-index:1;display:grid;place-items:center;width:30px;height:30px;border:1px solid #b9d8ed66;border-radius:50%;background:#07101dcc;color:#fff;font-size:16px}
-@media(max-width:650px){.giveaway-wrap{padding-top:12px;padding-bottom:12px}.giveaway-banner{grid-template-columns:1fr;min-height:0}.giveaway-media{grid-row:1;min-height:0;aspect-ratio:16/9}.giveaway-media video{min-height:0;aspect-ratio:16/9}.giveaway-media:after{background:linear-gradient(0deg,#07101d38,transparent 35%)}.giveaway-copy{padding:21px 20px 23px}.giveaway-copy h2{font-size:25px;max-width:420px}.giveaway-copy p{font-size:11px}.giveaway-link{margin-top:16px}}
-@media(prefers-reduced-motion:reduce){.giveaway-banner{transition:none}.giveaway-banner:hover{transform:none}}
-
-
+/* Premium AI Mystery Shopper campaign banner */
+.shopper-promo-wrap{padding-top:27px;padding-bottom:26px}
+.shopper-promo{position:relative;isolation:isolate;display:grid;grid-template-columns:1.02fr .98fr;min-height:330px;overflow:hidden;border:1px solid #a9684c66;border-radius:16px;background:radial-gradient(ellipse at 82% 44%,#a94e2928 0,transparent 48%),radial-gradient(ellipse at 8% 100%,#1b405b55 0,transparent 42%),linear-gradient(112deg,#0b1420 0%,#111923 52%,#171411 100%);box-shadow:0 24px 70px #0006;transition:transform .25s,border-color .25s,box-shadow .25s;text-decoration:none}
+.shopper-promo:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.17;background-image:linear-gradient(#b8a18c18 1px,transparent 1px),linear-gradient(90deg,#b8a18c18 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(90deg,#000,transparent 85%)}
+.shopper-promo:hover{transform:translateY(-3px);border-color:#d58a6577;box-shadow:0 28px 80px #0008,0 0 42px #b85b3220}
+.shopper-promo:focus-visible{outline:2px solid #f0a47d;outline-offset:4px}
+.shopper-promo-copy{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(28px,4.2vw,54px)}
+.shopper-promo-kicker{display:flex;align-items:center;gap:10px;color:#d99a78;font:500 9px 'DM Mono',monospace;letter-spacing:1.8px}
+.shopper-promo-kicker i{width:7px;height:7px;border-radius:50%;background:#e58b62;box-shadow:0 0 13px #e58b62;animation:shopperPulse 2s infinite}
+.shopper-promo-copy h2{max-width:570px;margin:21px 0 13px;color:#f4eee8;font-size:clamp(30px,4.2vw,49px);line-height:1.04;letter-spacing:-2px;font-weight:650}
+.shopper-promo-copy h2 em{color:#e49a74;font-style:normal}
+.shopper-promo-copy p{max-width:480px;margin:0;color:#aeb8c2;font-size:13px;line-height:1.8}
+.shopper-promo-cta{display:inline-flex;align-items:center;gap:13px;margin-top:25px;padding:13px 17px;border:1px solid #d48763aa;border-radius:5px;background:linear-gradient(110deg,#a84f30,#713a2b);color:#fff4ec;font:700 9px 'DM Mono',monospace;letter-spacing:1px;box-shadow:0 8px 26px #a84f3030;transition:filter .2s,transform .2s}
+.shopper-promo:hover .shopper-promo-cta{filter:brightness(1.13);transform:translateY(-1px)}
+.shopper-promo-cta b{font-size:15px;color:#ffd2b8}
+.shopper-promo-note{margin-top:12px;color:#7f8d9b;font:8px 'DM Mono',monospace;letter-spacing:1.4px}
+.shopper-promo-visual{position:relative;display:grid;place-items:center;min-height:330px;overflow:hidden;background:radial-gradient(ellipse at 55% 48%,#b75b3b20,transparent 52%)}
+.shopper-promo-visual:before{content:"";position:absolute;width:390px;height:390px;border:1px solid #c17a5840;border-radius:50%;box-shadow:0 0 0 28px #c17a5809,0 0 0 70px #c17a5807}
+.shopper-promo-orbit{position:absolute;width:300px;height:160px;border:1px solid #d08b6a44;border-radius:50%;transform:rotate(-28deg)}
+.shopper-promo-orbit.orbit-two{width:340px;height:190px;transform:rotate(48deg);border-color:#7ba2b455}
+.shopper-promo-core{position:absolute;left:50%;top:48%;width:74px;height:74px;display:grid;place-items:center;transform:translate(-50%,-50%);border:1px solid #e19a7466;border-radius:50%;background:radial-gradient(circle at 35% 30%,#3b2b26,#0c131d 70%);box-shadow:0 0 35px #bd633c33,inset 0 0 18px #b85b3222}
+.shopper-promo-core span{font:600 19px 'DM Mono',monospace;letter-spacing:-2px;color:#f2b18e}
+.shopper-promo-core i{position:absolute;right:5px;top:7px;width:7px;height:7px;border-radius:50%;background:#f1a27b;box-shadow:0 0 12px #f1a27b}
+.shopper-promo-panel{position:relative;z-index:2;width:min(390px,83%);margin:18px 0 0 20px;padding:17px 18px 14px;border:1px solid #b77c6255;border-radius:8px;background:linear-gradient(145deg,#111b27ed,#171512ed);box-shadow:0 22px 65px #0009,0 0 35px #b75b3b13;backdrop-filter:blur(12px);transform:perspective(900px) rotateY(-7deg) rotateX(2deg)}
+.promo-panel-top,.promo-panel-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.promo-panel-top{padding-bottom:13px;border-bottom:1px solid #b77c6233;color:#d7a185;font:8px 'DM Mono',monospace;letter-spacing:1px}
+.promo-panel-top>span{display:flex;align-items:center;gap:8px}
+.promo-panel-top i,.promo-panel-bottom strong i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e79b73;box-shadow:0 0 9px #e79b73}
+.promo-panel-top b{color:#8193a5;font-weight:400}
+.promo-panel-url{display:flex;justify-content:space-between;align-items:center;margin:14px 0 17px;padding:9px 10px;border:1px solid #65798b33;border-radius:4px;background:#0a111a;color:#8fa0b0;font:9px 'DM Mono',monospace}
+.promo-panel-url b{color:#d99773}
+.promo-scan-row{display:grid;grid-template-columns:1fr 78px 18px;align-items:center;gap:10px;margin:13px 0;color:#c7c1ba;font:8px 'DM Mono',monospace;letter-spacing:.5px}
+.promo-scan-row>i{height:3px;overflow:hidden;background:#35404a;border-radius:4px}
+.promo-scan-row>i b{display:block;height:100%;background:linear-gradient(90deg,#a75032,#e9a17c);opacity:.85}
+.promo-scan-row small{color:#718091;font-size:8px;text-align:right}
+.promo-panel-bottom{margin-top:17px;padding-top:12px;border-top:1px solid #b77c6233;color:#8291a0;font:7px 'DM Mono',monospace;letter-spacing:.8px}
+.promo-panel-bottom strong{display:flex;align-items:center;gap:7px;color:#dca080;font-size:7px;font-weight:500}
+.promo-panel-bottom strong i{width:5px;height:5px}
+.promo-float-tag{position:absolute;z-index:3;padding:7px 9px;border:1px solid #a8755c55;border-radius:3px;background:#0b141de8;color:#c9a18b;font:7px 'DM Mono',monospace;letter-spacing:1px;box-shadow:0 8px 22px #0005}
+.promo-float-tag.tag-top{top:12%;right:6%}
+.promo-float-tag.tag-bottom{bottom:12%;left:5%;color:#9bb2c4;border-color:#7899ae55}
+@keyframes shopperPulse{0%,100%{opacity:1;box-shadow:0 0 13px #e58b62}50%{opacity:.55;box-shadow:0 0 4px #e58b62}}
+@media(max-width:850px){.shopper-promo{grid-template-columns:1fr 1fr}.shopper-promo-copy{padding:27px 24px}.shopper-promo-copy h2{font-size:clamp(27px,4vw,38px)}.shopper-promo-visual{min-height:310px}.shopper-promo-panel{width:88%;margin-left:10px}.promo-float-tag{font-size:6px}}
+@media(max-width:650px){.shopper-promo-wrap{padding-top:12px;padding-bottom:14px}.shopper-promo{grid-template-columns:1fr;min-height:0}.shopper-promo-visual{grid-row:1;min-height:265px}.shopper-promo-visual:before{width:290px;height:290px}.shopper-promo-orbit{width:245px;height:125px}.shopper-promo-orbit.orbit-two{width:270px;height:145px}.shopper-promo-core{width:58px;height:58px}.shopper-promo-core span{font-size:15px}.shopper-promo-panel{width:min(360px,84%);margin:12px 0 0 14px;padding:13px 14px 11px;transform:perspective(900px) rotateY(-4deg) rotateX(2deg)}.promo-panel-top{font-size:7px}.promo-panel-url{margin:10px 0 13px;font-size:8px}.promo-scan-row{grid-template-columns:1fr 58px 15px;gap:7px;margin:10px 0;font-size:7px}.promo-panel-bottom{margin-top:13px;padding-top:10px;font-size:6px}.promo-panel-bottom strong{font-size:6px}.promo-float-tag.tag-top{top:9%;right:5%}.promo-float-tag.tag-bottom{bottom:8%;left:4%}.shopper-promo-copy{padding:24px 21px 25px}.shopper-promo-copy h2{font-size:31px;max-width:470px;margin:15px 0 10px;letter-spacing:-1.3px}.shopper-promo-copy p{font-size:12px}.shopper-promo-cta{margin-top:19px;padding:13px 14px;font-size:8px}.shopper-promo-note{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.shopper-promo,.shopper-promo-cta,.shopper-promo-kicker i{transition:none;animation:none}.shopper-promo:hover{transform:none}}
+ 
 /* Demo Lab is the flagship destination: keep it prominent and consistent across pages. */
 .nav-demo-featured{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid #287bdc88;border-radius:7px;color:#eaf6ff!important;background:linear-gradient(110deg,#102b47,#0c1d31);box-shadow:inset 0 1px #ffffff0b,0 0 18px #0878ff16;white-space:nowrap}
 .nav-demo-featured span{color:#56d2ff}
