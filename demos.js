@@ -1,65 +1,29 @@
-// ToolForge Demo Lab interactions. All data is local, fictional and illustrative.
-const menuToggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav-links');
-menuToggle?.addEventListener('click', () => { const open = nav.classList.toggle('open'); menuToggle.setAttribute('aria-expanded', String(open)); });
-nav?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { nav.classList.remove('open'); menuToggle?.setAttribute('aria-expanded','false'); }));
-
-// Quote calculator
-const size = document.getElementById('propertySize');
-const sizeValue = document.getElementById('sizeValue');
-const cleanType = document.getElementById('cleanType');
-const frequency = document.getElementById('frequency');
-const quoteTotal = document.getElementById('quoteTotal');
-const quoteBreakdown = document.getElementById('quoteBreakdown');
-const locale = document.documentElement.lang === 'nl' ? 'nl-NL' : 'en-IE';
-const analyticsContext = { language: document.documentElement.lang === 'nl' ? 'nl' : 'en', device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop' };
-function trackVercelEvent(name, data = {}) { if (typeof window.va === 'function') window.va('event', { name, data: { ...analyticsContext, ...data } }); }
-const startedDemos = new Set();
-function markDemoStarted(demo) { if (startedDemos.has(demo)) return; startedDemos.add(demo); trackVercelEvent('Demo Started', { demo }); }
-const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
-function updateQuote(){
-  if(!size) return;
-  const sqm=Number(size.value); sizeValue.textContent=`${sqm} m²`;
-  const base=Math.max(45,sqm*.9)*Number(cleanType.value)*Number(frequency.value);
-  const extras=[...document.querySelectorAll('.quote-extra:checked')].reduce((sum,el)=>sum+Number(el.value),0);
-  const total=base+extras;
-  quoteTotal.textContent=money(total);
-  quoteBreakdown.textContent=`${cleanType.options[cleanType.selectedIndex].text} · ${sqm} m² · extras ${money(extras)}`;
-}
-[size,cleanType,frequency].forEach(el=>el?.addEventListener('input',()=>{markDemoStarted('quote_calculator');updateQuote();}));
-document.querySelectorAll('.quote-extra').forEach(el=>el.addEventListener('change',()=>{markDemoStarted('quote_calculator');updateQuote();}));
-updateQuote();
-document.getElementById('quoteEnquire')?.addEventListener('click',()=>{location.href='index.html#contact';});
-
-// Booking demo — intentionally previews only; it does not reserve a real slot.
-const dateInput=document.getElementById('bookingDate');
-const serviceInput=document.getElementById('bookingService');
-const feedback=document.getElementById('bookingFeedback');
-let selectedTime='09:00';
-if(dateInput){
-  const today=new Date(); today.setMinutes(today.getMinutes()-today.getTimezoneOffset());
-  dateInput.min=today.toISOString().slice(0,10);
-  dateInput.value=today.toISOString().slice(0,10);
-}
-function updateBooking(){
-  if(!serviceInput) return;
-  const option=serviceInput.options[serviceInput.selectedIndex];
-  const name=option.text.split(' — ')[0];
-  document.getElementById('bookingSummaryService').textContent=name;
-  document.getElementById('bookingSummaryPrice').textContent=money(Number(serviceInput.value));
-  const date=dateInput?.value;
-  const dateText=date?new Intl.DateTimeFormat(locale,{day:'2-digit',month:'short',year:'numeric'}).format(new Date(date+'T12:00:00')):'Choose a date';
-  document.getElementById('bookingSummaryWhen').textContent=`${dateText} · ${selectedTime}`;
-}
-serviceInput?.addEventListener('change',()=>{markDemoStarted('booking_system');updateBooking();}); dateInput?.addEventListener('change',()=>{markDemoStarted('booking_system');updateBooking();});
-document.querySelectorAll('.time-slot').forEach(btn=>btn.addEventListener('click',()=>{markDemoStarted('booking_system');document.querySelectorAll('.time-slot').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');selectedTime=btn.dataset.time;updateBooking();}));
-document.getElementById('bookingForm')?.addEventListener('submit',e=>{e.preventDefault();markDemoStarted('booking_system');if(!dateInput.value){feedback.textContent='Please choose a date first.';return;}feedback.textContent=`Preview ready: ${document.getElementById('bookingSummaryService').textContent} on ${document.getElementById('bookingSummaryWhen').textContent}. This is a demo — nothing has been booked.`;});
-updateBooking();
-
-// Fictional dashboard status interactions.
-document.querySelectorAll('.status-select').forEach(select=>select.addEventListener('change',()=>{
-  markDemoStarted('business_dashboard');
-  const row=select.closest('.job-row'); const job=row.querySelector('.job-info strong').textContent;
-  const status=select.value; select.style.borderColor=status==='Completed'?'#238d70':status==='In progress'?'#2688c7':'#29415b';
-  document.getElementById('dashboardFeedback').textContent=`Demo update: “${job}” is now marked ${status.toLowerCase()}. No customer data is stored.`;
-}));
+// ToolForge Demo Lab v2 — all interactions use local illustrative data.
+const menuToggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav-links');
+menuToggle?.addEventListener('click',()=>{const open=nav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));});
+nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuToggle?.setAttribute('aria-expanded','false');}));
+const ctx={language:document.documentElement.lang==='nl'?'nl':'en',device:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop'};
+function trackVercelEvent(name,data={}){if(typeof window.va==='function')window.va('event',{name,data:{...ctx,...data}});}
+const started=new Set();function startDemo(id){if(started.has(id))return;started.add(id);trackVercelEvent('Demo Started',{demo:id});}
+document.querySelectorAll('[data-demo-contact]').forEach(a=>a.addEventListener('click',()=>trackVercelEvent('Demo Contact Click',{demo:a.dataset.demoContact})));
+const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
+const qs=document.getElementById('quoteService'),qh=document.getElementById('quoteHours');
+function updateQuote(){if(!qs||!qh)return;const h=Number(qh.value),rate=Number(qs.value),extra=[...document.querySelectorAll('.quote-extra:checked')].reduce((s,e)=>s+Number(e.value),0);document.getElementById('quoteHoursValue').textContent=h+(ctx.language==='nl'?' uur':' hours');document.getElementById('quoteTotal').textContent=money(h*rate+extra);document.getElementById('quoteBreakdown').textContent=h+' × '+money(rate)+'/hr · extras '+money(extra);}
+qs?.addEventListener('change',()=>{startDemo('quote_builder');updateQuote();});qh?.addEventListener('input',()=>{startDemo('quote_builder');updateQuote();});document.querySelectorAll('.quote-extra').forEach(e=>e.addEventListener('change',()=>{startDemo('quote_builder');updateQuote();}));updateQuote();
+const dateInput=document.getElementById('bookingDate'),serviceInput=document.getElementById('bookingService');let selectedTime='09:00';
+if(dateInput){const today=new Date();today.setMinutes(today.getMinutes()-today.getTimezoneOffset());dateInput.min=today.toISOString().slice(0,10);dateInput.value=today.toISOString().slice(0,10);}
+function updateBooking(){if(!serviceInput)return;const option=serviceInput.options[serviceInput.selectedIndex],name=option.text.split(' — ')[0],date=dateInput?.value;document.getElementById('bookingSummaryService').textContent=name;document.getElementById('bookingSummaryPrice').textContent=money(Number(serviceInput.value));const when=date?new Intl.DateTimeFormat(ctx.language==='nl'?'nl-NL':'en-GB',{day:'2-digit',month:'short',year:'numeric'}).format(new Date(date+'T12:00:00')):(ctx.language==='nl'?'Kies een datum':'Choose a date');document.getElementById('bookingSummaryWhen').textContent=when+' · '+selectedTime;}
+serviceInput?.addEventListener('change',()=>{startDemo('booking_scheduler');updateBooking();});dateInput?.addEventListener('change',()=>{startDemo('booking_scheduler');updateBooking();});
+document.querySelectorAll('.time-slot').forEach(b=>b.addEventListener('click',()=>{startDemo('booking_scheduler');document.querySelectorAll('.time-slot').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selectedTime=b.dataset.time;updateBooking();}));
+document.getElementById('bookingForm')?.addEventListener('submit',e=>{e.preventDefault();startDemo('booking_scheduler');const f=document.getElementById('bookingFeedback');if(!dateInput.value){f.textContent=ctx.language==='nl'?'Kies eerst een datum.':'Please choose a date first.';return;}f.textContent=(ctx.language==='nl'?'Voorbeeldbevestiging klaar: ':'Preview ready: ')+document.getElementById('bookingSummaryService').textContent+' · '+document.getElementById('bookingSummaryWhen').textContent+'. '+(ctx.language==='nl'?'Er is niets geboekt.':'Nothing has been booked.');});updateBooking();
+const periods={month:['$24,860','18','8.6%',[36,52,43,69,58,82,72,94],'Monthly performance'],quarter:['$68,420','42','9.1%',[42,49,61,55,72,78,88,96],'Quarterly performance'],year:['$248,600','136','9.8%',[25,38,46,54,62,70,83,98],'Yearly performance']};
+document.getElementById('dashboardPeriod')?.addEventListener('change',e=>{startDemo('business_dashboard');const d=periods[e.target.value];document.getElementById('metricRevenue').textContent=d[0];document.getElementById('metricProjects').textContent=d[1];document.getElementById('metricConversion').textContent=d[2];document.getElementById('chartPeriodLabel').textContent=d[4];document.querySelectorAll('#revenueChart i').forEach((b,i)=>b.style.height=d[3][i]+'%');});
+function refreshCrm(){const stages=['New','Qualified','Proposal'];let total=0,value=0;stages.forEach(s=>{const col=document.querySelector('.crm-column[data-stage="'+s+'"]'),count=col?.querySelectorAll('.lead-card').length||0,target=document.getElementById('crmCount'+s);if(target)target.textContent=count;total+=count;col?.querySelectorAll('.lead-card b').forEach(b=>value+=Number(b.textContent.replace(/[^0-9.]/g,'')));});document.getElementById('crmLeadCount').textContent=total;document.getElementById('crmPipelineValue').textContent=money(value);}
+function bindLead(select){select.addEventListener('change',()=>{startDemo('mini_crm');const card=select.closest('.lead-card'),stage=select.value;if(stage==='Won'){card.style.opacity='.5';card.querySelector('span').textContent='Marked as won · sample';select.disabled=true;}else document.querySelector('.crm-column[data-stage="'+stage+'"]')?.appendChild(card);document.getElementById('crmFeedback').textContent='Pipeline updated locally. No real customer records are stored.';refreshCrm();});}
+document.querySelectorAll('.lead-stage').forEach(bindLead);
+document.getElementById('addLead')?.addEventListener('click',()=>{startDemo('mini_crm');const card=document.createElement('article');card.className='lead-card';card.innerHTML='<strong>New sample lead</strong><span>Custom business tool</span><b>$1,200</b><select class="lead-stage" aria-label="New sample lead stage"><option selected>New</option><option>Qualified</option><option>Proposal</option><option>Won</option></select>';document.querySelector('.crm-column[data-stage="New"]').appendChild(card);bindLead(card.querySelector('select'));document.getElementById('crmFeedback').textContent='Added a fictional lead to the pipeline.';refreshCrm();});refreshCrm();
+const inventory=document.getElementById('inventoryList');
+function refreshInventory(){if(!inventory)return;let low=0,units=0;const rows=[...inventory.querySelectorAll('.inventory-row')];rows.forEach(r=>{const n=Number(r.dataset.stock),min=Number(r.dataset.min);units+=n;if(n<=min)low++;r.classList.toggle('is-low',n<=min);r.querySelector('.stock-count').textContent=n+(ctx.language==='nl'?' stuks':' units')+(n<=min?' · LOW':'');});document.getElementById('inventoryProducts').textContent=rows.length;document.getElementById('inventoryLow').textContent=low;document.getElementById('inventoryUnits').textContent=units;}
+inventory?.addEventListener('click',e=>{const b=e.target.closest('[data-stock-change]');if(!b)return;startDemo('inventory_manager');const r=b.closest('.inventory-row');r.dataset.stock=Math.max(0,Number(r.dataset.stock)+Number(b.dataset.stockChange));refreshInventory();document.getElementById('inventoryFeedback').textContent='Stock updated locally for '+r.dataset.name+'.';});
+document.getElementById('inventorySearch')?.addEventListener('input',e=>{startDemo('inventory_manager');const q=e.target.value.toLowerCase();inventory.querySelectorAll('.inventory-row').forEach(r=>r.hidden=!r.dataset.name.toLowerCase().includes(q));});refreshInventory();
+document.getElementById('runWorkflow')?.addEventListener('click',()=>{startDemo('workflow_builder');const actions=[['actionCrm','CRM opportunity created'],['actionEmail','Acknowledgement email prepared'],['actionNotify','Team notification prepared']],lines=['<small>EXECUTION LOG</small>','<p class="log-ok">✓ Trigger received: New enquiry</p>'];actions.forEach(([id,label])=>lines.push(document.getElementById(id).checked?'<p class="log-ok">✓ '+label+'</p>':'<p>— '+label+' skipped</p>'));lines.push('<p class="log-ok">✓ Simulation complete. No external systems were contacted.</p>');document.getElementById('executionLog').innerHTML=lines.join('');const state=document.getElementById('workflowState');state.textContent='SIMULATED';state.style.color='#6fe0b0';});
