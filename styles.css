@@ -471,3 +471,13 @@
 .hero-lander{filter:drop-shadow(0 0 10px #ff9a57)}
 @media(max-width:650px){.globe-stage .hero-flight-system{inset:1%;width:98%;height:98%}.hero-orbit-tag text{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.globe-stage .hero-flight-system{display:none}}
+
+
+/* Keep the 3D Mars canvas locked to the full globe stage on every language page. */
+.globe-stage > .globe-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(28px);
+}
