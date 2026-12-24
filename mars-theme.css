@@ -1,0 +1,97 @@
+/* ToolForge global Mars visual system — shared across every page */
+body.mars-theme{
+ --bg:#0b0909;--panel:#171211;--panel2:#211817;--line:rgba(207,133,98,.2);
+ --text:#f4e9e2;--muted:#b19b8e;--blue:#e58a62;--cyan:#f0ad82;
+ background-color:#0b0909;color:#f4e9e2;
+ background-image:radial-gradient(ellipse at 82% -12%,#8d392b38,transparent 42%),radial-gradient(ellipse at 8% 52%,#6f30201c,transparent 38%);
+}
+body.mars-theme .ambient-a{background:#a8462f;opacity:.16}
+body.mars-theme .ambient-b{background:#d0784b;opacity:.09}
+body.mars-theme .site-header{background:rgba(12,9,9,.88);border-color:#754a3970}
+body.mars-theme .brand-mark{background:linear-gradient(145deg,#39231c,#17100f);border-color:#b86a4b80;box-shadow:0 0 24px #a84a3020}
+body.mars-theme .brand-name span{color:#e58a62}
+body.mars-theme .nav-links{color:#c3ada0}
+body.mars-theme .nav-links>a:not(.nav-cta):hover,body.mars-theme .text-link:hover{color:#fff0e6}
+body.mars-theme .nav-demo-featured{border-color:#a85b4077;background:linear-gradient(110deg,#2c1b17,#1b1211);box-shadow:inset 0 1px #ffffff0b,0 0 18px #b85b3516}
+body.mars-theme .nav-demo-featured span,body.mars-theme .nav-demo-featured:hover,body.mars-theme .nav-demo-featured.active{color:#f0a078}
+body.mars-theme .nav-demo-featured:hover,body.mars-theme .nav-demo-featured.active{border-color:#e58a62;background:linear-gradient(110deg,#43271e,#281713);box-shadow:0 0 22px #b85b3525}
+body.mars-theme .nav-cta{border-color:#a85b4077;color:#f5e8df;background:#251815}
+body.mars-theme .nav-cta span,body.mars-theme .button span,body.mars-theme .text-link span{color:#f0a078}
+body.mars-theme .hero .eyebrow,body.mars-theme .eyebrow{color:#e29a76}
+body.mars-theme .pulse-dot,body.mars-theme .live-label b,body.mars-theme .panel-dot{background:#e58a62;box-shadow:0 0 13px #e58a62}
+body.mars-theme .gradient-text{background:linear-gradient(100deg,#f6e8df 5%,#f0a078 48%,#b84d35 95%);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.mars-theme .button-primary{background:linear-gradient(110deg,#a9442d,#e58a62);color:#fff8f2;box-shadow:0 5px 25px #a9442d35}
+body.mars-theme .button-primary:hover{box-shadow:0 9px 32px #c45c3945}
+body.mars-theme .button-ghost{border-color:#754a39;background:#211715;color:#f4e9e2}
+body.mars-theme .hero-proof,body.mars-theme .hero-scroll{color:#9e887c}
+body.mars-theme .proof-line,body.mars-theme .hero-scroll span{background:#b75b3b}
+body.mars-theme .visual-grid{background-image:linear-gradient(#d28b640c 1px,transparent 1px),linear-gradient(90deg,#d28b640c 1px,transparent 1px)}
+body.mars-theme .orbit{border-color:#c06b4930}
+body.mars-theme .core-card{background:linear-gradient(145deg,#30201ddd,#100c0c);border-color:#8f503c88;box-shadow:0 0 70px #a9442d1c,inset 0 1px #ffffff12}
+body.mars-theme .core-logo{filter:drop-shadow(0 0 25px #b9563850)}
+body.mars-theme .core-caption,body.mars-theme .core-caption strong{color:#f0e2d9}
+body.mars-theme .core-bottom,body.mars-theme .live-label{color:#e49a74}
+body.mars-theme .float-chip{background:#211715;border-color:#754a39;box-shadow:0 12px 35px #0009}
+body.mars-theme .float-chip small{color:#b29b8d}
+body.mars-theme .float-chip i,body.mars-theme .chip-icon{color:#f0a078}
+body.mars-theme .chip-icon{background:#39221b}
+body.mars-theme .ticker{background:#120e0e;border-color:#704432}
+body.mars-theme .ticker-track{color:#bda99d}
+body.mars-theme .ticker i{color:#e58a62}
+body.mars-theme .solution-card,body.mars-theme .calculator-panel{background:linear-gradient(145deg,#211817,#110e0e);border-color:#694533}
+body.mars-theme .solution-card:hover{border-color:#c06b49}
+body.mars-theme .solution-card.featured{border-color:#a85b40;background:linear-gradient(145deg,#30201b,#17100f)}
+body.mars-theme .featured-tag,body.mars-theme .price-badge{color:#efa27a}
+body.mars-theme .card-index,body.mars-theme .muted{color:#aa8f80}
+body.mars-theme .service-icon{border-color:#a85b4077;background:#38221b;color:#f0a078;box-shadow:0 0 25px #a84a301c}
+body.mars-theme .solution-card li:before,body.mars-theme .price-card li:before{color:#e58a62}
+body.mars-theme .card-link{color:#f3e5dc}body.mars-theme .card-link span{color:#f0a078}
+body.mars-theme .demo-section{background:linear-gradient(105deg,#211715,#100d0d);border-color:#754a3970}
+body.mars-theme .demo-section:before{background:#a9442d;opacity:.12}
+body.mars-theme .demo-note span{color:#f0a078}
+body.mars-theme .calculator-panel select,body.mars-theme .contact-form input,body.mars-theme .contact-form select,body.mars-theme .contact-form textarea{background:#211918;border-color:#684633;color:#f1e4dc}
+body.mars-theme .calculator-panel select:focus,body.mars-theme .contact-form input:focus,body.mars-theme .contact-form select:focus,body.mars-theme .contact-form textarea:focus{border-color:#e58a62}
+body.mars-theme .quantity-control button{border-color:#754a39;background:#2c1d18;color:#f0a078}
+body.mars-theme .section-heading>p,body.mars-theme .hero-lead,body.mars-theme .demo-copy>p{color:#b19c90}
+body.mars-theme .section-block{scroll-margin-top:100px}
+body.mars-theme .workflow-scanner-section .scanner-shell{background:radial-gradient(ellipse at 10% 0%,#743b2b66,transparent 55%),linear-gradient(145deg,#211715,#100d0d 75%);border-color:#754a39}
+body.mars-theme .scanner-question,body.mars-theme .scanner-question label,body.mars-theme .scanner-result .result-report-details{background:#1b1413;border-color:#684633}
+body.mars-theme .scanner-question label:hover,body.mars-theme .scanner-question label:has(input:checked){border-color:#d47b56;background:#38221b}
+body.mars-theme .scanner-question legend span,body.mars-theme .scanner-result .result-kicker{color:#f0a078}
+body.mars-theme .scanner-question input{accent-color:#e58a62}
+body.mars-theme .scanner-result{background:linear-gradient(135deg,#38231c,#1b1412);border-color:#a85b40}
+body.mars-theme .scanner-result .result-metric strong{color:#f0a078}
+body.mars-theme .scanner-result .result-caveat{border-color:#e5a84c;background:#211b16}
+body.mars-theme .giveaway-banner{border-color:#754a39;background:#171110}
+body.mars-theme .giveaway-x-mark{background:#171110cc;border-color:#a85b4077}
+body.mars-theme .nav-links a.active:after{background:#e58a62}
+/* Customer portal and private admin share the same warm mission-control palette */
+body.mars-theme.portal-body{background:radial-gradient(ellipse at 75% -15%,#8d392b44,transparent 42%),#0b0909;color:#f4e9e2}
+body.mars-theme .portal-header,body.mars-theme .admin-header{border-color:#754a3970}
+body.mars-theme .portal-login-mark,body.mars-theme .portal-form-card,body.mars-theme .portal-project-card,body.mars-theme .analytics-panel,body.mars-theme .accounts-panel,body.mars-theme .login-panel{background:linear-gradient(145deg,#30201b,#130f0e);border-color:#754a39}
+body.mars-theme .portal-sidebar{background:#120e0e;border-color:#754a3970}
+body.mars-theme .portal-stat,body.mars-theme .analytics-card,body.mars-theme .accounts-table-wrap,body.mars-theme .portal-empty{background:#1a1413;border-color:#684633}
+body.mars-theme .portal-status,body.mars-theme .portal-security-note,body.mars-theme .portal-bottom-note{background:#2b1c17;border-color:#754a39;color:#e9b18f}
+body.mars-theme .portal-status i{background:#e58a62}
+body.mars-theme .portal-login input,body.mars-theme .portal-form-card input,body.mars-theme input,body.mars-theme .lead-actions select,body.mars-theme .analytics-controls select{background:#1b1413;border-color:#684633;color:#f4e9e2}
+body.mars-theme .portal-login input:focus,body.mars-theme .portal-form-card input:focus,body.mars-theme input:focus{border-color:#e58a62;box-shadow:0 0 0 3px #e58a6217}
+body.mars-theme .portal-login .primary-button,body.mars-theme .portal-form-card .primary-button,body.mars-theme .primary-button{background:linear-gradient(100deg,#a9442d,#e58a62);color:#fff8f2}
+body.mars-theme .quiet-button,body.mars-theme .portal-nav-item{background:#241815;border-color:#754a39;color:#eeded3}
+body.mars-theme .portal-nav-item.active{background:#3a2119;border-color:#d17a54;color:#f2ad85}
+body.mars-theme .portal-stat-icon,body.mars-theme .project-card-icon,body.mars-theme .portal-card-icon{background:#38221b;border-color:#a85b4077;color:#f0a078}
+body.mars-theme .portal-status.in_progress{background:#3b2b19;border-color:#8a6135;color:#ffd48b}
+body.mars-theme .portal-status.closed{background:#183328;border-color:#38674f;color:#a6e7c2}
+body.mars-theme .portal-bottom-note{background:linear-gradient(100deg,#302019,#1b1412)}
+body.mars-theme .accounts-table th{background:#171110;color:#d19a7b}
+body.mars-theme .accounts-table td{border-color:#684633;color:#eadbd1}
+body.mars-theme .accounts-table td strong{color:#f4e9e2}
+body.mars-theme .admin-label,body.mars-theme .eyebrow,body.mars-theme .stat-card>span{color:#e5a07b}
+body.mars-theme .stat-card,body.mars-theme .lead-card{background:linear-gradient(145deg,#2a1c18,#171110);border-color:#684633}
+body.mars-theme .lead-project{background:#38221b;border-color:#8d5038;color:#f0a078}
+body.mars-theme .lead-actions select{background:#1b1413;border-color:#684633}
+body.mars-theme .status-pill.new{background:#38221b;color:#f0a078}
+body.mars-theme .chart-bar{background:linear-gradient(180deg,#f0a078,#9b3925)}
+body.mars-theme .rank-row strong,body.mars-theme .page-rank-row>b,body.mars-theme .live-visitors-card strong{color:#f0a078}
+@media(max-width:850px){body.mars-theme .nav-links{background:#100c0c;border-color:#754a39}}
+@media(max-width:650px){body.mars-theme .site-header{background:rgba(12,9,9,.95)}}
+@media(prefers-reduced-motion:reduce){body.mars-theme *{scroll-behavior:auto!important}}
