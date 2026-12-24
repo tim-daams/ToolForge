@@ -488,3 +488,29 @@ body.mars-theme .demo-cta h2{color:#f1e2d8}
 @media(max-width:1050px){.mc-layout{grid-template-columns:210px minmax(0,1fr)}.mc-telemetry{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:0 15px}.mc-telemetry>.mc-panel-title,.mc-energy,.mc-coord-input{grid-column:1/-1}.mc-reading{padding:10px 0}.mc-planet-stage{height:390px}}
 @media(max-width:680px){body.mars-theme .mission-control{padding-top:88px;padding-bottom:24px}.mc-topline{align-items:flex-start;gap:10px;font-size:7px}.mc-top-meta{gap:6px;flex-wrap:wrap;justify-content:flex-end;font-size:6px}.mc-heading{display:block;padding:22px 0}.mc-heading h1{font-size:43px}.mc-heading p{max-width:290px;font-size:11px}.mc-explore{display:inline-block;margin-top:18px;font-size:8px}.mc-layout{grid-template-columns:1fr;gap:9px}.mc-sidebar{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.mc-sidebar>.mc-panel-title,.mc-alert,.mc-mini-footer{grid-column:1/-1}.mc-mission{padding:11px 0}.mc-planet-panel{grid-row:1}.mc-planet-stage{height:330px}.mc-planet{width:min(83vw,330px)}.mc-terrain-card{right:10px;bottom:35px;width:164px}.mc-terrain-image{height:55px}.mc-telemetry{grid-template-columns:repeat(2,1fr);padding:13px}.mc-telemetry>.mc-panel-title,.mc-energy,.mc-coord-input{grid-column:1/-1}.mc-reading strong{font-size:23px}.mc-bottomline{font-size:6px;gap:8px}.mc-bottomline span:last-child{text-align:right}}
 @media(prefers-reduced-motion:reduce){.mc-planet,.mc-explore{transition:none!important}}
+
+/* Six interactive tool markers integrated into the Demo Lab globe */
+body.mars-theme .mc-pin{display:flex;align-items:center;gap:6px;min-height:30px;padding:7px 9px;text-decoration:none;white-space:nowrap;letter-spacing:.035em;border:1px solid #a85b4077;background:linear-gradient(110deg,#100d0df2,#241714ed);box-shadow:0 5px 18px #0008;backdrop-filter:blur(8px);transition:transform .2s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease}
+body.mars-theme .mc-pin b{font-size:7px;color:#d47b56;font-weight:500}
+body.mars-theme .mc-pin>span{color:#d88761;margin-left:2px;font-size:10px}
+body.mars-theme .mc-pin:hover,body.mars-theme .mc-pin:focus-visible{z-index:8;transform:translateY(-3px) scale(1.035);border-color:#f0a078;background:#392019;box-shadow:0 8px 24px #000b,0 0 18px #c45c3940;outline:none}
+body.mars-theme .mc-pin:focus-visible{outline:2px solid #f0a078;outline-offset:3px}
+body.mars-theme .pin-a{top:18%;left:5%}
+body.mars-theme .pin-b{top:35%;right:3%}
+body.mars-theme .pin-c{top:65%;left:4%}
+body.mars-theme .pin-d{top:12%;right:15%}
+body.mars-theme .pin-e{bottom:15%;left:34%}
+body.mars-theme .pin-f{bottom:7%;right:22%}
+@media(max-width:1050px){body.mars-theme .mc-pin{min-height:27px;padding:6px 7px;font-size:7px}}
+@media(max-width:680px){
+ body.mars-theme .mc-planet-stage{height:390px}
+ body.mars-theme .mc-pin{font-size:6px;min-height:25px;padding:5px 6px;gap:4px}
+ body.mars-theme .mc-pin b{font-size:6px}
+ body.mars-theme .pin-a{top:8%;left:1%}
+ body.mars-theme .pin-b{top:28%;right:0}
+ body.mars-theme .pin-c{top:51%;left:0}
+ body.mars-theme .pin-d{top:8%;right:1%}
+ body.mars-theme .pin-e{bottom:17%;left:2%}
+ body.mars-theme .pin-f{bottom:7%;right:1%}
+}
+@media(prefers-reduced-motion:reduce){body.mars-theme .mc-pin{transition:none}}
