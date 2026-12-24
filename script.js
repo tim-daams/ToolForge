@@ -292,26 +292,56 @@ document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
   });
 });
 
-/* Carry the visitor's selected Demo Lab concept into the enquiry form. */
+/* Prefill the enquiry form when a visitor comes from a demo or workflow scan. */
 (() => {
+  const params = new URLSearchParams(location.search);
   const message = document.getElementById('message');
-  const demo = new URLSearchParams(location.search).get('demo');
-  if (!message || !demo || message.value.trim()) return;
-  const labels = document.documentElement.lang === 'nl' ? {
-    quote: 'offertecalculator', booking: 'boekings- en planningssysteem',
-    dashboard: 'bedrijfsdashboard', crm: 'CRM- en leadbeheersysteem',
-    inventory: 'voorraadbeheersysteem', workflow: 'workflowautomatisering'
+  const project = document.getElementById('project');
+  if (!message || message.value.trim()) return;
+  const nl = document.documentElement.lang === 'nl';
+  const demo = params.get('demo');
+  const scan = params.get('scan');
+  const hours = params.get('hours');
+  const demoLabels = nl ? {
+    quote:'offertecalculator', booking:'boekings- en planningssysteem',
+    dashboard:'bedrijfsdashboard', crm:'CRM- en leadbeheersysteem',
+    inventory:'voorraadbeheersysteem', workflow:'workflowautomatisering'
   } : {
-    quote: 'quote calculator', booking: 'booking and scheduling system',
-    dashboard: 'business dashboard', crm: 'CRM and lead management system',
-    inventory: 'inventory management system', workflow: 'workflow automation'
+    quote:'quote calculator', booking:'booking and scheduling system',
+    dashboard:'business dashboard', crm:'CRM and lead management system',
+    inventory:'inventory management system', workflow:'workflow automation'
   };
-  if (!Object.prototype.hasOwnProperty.call(labels, demo)) return;
-  message.value = document.documentElement.lang === 'nl'
-    ? 'Ik ben geïnteresseerd in een oplossing zoals de ' + labels[demo] + ' uit de ToolForge Demo Lab. '
-    : "I'm interested in a solution like the ToolForge Demo Lab " + labels[demo] + '. ';
+  const scanLabels = nl ? {
+    quotes:['offerteproces en opvolging','Custom web application'],
+    booking:['afspraken en planning','Custom web application'],
+    admin:['administratie en gegevensoverdracht','AI & business automation'],
+    customers:['klantcommunicatie','AI & business automation'],
+    inventory:['voorraad en rapportages','Custom web application']
+  } : {
+    quotes:['quoting and follow-up','Custom web application'],
+    booking:['bookings and scheduling','Custom web application'],
+    admin:['admin and data handover','AI & business automation'],
+    customers:['customer communication','AI & business automation'],
+    inventory:['inventory and reporting','Custom web application']
+  };
+  if (demo && Object.prototype.hasOwnProperty.call(demoLabels,demo)) {
+    message.value = nl
+      ? 'Ik ben geïnteresseerd in een oplossing zoals de '+demoLabels[demo]+' uit de ToolForge Demo Lab. '
+      : "I'm interested in a solution like the ToolForge Demo Lab "+demoLabels[demo]+'. ';
+    if(project) project.value = nl ? 'Webapplicatie op maat' : 'Custom web application';
+    return;
+  }
+  if (scan && Object.prototype.hasOwnProperty.call(scanLabels,scan)) {
+    const [label,projectName] = scanLabels[scan];
+    message.value = nl
+      ? 'Ik heb de ToolForge-werkprocesscan gedaan. Ik wil graag onderzoeken hoe '+label+' slimmer kan. Mijn indicatie is '+(hours||'?')+' uur per week. '
+      : 'I completed the ToolForge Workflow Scanner. I would like to explore how '+label+' could work smarter. My estimate is '+(hours||'?')+' hours per week. ';
+    if(project) project.value = nl
+      ? (projectName === 'Custom web application' ? 'Webapplicatie op maat' : 'AI & automatisering')
+      : projectName;
+  }
 })();
-
+ 
 /* Interactive workflow scanner — answers stay in the browser and are never submitted. */
 (() => {
   const form = document.getElementById('workflowScanner');
