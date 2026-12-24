@@ -444,7 +444,8 @@ document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
     const download = document.createElement('button'); download.type='button'; download.className='button button-secondary'; download.textContent=nl?'Download mijn rapport':'Download my report';
     download.addEventListener('click',()=>{const blob=new Blob([reportHtml],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=nl?'toolforge-automatiseringsrapport.html':'toolforge-automation-report.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);});
     actions.append(contact,demo,download);
-    result.append(kicker,heading,desc,metric,annual,tasks,taskHeading,list,planHeading,first,planList,note,actions);
+    tasks.append(taskHeading,list,planHeading,first,planList);
+    result.append(kicker,heading,desc,metric,annual,tasks,note,actions);
     result.hidden=false;
     result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
   });
