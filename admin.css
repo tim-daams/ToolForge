@@ -34,3 +34,6 @@
 .page-rank-copy strong{font-size:11px;font-weight:700;color:#dcecff;line-height:1.4}
 .page-rank-copy small{font:9px 'DM Mono',monospace;color:#71869f;overflow-wrap:anywhere}
 .page-rank-row>b{flex:none;color:#75d0ff;font:11px 'DM Mono',monospace}
+
+/* Live visitor indicator */
+.live-visitors-card>span{display:flex;align-items:center;gap:8px}.live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#39d6a0;box-shadow:0 0 10px #39d6a088}.live-visitors-card strong{color:#8ce4c3}
