@@ -49,3 +49,21 @@ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-moti
 }
 
 
+
+
+// Globe markers always scroll to their matching interactive demo on this page.
+document.querySelectorAll('.mc-pin[data-demo-pin]').forEach(pin=>{
+ pin.addEventListener('click',event=>{
+  const targetId=({
+   quote:'quote-demo',booking:'booking-demo',dashboard:'dashboard-demo',
+   crm:'crm-demo',inventory:'inventory-demo',workflow:'workflow-demo'
+  })[pin.dataset.demoPin];
+  const target=targetId&&document.getElementById(targetId);
+  if(!target)return;
+  event.preventDefault();
+  target.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+  target.setAttribute('tabindex','-1');
+  window.setTimeout(()=>target.focus({preventScroll:true}),350);
+  startDemo(pin.dataset.demoPin);
+ });
+});
