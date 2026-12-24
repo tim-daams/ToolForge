@@ -12,16 +12,47 @@ const copy=nl?{
 };
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shopperButton=$('run-shopper'),field=$('shopper-url'),result=$('shopper-result');
+
+const SUPABASE_URL='https://hhlgruvqbxzdtktlhhrt.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
+const supabaseClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY):null;
+let shopperSession=null;
+function shopperAccountUrl(){
+ const next=location.pathname+location.search+location.hash;
+ return '/account?'+(nl?'lang=nl&':'')+'next='+encodeURIComponent(next);
+}
+function renderShopperAccess(){
+ const locked=!shopperSession;
+ if(field)field.disabled=locked;
+ if(shopperButton)shopperButton.disabled=locked;
+ if(locked){
+  result.dataset.accessGate='true';
+  result.innerHTML='<div class="shopper-access-gate"><span class="gate-lock">⌑</span><strong>'+(nl?'Gratis account vereist':'Free account required')+'</strong><p>'+(nl?'Log in of maak gratis een ToolForge-account aan om de volledige Mystery Shopper te gebruiken. Je keert daarna automatisch terug naar deze scan.':'Sign in or create a free ToolForge account to use the full Mystery Shopper. You’ll return here automatically.')+'</p><a class="shopper-login-link" href="'+shopperAccountUrl()+'">'+(nl?'Inloggen / gratis registreren ↗':'Sign in / create free account ↗')+'</a><small>'+(nl?'Je account blijft ingelogd terwijl je de website gebruikt.':'Your account stays signed in while you use the website.')+'</small></div>';
+ }else if(result.dataset.accessGate==='true'){
+  delete result.dataset.accessGate;
+  result.innerHTML='<div class="result-placeholder"><span>◎</span><strong>'+(nl?'Klaar voor een website':'Ready for a website')+'</strong><small>'+(nl?'Voer een websiteadres in om de analyse te starten.':'Enter a website address to start the analysis.')+'</small></div>';
+ }
+}
+if(supabaseClient){
+ supabaseClient.auth.onAuthStateChange((_event,session)=>{shopperSession=session;renderShopperAccess();});
+ supabaseClient.auth.getSession().then(({data,error})=>{if(!error){shopperSession=data.session;renderShopperAccess();}});
+}else{
+ renderShopperAccess();
+}
+
 const safeArray=v=>Array.isArray(v)?v:[];
 const ratingClass=v=>String(v||'').toLowerCase()==='strong'?'good':String(v||'').toLowerCase()==='weak'?'warn':'mixed';
 function reportSection(title,items,render){return items.length?'<section class="shopper-section"><h4>'+title+'</h4>'+items.map(render).join('')+'</section>':''}
 shopperButton?.addEventListener('click',async()=>{
+ const {data:authData,error:authError}=await supabaseClient?.auth.getSession()||{};
+ shopperSession=authData?.session||null;
+ if(!shopperSession){renderShopperAccess();return;}
  const raw=field.value.trim();if(!raw){field.focus();return}
  let url;try{url=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);if(!url.hostname.includes('.'))throw Error()}catch{field.setCustomValidity(nl?'Vul een geldig publiek webadres in.':'Enter a valid public website address.');field.reportValidity();return}
  field.setCustomValidity('');shopperButton.disabled=true;shopperButton.textContent=copy.scanning;
  result.innerHTML='<div class="result-placeholder"><span>◌</span><strong>'+copy.scanning+'</strong><small>'+escapeHTML(url.hostname)+'</small></div>';
  try{
-  const response=await fetch('/api/frontier-audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:url.href,language:nl?'nl':'en'})});
+  const response=await fetch('/api/frontier-audit',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+shopperSession.access_token},body:JSON.stringify({url:url.href,language:nl?'nl':'en'})});
   const data=await response.json();if(!response.ok)throw Error(data.error||copy.error);
   const x=data.analysis||{};
   const dimension=(label,obj)=>'<article class="shopper-dimension"><div><b>'+label+'</b><em class="audit-state '+ratingClass(obj?.rating)+'">'+escapeHTML(String(obj?.rating||'—').toUpperCase())+'</em></div><p>'+escapeHTML(obj?.detail||'No finding returned.')+'</p></article>';
