@@ -302,6 +302,7 @@ document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
   const demo = params.get('demo');
   const scan = params.get('scan');
   const hours = params.get('hours');
+  const saving = params.get('saving');
   const demoLabels = nl ? {
     quote:'offertecalculator', booking:'boekings- en planningssysteem',
     dashboard:'bedrijfsdashboard', crm:'CRM- en leadbeheersysteem',
@@ -334,8 +335,8 @@ document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
   if (scan && Object.prototype.hasOwnProperty.call(scanLabels,scan)) {
     const [label,projectName] = scanLabels[scan];
     message.value = nl
-      ? 'Ik heb de ToolForge-werkprocesscan gedaan. Ik wil graag onderzoeken hoe '+label+' slimmer kan. Mijn indicatie is '+(hours||'?')+' uur per week. '
-      : 'I completed the ToolForge Workflow Scanner. I would like to explore how '+label+' could work smarter. My estimate is '+(hours||'?')+' hours per week. ';
+      ? 'Ik heb de ToolForge-werkprocesscan gedaan. Ik wil graag onderzoeken hoe '+label+' slimmer kan. Mijn huidige tijdsbesteding is circa '+(hours||'?')+' uur per week; de scan schat '+(saving||'een nader te bepalen hoeveelheid')+' uur potentiële tijdwinst per week. '
+      : 'I completed the ToolForge Workflow Scanner. I would like to explore how '+label+' could work smarter. My current workload is about '+(hours||'?')+' hours per week; the scan estimates '+(saving||'a range to be assessed')+' hours of potential weekly time savings. ';
     if(project) project.value = nl
       ? (projectName === 'Custom web application' ? 'Webapplicatie op maat' : 'AI & bedrijfsautomatisering')
       : projectName;
