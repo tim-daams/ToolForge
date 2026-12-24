@@ -392,3 +392,178 @@
 .scanner-result .result-caveat{margin-top:16px;padding:12px;border-left:2px solid #e5a84c;background:#171d25;color:#aab8c7;font-size:9px;line-height:1.7}
 .scanner-result .result-metric strong{font-size:clamp(28px,4vw,40px)}
 @media(max-width:650px){.scanner-result{padding:15px}.scanner-result .result-report-details{padding:13px}.scanner-result .result-metric{align-items:flex-start;flex-direction:column;gap:3px}}
+
+
+/* Mars identity preview — warm planetary atmosphere layered over the existing ToolForge UI. */
+body.mars-theme {
+  --mars-rust: #d85b3f;
+  --mars-orange: #f08a55;
+  --mars-sand: #f4c18a;
+  background:
+    radial-gradient(ellipse at 78% 12%, rgba(128,49,35,.18), transparent 34%),
+    radial-gradient(ellipse at 12% 54%, rgba(120,54,38,.10), transparent 30%),
+    #070b14;
+}
+body.mars-theme .ambient-a {
+  background: #c64d32;
+  opacity: .17;
+}
+body.mars-theme .ambient-b {
+  background: #a64b34;
+  opacity: .13;
+}
+body.mars-theme .hero {
+  isolation: isolate;
+}
+body.mars-theme .hero:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: min(74vw, 760px);
+  height: min(74vw, 760px);
+  right: -24%;
+  top: -10%;
+  border-radius: 50%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 34% 30%, rgba(245,157,104,.09), transparent 28%),
+    radial-gradient(circle at 67% 72%, rgba(166,65,43,.13), transparent 34%),
+    repeating-radial-gradient(ellipse at 42% 48%, transparent 0 34px, rgba(224,116,76,.035) 35px 36px, transparent 37px 63px);
+  mask-image: radial-gradient(circle, #000 28%, transparent 72%);
+}
+body.mars-theme .eyebrow {
+  color: #e99a70;
+}
+body.mars-theme .pulse-dot,
+body.mars-theme .live-label b {
+  background: #f08a55;
+  box-shadow: 0 0 13px #ed754b;
+}
+body.mars-theme .gradient-text {
+  background: linear-gradient(100deg, #fff0df 2%, #f5b27e 44%, #df6548 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+body.mars-theme .globe-stage {
+  filter: drop-shadow(0 28px 65px rgba(114,39,24,.34));
+}
+body.mars-theme .globe-aura {
+  background: radial-gradient(circle, rgba(226,91,54,.28) 0%, rgba(172,61,42,.12) 45%, transparent 73%);
+}
+body.mars-theme .globe-orbit {
+  border-color: rgba(238,143,99,.36);
+  box-shadow: 0 0 22px rgba(227,103,67,.12), inset 0 0 20px rgba(227,103,67,.08);
+}
+body.mars-theme .globe-orbit-b { border-color: rgba(242,176,127,.3); }
+body.mars-theme .globe-orbit-c { border-color: rgba(255,205,158,.19); }
+body.mars-theme .globe-tag {
+  border-color: rgba(214,111,76,.48);
+  box-shadow: 0 12px 35px #0007, 0 0 24px rgba(192,75,47,.09);
+}
+body.mars-theme .globe-tag-dot {
+  background: #f08a55;
+  box-shadow: 0 0 12px #f08a55;
+}
+body.mars-theme .button-primary {
+  background: linear-gradient(108deg, #b9432f, #ed7547 58%, #f3a268);
+  box-shadow: 0 5px 25px rgba(203,75,45,.24);
+}
+body.mars-theme .button-primary:hover {
+  box-shadow: 0 8px 32px rgba(218,91,55,.34);
+}
+body.mars-theme .button span,
+body.mars-theme .text-link span,
+body.mars-theme .card-link span {
+  color: #f3a06f;
+}
+body.mars-theme .proof-line {
+  background: linear-gradient(90deg, #d65a3c, #f2b27b);
+}
+body.mars-theme .ticker {
+  background: linear-gradient(90deg, #110f16, #1a1117 48%, #0b1220);
+  border-color: rgba(211,103,69,.22);
+}
+body.mars-theme .ticker i,
+body.mars-theme .demo-note span {
+  color: #f19a6c;
+}
+body.mars-theme .solution-card.featured {
+  border-color: rgba(213,91,61,.48);
+  background: linear-gradient(145deg, rgba(68,31,29,.48), #0a1322 78%);
+}
+body.mars-theme .solution-card:hover {
+  border-color: rgba(235,126,82,.65);
+}
+body.mars-theme .service-icon {
+  border-color: rgba(218,106,70,.46);
+  background: linear-gradient(145deg, #3b201f, #172033);
+  color: #f3a06f;
+  box-shadow: 0 0 25px rgba(202,79,48,.15);
+}
+body.mars-theme .demo-section {
+  background:
+    radial-gradient(ellipse at 86% 48%, rgba(164,57,38,.17), transparent 40%),
+    linear-gradient(105deg, #15131d, #09101c 72%);
+  border-color: rgba(211,103,69,.2);
+}
+body.mars-theme .demo-section:before {
+  background: #b94a32;
+  opacity: .13;
+}
+body.mars-theme .demo-section:after {
+  content: "";
+  position: absolute;
+  width: clamp(210px, 30vw, 390px);
+  aspect-ratio: 1;
+  right: -7%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: .16;
+  background:
+    radial-gradient(circle at 30% 27%, rgba(255,207,160,.8) 0 1.2%, transparent 1.8%),
+    radial-gradient(circle at 68% 58%, rgba(64,20,19,.75) 0 3%, transparent 3.8%),
+    radial-gradient(circle at 44% 72%, rgba(64,20,19,.55) 0 2%, transparent 2.8%),
+    radial-gradient(circle at 60% 24%, rgba(255,195,146,.35), transparent 24%),
+    radial-gradient(circle at 35% 35%, #f09a6b, #a84636 58%, #49252a 78%, transparent 79%);
+  box-shadow: inset -26px -16px 48px rgba(8,8,18,.75), 0 0 90px rgba(192,73,48,.18);
+}
+body.mars-theme .demo-layout {
+  position: relative;
+  z-index: 1;
+}
+body.mars-theme .calculator-panel {
+  border-color: rgba(209,112,77,.38);
+  box-shadow: 0 20px 70px #0006, 0 0 38px rgba(183,71,48,.08);
+}
+body.mars-theme .calculator-panel select:focus,
+body.mars-theme .contact-form input:focus,
+body.mars-theme .contact-form select:focus,
+body.mars-theme .contact-form textarea:focus {
+  border-color: #e57a52;
+}
+body.mars-theme .nav-cta {
+  border-color: rgba(218,111,75,.38);
+}
+@media (max-width: 650px) {
+  body.mars-theme .hero:before {
+    width: 120vw;
+    height: 120vw;
+    right: -54%;
+    top: 6%;
+  }
+  body.mars-theme .demo-section:after {
+    width: 240px;
+    right: -34%;
+    top: 24%;
+    opacity: .11;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.mars-theme .globe-orbit-a,
+  body.mars-theme .globe-orbit-b {
+    animation: none;
+  }
+}
