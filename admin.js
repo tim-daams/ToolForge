@@ -27,6 +27,30 @@ function renderRanks(targetId,items){
   const target=document.getElementById(targetId);
   target.innerHTML=items.length?items.map(([name,count])=>`<div class="rank-row"><span title="${escapeHtml(name)}">${escapeHtml(name)}</span><strong>${count}</strong></div>`).join(''):'<span class="muted">No data yet.</span>';
 }
+function normalizePagePath(value=''){
+  let path=String(value||'/').split('?')[0].split('#')[0].trim()||'/';
+  path=path.replace(/\\/index\\.html$/i,'/').replace(/\\.html$/i,'');
+  if(path.length>1)path=path.replace(/\\/+$/,'');
+  return path||'/';
+}
+function pageName(path){
+  const names={
+    '/':'Homepage · English',
+    '/nl':'Homepage · Nederlands',
+    '/demos':'Live demos · English',
+    '/nl/demos':"Live demo’s · Nederlands",
+    '/account':'Customer portal',
+    '/admin':'Admin dashboard'
+  };
+  return names[path]||'Other page';
+}
+function renderPageRanks(rows){
+  const counts={};
+  rows.forEach(row=>{const path=normalizePagePath(row.page_path);counts[path]=(counts[path]||0)+1;});
+  const items=Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const target=document.getElementById('topPages');
+  target.innerHTML=items.length?items.map(([path,count])=>`<div class="page-rank-row"><div class="page-rank-copy"><strong>${escapeHtml(pageName(path))}</strong><small>${escapeHtml(path)}</small></div><b>${count}</b></div>`).join(''):'<span class="muted">No page views yet.</span>';
+}
 
 function accountDisplayName(user){
   const meta=user.raw_user_meta_data||{};
@@ -91,7 +115,7 @@ async function loadAnalytics(){
   document.getElementById('contactClicks').textContent=rows.filter(row=>row.event_name==='contact_click').length.toLocaleString();
   document.getElementById('formSubmits').textContent=rows.filter(row=>row.event_name==='enquiry_submit').length.toLocaleString();
   document.getElementById('analyticsLeads').textContent=(leadResult.data||[]).length.toLocaleString();
-  renderRanks('topPages',countBy(pageViews,'page_path','/'));
+  renderPageRanks(pageViews);
   renderRanks('topSources',countBy(pageViews,'source','Direct / none'));
   renderRanks('deviceBreakdown',countBy(pageViews,'device_type','Unknown'));
   const dayLabels=[];
