@@ -10,7 +10,7 @@ const loginNotice = document.getElementById('loginNotice');
 const dashboardNotice = document.getElementById('dashboardNotice');
 const leadList = document.getElementById('leadList');
 let refreshTimer;
-let analyticsTimer;
+let analyticsTimer;\nlet registeredAccounts=[];
 
 function showNotice(el, message, isError=false){el.textContent=message;el.classList.toggle('error',isError)}
 function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
@@ -26,7 +26,47 @@ function renderRanks(targetId,items){
   const target=document.getElementById(targetId);
   target.innerHTML=items.length?items.map(([name,count])=>`<div class="rank-row"><span title="${escapeHtml(name)}">${escapeHtml(name)}</span><strong>${count}</strong></div>`).join(''):'<span class="muted">No data yet.</span>';
 }
-async function loadAnalytics(){
+
+function accountDisplayName(user){
+  const meta=user.raw_user_meta_data||{};
+  return meta.full_name||meta.name||meta.display_name||user.email?.split('@')[0]||'Unnamed account';
+}
+function renderRegisteredAccounts(){
+  const q=(document.getElementById('accountSearch').value||'').trim().toLowerCase();
+  const rows=registeredAccounts.filter(user=>(user.email||'').toLowerCase().includes(q)||accountDisplayName(user).toLowerCase().includes(q));
+  const body=document.getElementById('accountsTableBody');
+  if(!rows.length){
+    body.innerHTML='<tr><td colspan="4" class="empty-state">'+(registeredAccounts.length?'No accounts match your search.':'No registered accounts yet.')+'</td></tr>';
+    return;
+  }
+  body.innerHTML=rows.map(user=>{
+    const confirmed=!!user.email_confirmed_at;
+    const status=confirmed?'Confirmed':'Pending';
+    const last=user.last_sign_in_at?formatDate(user.last_sign_in_at):'Never signed in';
+    return '<tr><td><strong>'+escapeHtml(accountDisplayName(user))+'</strong><small>'+escapeHtml(user.email||'No email')+'</small></td><td>'+escapeHtml(formatDate(user.created_at))+'</td><td><span class="account-status '+(confirmed?'confirmed':'pending')+'">'+status+'</span></td><td>'+escapeHtml(last)+'</td></tr>';
+  }).join('');
+}
+async function loadRegisteredAccounts(){
+  const notice=document.getElementById('accountsNotice');
+  showNotice(notice,'Loading registered accounts…');
+  const {data,error}=await client.rpc('admin_list_registered_accounts');
+  if(error){
+    const msg=error.message||'';
+    showNotice(notice,msg.toLowerCase().includes('admin_list_registered_accounts')||msg.toLowerCase().includes('schema cache')
+      ?'Database setup required: run supabase/registered-accounts.sql in your Supabase SQL Editor, then refresh.'
+      :msg,true);
+    return;
+  }
+  registeredAccounts=data||[];
+  const confirmed=registeredAccounts.filter(user=>!!user.email_confirmed_at).length;
+  document.getElementById('accountTotal').textContent=registeredAccounts.length.toLocaleString();
+  document.getElementById('accountConfirmed').textContent=confirmed.toLocaleString();
+  document.getElementById('accountPending').textContent=(registeredAccounts.length-confirmed).toLocaleString();
+  document.getElementById('accountUpdated').textContent='Updated '+new Date().toLocaleTimeString();
+  renderRegisteredAccounts();
+  showNotice(notice,registeredAccounts.length?'Registered accounts loaded.':'No registrations yet.');
+}
+\nasync function loadAnalytics(){
   const notice=document.getElementById('analyticsNotice');
   const days=Number(document.getElementById('analyticsRange').value)||30;
   const since=new Date(Date.now()-days*86400000).toISOString();
@@ -104,13 +144,13 @@ async function verifyAdmin(){
     showNotice(loginNotice,'This account is not authorised for the ToolForge admin dashboard.',true);
     return;
   }
-  setView(true);await Promise.all([loadLeads(),loadAnalytics()]);
+  setView(true);await Promise.all([loadLeads(),loadAnalytics(),loadRegisteredAccounts()]);
   clearInterval(refreshTimer);refreshTimer=setInterval(loadLeads,20000);
-  clearInterval(analyticsTimer);analyticsTimer=setInterval(loadAnalytics,60000);
+  clearInterval(analyticsTimer);analyticsTimer=setInterval(()=>{loadAnalytics();loadRegisteredAccounts();},60000);
 }
 document.getElementById('logoutButton').addEventListener('click',async()=>{clearInterval(refreshTimer);clearInterval(analyticsTimer);await client.auth.signOut();setView(false);});
 document.getElementById('refreshButton').addEventListener('click',loadLeads);
-document.getElementById('analyticsRefresh').addEventListener('click',loadAnalytics);
+document.getElementById('analyticsRefresh').addEventListener('click',loadAnalytics);\ndocument.getElementById('accountsRefresh').addEventListener('click',loadRegisteredAccounts);\ndocument.getElementById('accountSearch').addEventListener('input',renderRegisteredAccounts);
 document.getElementById('analyticsRange').addEventListener('change',loadAnalytics);
 client.auth.onAuthStateChange((_event,session)=>{if(!session){clearInterval(refreshTimer);clearInterval(analyticsTimer);setView(false);}});
 verifyAdmin();
