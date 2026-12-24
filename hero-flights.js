@@ -50,7 +50,7 @@
         vx: (Math.random() - 0.5) * (lift ? 16 : 22),
         vy: -8 - Math.random() * (lift ? 18 : 28),
         r: 5 + Math.random() * 5,
-        life: 0.85 + Math.random() * 0.35,
+        life: 1.8 + Math.random() * 0.7,
         age: 0,
         lift
       });
@@ -93,7 +93,7 @@
       if (ship.phase === 'orbit' && prev < 0.74 && ship.t >= 0.74 && ship.t < 0.9) {
         ship.phase = 'descend';
         ship.phaseT = 0;
-        ship.hold = { ...orbitPoint, heading: tangent };
+        ship.hold = { ...orbitPoint, heading: tangent, landed: lerpA(tangent, radial, 0.22) };
       }
 
       let point = orbitPoint;
@@ -102,29 +102,31 @@
       ship.phaseT += dt;
 
       if (ship.phase === 'descend') {
-        const v = ease(Math.min(1, ship.phaseT / 1.15));
+        const v = ease(Math.min(1, ship.phaseT / 2.8));
         point = { x: ship.hold.x + (onSurface.x - ship.hold.x) * v, y: ship.hold.y + (onSurface.y - ship.hold.y) * v };
-        heading = lerpA(ship.hold.heading, radial, v);
+        heading = lerpA(ship.hold.heading, ship.hold.landed, v);
         flame = 0.9 * (1 - v) + 0.06;
+        if (v > 0.82 && !ship.hold.smoked) { ship.hold.smoked = true; spawn(point.x, point.y, false); }
         if (v >= 1) { ship.phase = 'landed'; ship.phaseT = 0; spawn(onSurface.x, onSurface.y, false); }
       } else if (ship.phase === 'landed') {
         point = onSurface;
-        heading = radial;
+        heading = ship.hold.landed;
         flame = 0.04;
-        if (ship.phaseT > 0.62) { ship.phase = 'ignite'; ship.phaseT = 0; spawn(onSurface.x, onSurface.y, true); }
+        if (ship.phaseT > 1.7) { ship.phase = 'ignite'; ship.phaseT = 0; }
       } else if (ship.phase === 'ignite') {
-        const v = Math.min(1, ship.phaseT / 0.7);
+        const v = Math.min(1, ship.phaseT / 1.6);
         point = onSurface;
-        heading = radial;
-        flame = 0.15 + v * 1.7 + Math.sin(clock * 28) * 0.18;
-        if (v >= 1) { ship.phase = 'ascend'; ship.phaseT = 0; ship.hold = { ...onSurface }; }
+        heading = ship.hold.landed;
+        flame = 0.12 + v * 1.65 + Math.sin(clock * 18) * 0.08;
+        if (ship.phaseT < 1.1 && Math.random() < 0.18) spawn(onSurface.x, onSurface.y, true);
+        if (v >= 1) { ship.phase = 'ascend'; ship.phaseT = 0; ship.hold.pad = { ...onSurface }; }
       } else if (ship.phase === 'ascend') {
-        const v = ease(Math.min(1, ship.phaseT / 1.2));
+        const v = ease(Math.min(1, ship.phaseT / 2.8));
         const dest = pos(orbit, ship.t);
-        point = { x: ship.hold.x + (dest.x - ship.hold.x) * v, y: ship.hold.y + (dest.y - ship.hold.y) * v };
-        heading = lerpA(radial, tangent, v);
-        flame = 1.75 - v * 0.8;
-        if (ship.phaseT < 0.25 && Math.random() < 0.35) spawn(point.x, point.y, true);
+        point = { x: ship.hold.pad.x + (dest.x - ship.hold.pad.x) * v, y: ship.hold.pad.y + (dest.y - ship.hold.pad.y) * v };
+        heading = lerpA(ship.hold.landed, tangent, v);
+        flame = 1.7 - v * 0.75;
+        if (ship.phaseT < 1.4 && Math.random() < 0.22) spawn(point.x, point.y, true);
         if (v >= 1) ship.phase = 'orbit';
       }
 
