@@ -22,13 +22,16 @@ async function safeUrl(value) {
 const decode = s => String(s || '').replace(/&nbsp;|&#160;/gi,' ').replace(/&amp;/gi,'&').replace(/&quot;/gi,'"').replace(/&#39;|&apos;/gi,"'").replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(Number(n)||32)).replace(/&#x([\da-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16)||32));
 const clean = s => decode(String(s || '').replace(/<!--[\s\S]*?-->/g,' ').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<svg[\s\S]*?<\/svg>|<noscript[\s\S]*?<\/noscript>|<template[\s\S]*?<\/template>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim()).slice(0,12000);
 async function fetchPage(input) {
+  const origin = new URL(input).origin;
   let current = await safeUrl(input), response;
   for (let i=0;i<4;i++) {
     response = await fetch(current, {redirect:'manual',signal:AbortSignal.timeout(7000),headers:{'User-Agent':'ToolForge-MysteryShopper/2.0','Accept':'text/html,application/xhtml+xml'}});
     if (![301,302,303,307,308].includes(response.status)) break;
     const location=response.headers.get('location');
     if (!location || i===3) throw new Error('The website redirects too many times.');
-    current=await safeUrl(new URL(location,current).href);
+    const next=new URL(location,current);
+    if(next.origin!==origin)throw new Error('The website redirected outside its own domain.');
+    current=await safeUrl(next.href);
   }
   if (!response.ok) throw new Error('The website returned HTTP '+response.status+'.');
   if (!(response.headers.get('content-type')||'').includes('text/html')) throw new Error('The address did not return an HTML webpage.');
