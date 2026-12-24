@@ -187,6 +187,40 @@
       <p class="proof-disclaimer">Concept examples based on common workflows. They are illustrative scenarios, not verified customer results or completed client projects.</p>
     </section>
 
+    <section class="section-wrap workflow-scanner-section" id="automation-scan">
+      <div class="scanner-shell">
+        <div class="scanner-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> TOOLFORGE / WORKFLOW SCANNER</div>
+          <h2>Where is your business<br><span class="gradient-text">losing time?</span></h2>
+          <p>Answer three quick questions. Get a practical starting point for reducing repetitive work — no signup, no email address and no obligation.</p>
+          <div class="scanner-proof"><span>03 QUICK QUESTIONS</span><span>~ 1 MINUTE</span><span>NO DATA STORED</span></div>
+        </div>
+        <form class="scanner-form" id="workflowScanner">
+          <fieldset class="scanner-question"><legend><span>01</span> What takes up the most time?</legend>
+            <label><input type="radio" name="scannerPain" value="quotes" required><span><b>Quotes & follow-ups</b><small>Preparing estimates, chasing replies</small></span></label>
+            <label><input type="radio" name="scannerPain" value="booking"><span><b>Bookings & scheduling</b><small>Appointments, availability, rescheduling</small></span></label>
+            <label><input type="radio" name="scannerPain" value="admin"><span><b>Admin & data entry</b><small>Copying information between tools</small></span></label>
+            <label><input type="radio" name="scannerPain" value="customers"><span><b>Customer communication</b><small>Repeated questions and status updates</small></span></label>
+            <label><input type="radio" name="scannerPain" value="inventory"><span><b>Stock & reporting</b><small>Keeping records and tracking changes</small></span></label>
+          </fieldset>
+          <fieldset class="scanner-question"><legend><span>02</span> Roughly how many hours per week?</legend>
+            <label><input type="radio" name="scannerHours" value="1" required><span><b>1–2 hours</b><small>A few small tasks</small></span></label>
+            <label><input type="radio" name="scannerHours" value="4"><span><b>3–5 hours</b><small>A regular part of the week</small></span></label>
+            <label><input type="radio" name="scannerHours" value="8"><span><b>6–10 hours</b><small>It is becoming a real time drain</small></span></label>
+            <label><input type="radio" name="scannerHours" value="12"><span><b>More than 10 hours</b><small>Several hours most days</small></span></label>
+          </fieldset>
+          <fieldset class="scanner-question"><legend><span>03</span> How do you handle it today?</legend>
+            <label><input type="radio" name="scannerMethod" value="manual" required><span><b>Mostly manually</b><small>Paper, messages or memory</small></span></label>
+            <label><input type="radio" name="scannerMethod" value="sheets"><span><b>Spreadsheets & email</b><small>Several files and inboxes</small></span></label>
+            <label><input type="radio" name="scannerMethod" value="apps"><span><b>Separate apps</b><small>Tools that do not connect well</small></span></label>
+          </fieldset>
+          <button class="button button-primary scanner-submit" type="submit">Show my opportunities <span>↗</span></button>
+          <p class="scanner-privacy">Your answers are processed in this page only. They are not saved or sent to ToolForge.</p>
+          <div class="scanner-result" id="scannerResult" hidden aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
     <section class="section-wrap section-block" id="solutions">
       <div class="section-heading reveal"><div><div class="eyebrow">01 / WHAT WE CREATE</div><h2>Digital tools.<br><span class="muted">Built around your business.</span></h2></div><p>From a sharper online presence to custom software and intelligent automation — one focused digital partner for the work that moves your business forward.</p></div>
       <div class="solution-grid expanded-services">
