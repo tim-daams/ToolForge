@@ -8,26 +8,29 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
   nav.classList.remove('open'); menuToggle?.setAttribute('aria-expanded', 'false');
 }));
 
-// Close navigation dropdowns and the mobile menu as soon as scrolling starts.
+// Close navigation dropdowns and the mobile menu when scrolling starts.
 const closeNavDropdowns = () => {
   nav?.querySelectorAll('.nav-dropdown[open]').forEach(dropdown => dropdown.removeAttribute('open'));
-
-  // The mobile menu is a separate open state on the nav element.
   if (nav?.classList.contains('open')) {
     nav.classList.remove('open');
     menuToggle?.setAttribute('aria-expanded', 'false');
   }
 };
 window.addEventListener('scroll', closeNavDropdowns, { passive: true });
-// On mobile the navigation panel itself is the scroll container, not the window.
 nav?.addEventListener('scroll', closeNavDropdowns, { passive: true });
-// Catch touch-driven scrolling on mobile even when the page itself does not move.
-document.addEventListener('touchmove', closeNavDropdowns, { passive: true });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeNavDropdowns();
 });
 document.addEventListener('click', event => {
-  if (!event.target.closest('.nav-dropdown')) closeNavDropdowns();
+  // Clicking the menu button must not immediately undo its own open action.
+  if (!event.target.closest('.nav-dropdown')) {
+    nav?.querySelectorAll('.nav-dropdown[open]').forEach(dropdown => dropdown.removeAttribute('open'));
+  }
+  // Close the mobile panel only when the click is outside both the panel and its toggle.
+  if (!event.target.closest('.nav-links') && !event.target.closest('.menu-toggle') && nav?.classList.contains('open')) {
+    nav.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+  }
 });
 
 let quantity = 1;
