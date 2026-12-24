@@ -291,3 +291,23 @@ document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
     tile.addEventListener('focus', () => select(tile));
   });
 });
+
+/* Carry the visitor's selected Demo Lab concept into the enquiry form. */
+(() => {
+  const message = document.getElementById('message');
+  const demo = new URLSearchParams(location.search).get('demo');
+  if (!message || !demo || message.value.trim()) return;
+  const labels = document.documentElement.lang === 'nl' ? {
+    quote: 'offertecalculator', booking: 'boekings- en planningssysteem',
+    dashboard: 'bedrijfsdashboard', crm: 'CRM- en leadbeheersysteem',
+    inventory: 'voorraadbeheersysteem', workflow: 'workflowautomatisering'
+  } : {
+    quote: 'quote calculator', booking: 'booking and scheduling system',
+    dashboard: 'business dashboard', crm: 'CRM and lead management system',
+    inventory: 'inventory management system', workflow: 'workflow automation'
+  };
+  if (!Object.prototype.hasOwnProperty.call(labels, demo)) return;
+  message.value = document.documentElement.lang === 'nl'
+    ? 'Ik ben geïnteresseerd in een oplossing zoals de ' + labels[demo] + ' uit de ToolForge Demo Lab. '
+    : "I'm interested in a solution like the ToolForge Demo Lab " + labels[demo] + '. ';
+})();
