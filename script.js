@@ -184,7 +184,7 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
   lastFrame=now;
   if(!w||!h)return;
   ctx.clearRect(0,0,w,h);
-  const cx=w/2,cy=h/2,R=Math.min(w,h)*.355;
+  const cx=w/2,cy=h/2,R=Math.min(w,h)*.29;
   const halo=ctx.createRadialGradient(cx,cy,R*.82,cx,cy,R*1.35);
   halo.addColorStop(0,'rgba(239,91,43,.2)');halo.addColorStop(.42,'rgba(202,67,35,.09)');halo.addColorStop(1,'rgba(4,12,25,0)');
   ctx.fillStyle=halo;ctx.beginPath();ctx.arc(cx,cy,R*1.35,0,Math.PI*2);ctx.fill();
