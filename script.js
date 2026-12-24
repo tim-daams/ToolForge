@@ -29,6 +29,7 @@ updateEstimate();
 
 document.querySelectorAll('[data-package]').forEach(link => link.addEventListener('click', () => {
   const packageName = link.dataset.package;
+  trackVercelEvent('Pricing Click', { package: packageName.split(' — ')[0] || 'unknown' });
   const message = document.getElementById('message');
   if (message) message.value = `I'm interested in the ${packageName} package. `;
 }));
@@ -38,6 +39,10 @@ document.querySelectorAll('[data-package]').forEach(link => link.addEventListene
 const SUPABASE_URL = 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
 const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+const analyticsContext = { language: document.documentElement.lang === 'nl' ? 'nl' : 'en', device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop' };
+function trackVercelEvent(name, data = {}) {
+  if (typeof window.va === 'function') window.va('event', { name, data: { ...analyticsContext, ...data } });
+}
 /* Privacy-friendly first-party analytics: no cookies, persistent IDs, or IP storage. */
 if (supabaseClient && !location.pathname.startsWith('/admin')) {
   const rawPagePath = location.pathname || '/';
@@ -60,12 +65,14 @@ if (supabaseClient && !location.pathname.startsWith('/admin')) {
     const banner = event.target.closest('a.giveaway-banner');
     if (banner) {
       trackEvent('banner_click');
+      trackVercelEvent('Giveaway Banner Click', { placement: 'homepage_banner' });
       return;
     }
     const link = event.target.closest('a');
     if (!link) return;
     if (link.matches('a[href^="mailto:"],a[href^="tel:"],[data-analytics="contact"]') || /#contact(?:$|[?])/.test(link.getAttribute('href') || '')) {
       trackEvent('contact_click');
+      trackVercelEvent('Contact Click', { placement: link.getAttribute('href')?.startsWith('mailto:') ? 'email' : link.getAttribute('href')?.startsWith('tel:') ? 'phone' : 'contact_link' });
     }
   });
   document.getElementById('contactForm')?.addEventListener('submit', () => {
@@ -74,6 +81,7 @@ if (supabaseClient && !location.pathname.startsWith('/admin')) {
     const observer = new MutationObserver(() => {
       if (/received securely|veilig ontvangen/i.test(note?.textContent || '')) {
         trackEvent('enquiry_submit');
+        trackVercelEvent('Enquiry Submitted', { form: 'project_enquiry' });
         observer.disconnect();
       }
     });
