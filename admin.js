@@ -113,6 +113,10 @@ async function loadAnalytics(){
   const pageViews=rows.filter(row=>row.event_name==='page_view');
   document.getElementById('pageViews').textContent=pageViews.length.toLocaleString();
   document.getElementById('contactClicks').textContent=rows.filter(row=>row.event_name==='contact_click').length.toLocaleString();
+  document.getElementById('bannerClicks').textContent=rows.filter(row=>row.event_name==='banner_click').length.toLocaleString();
+  const homepageViews=pageViews.filter(row=>['/','/nl'].includes(normalizePagePath(row.page_path))).length;
+  const bannerClicks=rows.filter(row=>row.event_name==='banner_click').length;
+  document.getElementById('bannerCtr').textContent=homepageViews?((bannerClicks/homepageViews)*100).toFixed(1)+'%':'—';
   document.getElementById('formSubmits').textContent=rows.filter(row=>row.event_name==='enquiry_submit').length.toLocaleString();
   document.getElementById('analyticsLeads').textContent=(leadResult.data||[]).length.toLocaleString();
   renderPageRanks(pageViews);
