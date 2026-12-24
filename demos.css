@@ -544,3 +544,11 @@ body.mars-theme .mc-globe-surface:after{
 }
 @media(max-width:680px){body.mars-theme .mc-globe-surface{width:min(83vw,330px)}}
 @media(prefers-reduced-motion:reduce){body.mars-theme .mc-globe-surface{animation:none;will-change:auto}}
+
+/* Keep linked demo sections clear of the sticky site header */
+body.mars-theme #quote-demo,
+body.mars-theme #booking-demo,
+body.mars-theme #dashboard-demo,
+body.mars-theme #crm-demo,
+body.mars-theme #inventory-demo,
+body.mars-theme #workflow-demo{scroll-margin-top:112px}
