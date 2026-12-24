@@ -50,7 +50,7 @@ const SUPABASE_URL='https://hhlgruvqbxzdtktlhhrt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
 async function getAuthenticatedUser(req){
   const authorization=req.headers.authorization||req.headers.Authorization||'';
-  const token=String(authorization).replace(/^Bearer\\s+/i,'').trim();
+  const token=String(authorization).replace(/^Bearer\s+/i,'').trim();
   if(!token)return null;
   const response=await fetch(SUPABASE_URL+'/auth/v1/user',{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token},signal:AbortSignal.timeout(5000)});
   if(!response.ok)return null;
