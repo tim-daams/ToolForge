@@ -12,15 +12,15 @@ const frequency = document.getElementById('frequency');
 const quoteTotal = document.getElementById('quoteTotal');
 const quoteBreakdown = document.getElementById('quoteBreakdown');
 const locale = document.documentElement.lang === 'nl' ? 'nl-NL' : 'en-IE';
-const euro = n => new Intl.NumberFormat(locale,{style:'currency',currency:'EUR',maximumFractionDigits:2}).format(n);
+const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
 function updateQuote(){
   if(!size) return;
   const sqm=Number(size.value); sizeValue.textContent=`${sqm} m²`;
   const base=Math.max(45,sqm*.9)*Number(cleanType.value)*Number(frequency.value);
   const extras=[...document.querySelectorAll('.quote-extra:checked')].reduce((sum,el)=>sum+Number(el.value),0);
   const total=base+extras;
-  quoteTotal.textContent=euro(total);
-  quoteBreakdown.textContent=`${cleanType.options[cleanType.selectedIndex].text} · ${sqm} m² · extras ${euro(extras)}`;
+  quoteTotal.textContent=money(total);
+  quoteBreakdown.textContent=`${cleanType.options[cleanType.selectedIndex].text} · ${sqm} m² · extras ${money(extras)}`;
 }
 [size,cleanType,frequency].forEach(el=>el?.addEventListener('input',updateQuote));
 document.querySelectorAll('.quote-extra').forEach(el=>el.addEventListener('change',updateQuote));
@@ -40,9 +40,9 @@ if(dateInput){
 function updateBooking(){
   if(!serviceInput) return;
   const option=serviceInput.options[serviceInput.selectedIndex];
-  const name=option.text.split(' — €')[0];
+  const name=option.text.split(' — ')[0];
   document.getElementById('bookingSummaryService').textContent=name;
-  document.getElementById('bookingSummaryPrice').textContent=euro(Number(serviceInput.value));
+  document.getElementById('bookingSummaryPrice').textContent=money(Number(serviceInput.value));
   const date=dateInput?.value;
   const dateText=date?new Intl.DateTimeFormat(locale,{day:'2-digit',month:'short',year:'numeric'}).format(new Date(date+'T12:00:00')):'Choose a date';
   document.getElementById('bookingSummaryWhen').textContent=`${dateText} · ${selectedTime}`;
