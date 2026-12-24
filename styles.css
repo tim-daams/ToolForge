@@ -435,7 +435,7 @@
 .hero-flight-front .hero-flight-trails path:nth-child(even){stroke:#e9bd87}
 .hero-flight-back .hero-flight{filter:drop-shadow(0 0 7px #f08b62)}
 .hero-flight-front .hero-flight{filter:drop-shadow(0 0 9px #ffb078)}
-.hero-flight-back .hero-hull,
+.hero-flight-back .hero-hull{fill:url(#mars-back-hull);stroke:#fff0d9;stroke-width:1}
 .hero-flight-front .hero-hull{fill:url(#mars-front-hull);stroke:#fff0d9;stroke-width:1}
 .hero-flight-back .hero-wing,
 .hero-flight-front .hero-wing{fill:#9d5842;stroke:#f0b18a;stroke-width:1}
