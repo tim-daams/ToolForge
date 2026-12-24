@@ -421,3 +421,27 @@ body.mars-theme .nav-demo-featured {
   body.mars-theme .demo-card,
   body.mars-theme .demo-card:after { transition:none!important; }
 }
+
+
+/* Cinematic Mars artwork — replaces the placeholder gradient sphere */
+body.mars-theme .demo-hero { overflow:hidden; }
+body.mars-theme .demo-hero:before {
+  content:"";position:absolute;z-index:-2;pointer-events:none;
+  width:clamp(390px,58vw,760px);aspect-ratio:1;right:-11%;top:-12%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(218,91,58,.23) 0%,rgba(160,60,48,.12) 42%,transparent 69%);
+  filter:blur(18px);
+}
+body.mars-theme .demo-hero:after {
+  width:clamp(330px,49vw,640px);aspect-ratio:1;right:-5%;top:-1%;
+  border-radius:0;background:url('/assets/mars-planet.svg') center/contain no-repeat;
+  box-shadow:none;filter:drop-shadow(0 26px 52px rgba(0,0,0,.42));
+  opacity:.94;
+}
+@media(max-width:900px){
+  body.mars-theme .demo-hero:after{right:-19%;top:5%;opacity:.72}
+}
+@media(max-width:650px){
+  body.mars-theme .demo-hero:before{width:88vw;right:-38%;top:2%;opacity:.7}
+  body.mars-theme .demo-hero:after{width:86vw;right:-39%;top:3%;opacity:.38}
+}
