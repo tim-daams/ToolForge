@@ -337,3 +337,23 @@
 @keyframes heroFlameCore{from{transform:scaleX(.7)}to{transform:scaleX(1.25)}}
 @media(max-width:650px){.hero-flame-outer{filter:drop-shadow(0 0 5px #ff5b2e)}.hero-smoke{filter:blur(1.5px)}}
 @media(prefers-reduced-motion:reduce){.hero-exhaust{display:none!important}.hero-flame-outer,.hero-flame-inner{animation:none!important}}
+
+
+/* Clickable ToolForge giveaway banner */
+.giveaway-wrap{padding-top:26px;padding-bottom:24px}
+.giveaway-banner{display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;min-height:220px;overflow:hidden;border:1px solid #2778aa66;border-radius:14px;background:radial-gradient(ellipse at 82% 50%,#12446a88 0,transparent 58%),linear-gradient(115deg,#101d30,#0a1422 70%);box-shadow:0 16px 48px #0004;transition:border-color .2s,transform .2s,box-shadow .2s}
+.giveaway-banner:hover{transform:translateY(-3px);border-color:#45c8edaa;box-shadow:0 20px 55px #006dbb24}
+.giveaway-banner:focus-visible{outline:2px solid #63ddf2;outline-offset:4px}
+.giveaway-copy{padding:30px 34px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.giveaway-kicker{display:flex;align-items:center;gap:9px;color:#75d8f4;font:500 9px 'DM Mono',monospace;letter-spacing:1.7px}
+.giveaway-kicker .pulse-dot{width:6px;height:6px}
+.giveaway-copy h2{max-width:510px;margin:17px 0 9px;font-size:clamp(23px,3vw,34px);line-height:1.12;letter-spacing:-1.3px}
+.giveaway-copy p{margin:0;color:#9bb0c6;font-size:12px;line-height:1.7}
+.giveaway-link{display:inline-flex;align-items:center;gap:9px;margin-top:22px;color:#a8eaff;font:700 9px 'DM Mono',monospace;letter-spacing:1px}
+.giveaway-link b{font-size:14px;color:#52d9f1}
+.giveaway-media{position:relative;min-height:220px;overflow:hidden;background:#07101d}
+.giveaway-media:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1725 0%,transparent 24%),linear-gradient(0deg,#07101d35,transparent 35%);pointer-events:none}
+.giveaway-media video{display:block;width:100%;height:100%;min-height:220px;object-fit:cover;object-position:center}
+.giveaway-x-mark{position:absolute;right:15px;bottom:13px;z-index:1;display:grid;place-items:center;width:30px;height:30px;border:1px solid #b9d8ed66;border-radius:50%;background:#07101dcc;color:#fff;font-size:16px}
+@media(max-width:650px){.giveaway-wrap{padding-top:12px;padding-bottom:12px}.giveaway-banner{grid-template-columns:1fr;min-height:0}.giveaway-media{grid-row:1;min-height:0;aspect-ratio:16/9}.giveaway-media video{min-height:0;aspect-ratio:16/9}.giveaway-media:after{background:linear-gradient(0deg,#07101d38,transparent 35%)}.giveaway-copy{padding:21px 20px 23px}.giveaway-copy h2{font-size:25px;max-width:420px}.giveaway-copy p{font-size:11px}.giveaway-link{margin-top:16px}}
+@media(prefers-reduced-motion:reduce){.giveaway-banner{transition:none}.giveaway-banner:hover{transform:none}}
