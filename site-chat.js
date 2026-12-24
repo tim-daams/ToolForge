@@ -7,7 +7,7 @@
   };
   if(document.getElementById('tf-chat-launcher'))return;
   const root=document.createElement('div');root.id='tf-site-chat';root.innerHTML=`
-    <button id="tf-chat-launcher" type="button" aria-label="${copy.open}" aria-expanded="false"><span class="tf-chat-orb">TF</span><span class="tf-chat-launch-text">Ask Forge</span><span class="tf-chat-pulse"></span></button>
+    <button id="tf-chat-launcher" type="button" aria-label="${copy.open}" aria-expanded="false"><span class="tf-chat-orb">TF</span><span class="tf-chat-launch-text">\${nl?'Chat met Forge':'Ask Forge'}</span><span class="tf-chat-pulse"></span></button>
     <section id="tf-chat-panel" aria-label="${copy.title}" aria-hidden="true">
       <header class="tf-chat-head"><div class="tf-chat-avatar">TF</div><div class="tf-chat-head-copy"><strong>${copy.title}</strong><small><i></i>${copy.sub}</small></div><button id="tf-chat-close" type="button" aria-label="${copy.close}">×</button></header>
       <div id="tf-chat-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
