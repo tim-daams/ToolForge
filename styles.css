@@ -636,3 +636,72 @@ body.mars-theme .nav-dropdown-link:hover,body.mars-theme .nav-dropdown-link.acti
 .home-projects-foot{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:24px;padding-top:18px;border-top:1px solid rgba(143,177,220,.13);color:#8299b2;font-size:10px}
 .home-projects-foot a{color:#65ceff;font-weight:800;text-decoration:none}
 @media(max-width:700px){.home-projects{padding:60px 0}.home-projects-head{align-items:flex-start;flex-direction:column}.home-projects-grid{grid-template-columns:1fr}.home-project-card{padding:17px}.home-project-card .hp-visual{height:95px}.home-projects-foot{align-items:flex-start;flex-direction:column}}
+
+
+/* ToolForge accessibility: readable typography across desktop and mobile */
+body {
+  font-size: 16px;
+  line-height: 1.65;
+}
+.nav-links { font-size: 14px; }
+.nav-links a, .nav-cta { font-size: 14px; }
+.hero-lead { font-size: 18px; line-height: 1.75; }
+.hero-proof { font-size: 11px; }
+.eyebrow { font-size: 12px; letter-spacing: 1.5px; }
+.button { font-size: 14px; }
+.text-link, .card-link { font-size: 14px; }
+.float-chip { font-size: 12px; }
+.float-chip b { font-size: 12px; }
+.float-chip small { font-size: 11px; }
+.core-top, .panel-header, .form-top { font-size: 11px; }
+.core-caption { font-size: 12px; }
+.core-caption strong { font-size: 14px; }
+.ticker-track { font-size: 12px; }
+.section-heading > p { font-size: 15px; line-height: 1.75; }
+.solution-card h3 { font-size: 20px; }
+.solution-card p, .solution-card li { font-size: 14px; line-height: 1.75; }
+.solution-card li, .price-card li { margin: 9px 0; }
+.demo-copy > p { font-size: 15px; line-height: 1.8; }
+.demo-note { font-size: 11px; }
+.field-label, .contact-form label { font-size: 13px; }
+.calculator-panel select, .contact-form input, .contact-form select,
+.contact-form textarea { font-size: 14px; }
+.check-option { font-size: 14px; }
+.check-option small { font-size: 12px; }
+.estimate-total span { font-size: 11px; }
+.estimate-disclaimer { font-size: 11px; line-height: 1.6; }
+.process-step h3 { font-size: 17px; }
+.process-step p { font-size: 14px; line-height: 1.75; }
+.price-tier { font-size: 12px; }
+.price-card h3 { font-size: 19px; }
+.price-card > p { font-size: 14px; line-height: 1.7; }
+.price-card li { font-size: 13px; line-height: 1.65; }
+.pricing-footnote { font-size: 12px; line-height: 1.7; }
+.faq-item summary { font-size: 15px; line-height: 1.55; }
+.faq-item p { font-size: 14px; line-height: 1.8; }
+.contact-copy > p { font-size: 15px; line-height: 1.8; }
+.contact-hint { font-size: 12px; }
+.form-note { font-size: 12px; line-height: 1.7; }
+.footer-inner p { font-size: 12px; }
+.footer-inner > span { font-size: 11px; }
+
+/* Remove older compact-card overrides that made descriptions especially small. */
+@media (min-width: 1001px) {
+  #solutions .solution-card h3 { font-size: 19px; }
+  #solutions .solution-card p,
+  #solutions .solution-card li { font-size: 14px; line-height: 1.7; }
+}
+@media (max-width: 650px) {
+  body { font-size: 16px; }
+  .hero-lead { font-size: 16px; }
+  .hero h1 { font-size: clamp(43px, 11vw, 53px); }
+  .section-heading h2, .demo-copy h2 { font-size: clamp(34px, 9vw, 40px); }
+  .section-heading > p { font-size: 15px; }
+  .solution-card p, .solution-card li { font-size: 14px; }
+  .process-step p { font-size: 14px; }
+  .price-card > p { font-size: 14px; }
+  .price-card li { font-size: 13px; }
+  .faq-item summary { font-size: 15px; }
+  .faq-item p { font-size: 14px; }
+  .contact-copy > p { font-size: 15px; }
+}
