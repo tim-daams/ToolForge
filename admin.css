@@ -11,3 +11,18 @@
 .rank-list{display:grid;gap:12px}.rank-row{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#b9cce0}.rank-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank-row strong{color:#75d0ff;font:11px 'DM Mono',monospace}.muted{font-size:11px;color:var(--muted)}
 .chart-bars{height:150px;display:flex;align-items:flex-end;gap:3px;border-bottom:1px solid #29415b;padding-top:10px}.chart-column{height:100%;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:7px}.chart-bar{width:100%;max-width:22px;min-height:2px;background:linear-gradient(180deg,#38c4ff,#087de7);border-radius:4px 4px 0 0;opacity:.9}.chart-column span{height:13px;font:8px 'DM Mono',monospace;color:#71869f;white-space:nowrap}.chart-legend{font-size:9px;color:#71869f;margin-top:10px}
 @media(max-width:680px){.analytics-panel{padding:17px}.analytics-heading{display:block}.analytics-controls{margin-top:15px}.analytics-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-grid{grid-template-columns:1fr}.analytics-wide{grid-column:auto}.chart-bars{gap:2px}}
+
+/* Registered customer accounts */
+.accounts-panel{margin:38px 0 46px;padding:24px;background:linear-gradient(145deg,#0d1b2c,#0a1421);border:1px solid var(--line);border-radius:12px}
+.accounts-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}.accounts-heading h2{font-size:22px;margin:9px 0 5px}.accounts-heading p{font-size:11px;line-height:1.7;color:var(--muted);margin:0}
+.accounts-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0}
+.accounts-stats .stat-card{padding:16px}.accounts-stats .stat-card strong{font-size:30px}
+.accounts-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0}.accounts-toolbar input{max-width:380px;padding:10px 12px;font-size:11px}
+.accounts-table-wrap{overflow-x:auto;border:1px solid #1d3046;border-radius:9px}
+.accounts-table{width:100%;border-collapse:collapse;min-width:620px;text-align:left}
+.accounts-table th{padding:12px 14px;background:#0a1421;color:#7895b2;font:9px 'DM Mono',monospace;letter-spacing:1px}
+.accounts-table td{padding:14px;border-top:1px solid #1d3046;color:#c5d5e5;font-size:11px;vertical-align:middle}
+.accounts-table td strong,.accounts-table td small{display:block}.accounts-table td strong{color:#eaf4ff;font-size:11px}.accounts-table td small{margin-top:4px;color:#829ab3;font-size:10px}
+.account-status{display:inline-block;padding:5px 8px;border-radius:20px;font:9px 'DM Mono',monospace;text-transform:uppercase}
+.account-status.confirmed{background:#123d36;color:#8ce4c3}.account-status.pending{background:#4a351b;color:#ffd18b}
+@media(max-width:680px){.accounts-panel{padding:17px}.accounts-heading{display:block}.accounts-heading>.quiet-button{margin-top:14px}.accounts-stats{grid-template-columns:1fr;gap:8px}.accounts-stats .stat-card{padding:13px}.accounts-toolbar{align-items:stretch;flex-direction:column}.accounts-toolbar input{max-width:none}}
