@@ -30,6 +30,38 @@ This document is the current working handoff. Read it before changing code. The 
 - The Mars visual was previously criticised because it rotated as a flat image rather than looking like a 3D planet. Do not reintroduce that treatment as if it were real 3D.
 - Keep review/testimonial disclaimers discreet in the footer or lower page area, not as a prominent warning block. Never represent fictional reviews as genuine customer reviews.
 - Demo Lab examples are illustrative concepts, not real customer projects, live booking integrations or processed transactions. Label them honestly.
+- Demo Lab pricing examples use US dollars (`# ToolForge — Project handoff for Grok
+
+Last updated: 24 December 2026
+
+This document is the current working handoff. Read it before changing code. The repository is `tim-daams/ToolForge`; the correct Vercel production project is `toolforge` under team `The Observer` (`the-observer3`).
+
+## 1. Domains and corporate-network limitation
+
+- Public production domain: https://toolforge.agency
+- Owner's temporary work/testing URL: https://toolforge-site.vercel.app/
+- Both domains are attached to the same Vercel project. Use the old Vercel URL for the owner's testing while at work; use the custom domain for public checks and visitors.
+- The corporate network categorizes `toolforge.agency` as **Newly Registered Domain** and blocks it. The site works on the owner's phone/mobile connection. This is a corporate web-filter classification, not evidence of a site or deployment failure.
+- The domain's Vercel DNS configuration was corrected by switching the domain to Vercel nameservers (`ns1.vercel-dns.com`, `ns2.vercel-dns.com`). Vercel reported `misconfigured: false`; both apex and `www` were verified. `www.toolforge.agency` redirects to the apex domain with HTTP 308.
+- Do not change DNS/nameservers again unless fresh diagnostics show a real issue. Newly Registered Domain reclassification timing depends on the corporate security vendor; allow several weeks, potentially around 30 days or more. Do not promise a specific unblock date.
+- Do not create a second website or separate codebase for the fallback domain.
+
+## 2. Correct project/repository
+
+- GitHub: `tim-daams/ToolForge`
+- Vercel project: `toolforge`
+- Vercel team: `The Observer`, slug `the-observer3`
+- Do not use similarly named older Vercel projects or stale deployment URLs as the production target.
+- Keep changes in the repository's active default branch unless the owner explicitly requests a branch/PR workflow.
+
+## 3. Site and user-facing requirements
+
+- Maintain both English and Dutch experiences. Check every visible string on both versions; the Dutch page must not contain stray English UI/copy.
+- Keep mobile navigation, account access and primary calls to action easy to find. Account entry was previously too hidden on mobile; do not regress this.
+- Mobile performance is important. The owner specifically compared the site unfavorably with a competitor's smooth mobile experience after heavy visual changes. Prefer CSS transforms and lightweight effects; avoid turning a flat image into a fake 3D object or adding expensive continuous animations.
+- The Mars visual was previously criticised because it rotated as a flat image rather than looking like a 3D planet. Do not reintroduce that treatment as if it were real 3D.
+- Keep review/testimonial disclaimers discreet in the footer or lower page area, not as a prominent warning block. Never represent fictional reviews as genuine customer reviews.
+) consistently on both English and Dutch pages. The shared demo calculator formats estimates in USD; do not reintroduce euro symbols in demo prices unless the owner explicitly changes the international pricing decision.
 - A promotional video banner is on both homepages and links to this X post:
   https://x.com/TheToolForge/status/2135888809313071381
   Video source currently used:
