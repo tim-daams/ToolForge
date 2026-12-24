@@ -99,7 +99,7 @@
     "I build the approved tool, complete the agreed review rounds and launch it on your domain.":"Ik bouw de goedgekeurde tool, rond de afgesproken correctierondes af en zet deze live op jouw domein.",
     "Do I have to pay before I see a preview?":"Moet ik betalen voordat ik een preview zie?",
     "No. You receive a tailored preview first, at no cost. Payment is only due after you approve the preview and the final fixed quote.":"Nee. Je ontvangt eerst gratis een preview op maat. Je betaalt pas nadat je de preview en de definitieve vaste offerte hebt goedgekeurd.",
-    "A personal 1-on-1 session costs $70 for 60 minutes.":"Een persoonlijke 1-op-1 sessie kost €66 voor 60 minuten."
+    "A personal 1-on-1 session costs $70 for 60 minutes.":"Een persoonlijke 1-op-1 sessie kost €70 voor 60 minuten."
   });
   if (!nl) return;
   document.documentElement.lang = 'nl';
