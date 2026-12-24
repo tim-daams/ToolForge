@@ -392,3 +392,30 @@
 .scanner-result .result-caveat{margin-top:16px;padding:12px;border-left:2px solid #e5a84c;background:#171d25;color:#aab8c7;font-size:9px;line-height:1.7}
 .scanner-result .result-metric strong{font-size:clamp(28px,4vw,40px)}
 @media(max-width:650px){.scanner-result{padding:15px}.scanner-result .result-report-details{padding:13px}.scanner-result .result-metric{align-items:flex-start;flex-direction:column;gap:3px}}
+
+
+/* Mars hero: rockets travel behind the globe and are naturally occluded by the planet. */
+.globe-stage{isolation:isolate}
+.hero-flight-system{z-index:1}
+.globe-canvas{z-index:2}
+.hero-flight-trails{
+  stroke:#e9a078;
+  opacity:.3;
+  filter:drop-shadow(0 0 5px #d66b45);
+}
+.hero-flight-trails path:nth-child(2){stroke:#e9bd87}
+.hero-flight-trails path:nth-child(3){stroke:#f08b62}
+.hero-flight-trails path:nth-child(4){stroke:#d9a77d}
+.hero-flight{filter:drop-shadow(0 0 8px #f08b62)}
+.hero-ship{filter:drop-shadow(0 0 6px #ffc08e)}
+#hero-ship-hull stop:first-child{stop-color:#fff0d9}
+#hero-ship-hull stop:nth-child(2){stop-color:#e7a477}
+#hero-ship-hull stop:nth-child(3){stop-color:#713b32}
+.hero-wing{fill:#9d5842;stroke:#f0b18a}
+.hero-window{fill:#fff0cf;stroke:#fff8e9}
+.hero-engine-flare{fill:#ffb16d;filter:drop-shadow(0 0 5px #ff8a4c)}
+.hero-flight-label{fill:#21120fe8;stroke:#c97955}
+.hero-flight-text{fill:#ffeadb}
+@media(prefers-reduced-motion:reduce){
+  .hero-flight-system{display:none}
+}
