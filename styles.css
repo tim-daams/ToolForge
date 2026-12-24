@@ -486,7 +486,7 @@
 .globe-stage .hero-flight-front{z-index:3}
 .hero-orbit-track{fill:none;stroke:#e7b08a;stroke-width:1.15;stroke-dasharray:1.5 8;opacity:.42}
 .hero-orbit-ship{filter:drop-shadow(0 0 5px #ff8d55)}
-.hero-flight-front .hero-hull{fill:url(#tf-hull);stroke:#fff4e4;stroke-width:1.1}
+.hero-flight-front .hero-hull{fill:url(#tf-hull-front);stroke:#fff4e4;stroke-width:1.1}
 .hero-flight-front .hero-wing{fill:#a15a40;stroke:#f3c3a2;stroke-width:1}
 .hero-flight-front .hero-window{fill:#fff4d8;stroke:#fffaf0;stroke-width:.8}
 .hero-flight-front .hero-flame-outer{fill:#ff8a45;opacity:.95}
@@ -502,3 +502,12 @@
   .hero-visual .chip-a{top:8px;right:6px}
   .hero-visual .chip-b{bottom:8px;left:6px}
 }
+
+.globe-stage .hero-flight-back{z-index:1}
+.hero-flight-back .hero-hull{fill:url(#tf-hull-back);stroke:#fff4e4;stroke-width:1.1}
+.hero-flight-back .hero-wing{fill:#a15a40;stroke:#f3c3a2;stroke-width:1}
+.hero-flight-back .hero-window{fill:#fff4d8;stroke:#fffaf0;stroke-width:.8}
+.hero-flight-back .hero-flame-outer{fill:#ff8a45}
+.hero-flight-back .hero-flame-inner{fill:#fff1c2}
+.hero-orbit-tag text{text-anchor:middle;font:700 10px 'DM Mono',monospace;letter-spacing:.8px}
+.hero-orbit-tag rect{fill:#21120fe6;stroke:#c97955;stroke-width:1}
