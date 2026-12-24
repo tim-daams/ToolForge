@@ -10,7 +10,8 @@ const loginNotice = document.getElementById('loginNotice');
 const dashboardNotice = document.getElementById('dashboardNotice');
 const leadList = document.getElementById('leadList');
 let refreshTimer;
-let analyticsTimer;\nlet registeredAccounts=[];
+let analyticsTimer;
+let registeredAccounts=[];
 
 function showNotice(el, message, isError=false){el.textContent=message;el.classList.toggle('error',isError)}
 function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
@@ -66,7 +67,8 @@ async function loadRegisteredAccounts(){
   renderRegisteredAccounts();
   showNotice(notice,registeredAccounts.length?'Registered accounts loaded.':'No registrations yet.');
 }
-\nasync function loadAnalytics(){
+
+async function loadAnalytics(){
   const notice=document.getElementById('analyticsNotice');
   const days=Number(document.getElementById('analyticsRange').value)||30;
   const since=new Date(Date.now()-days*86400000).toISOString();
@@ -150,7 +152,9 @@ async function verifyAdmin(){
 }
 document.getElementById('logoutButton').addEventListener('click',async()=>{clearInterval(refreshTimer);clearInterval(analyticsTimer);await client.auth.signOut();setView(false);});
 document.getElementById('refreshButton').addEventListener('click',loadLeads);
-document.getElementById('analyticsRefresh').addEventListener('click',loadAnalytics);\ndocument.getElementById('accountsRefresh').addEventListener('click',loadRegisteredAccounts);\ndocument.getElementById('accountSearch').addEventListener('input',renderRegisteredAccounts);
+document.getElementById('analyticsRefresh').addEventListener('click',loadAnalytics);
+document.getElementById('accountsRefresh').addEventListener('click',loadRegisteredAccounts);
+document.getElementById('accountSearch').addEventListener('input',renderRegisteredAccounts);
 document.getElementById('analyticsRange').addEventListener('change',loadAnalytics);
 client.auth.onAuthStateChange((_event,session)=>{if(!session){clearInterval(refreshTimer);clearInterval(analyticsTimer);setView(false);}});
 verifyAdmin();
