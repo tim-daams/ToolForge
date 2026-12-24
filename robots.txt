@@ -1,7 +1,7 @@
 User-agent: *
 Allow: /
 
-Disallow: /admin
-Disallow: /account
+# Private pages are excluded from the sitemap and declare noindex,nofollow.
+# They remain crawlable so search engines can read those directives.
 
 Sitemap: https://toolforge.agency/sitemap.xml
