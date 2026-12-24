@@ -40,7 +40,7 @@
       <path class="rocket-exhaust" d="M9 13 C-2 8 -8 12 -13 16 C-6 18 0 20 10 18Z"/>
       <path class="rocket-exhaust-core" d="M10 14 C2 12 -2 15 -7 16 C0 18 5 18 10 17Z"/>
       <path class="rocket-fin" d="M22 12 L13 3 L34 9 L38 13Z M22 20 L13 29 L34 23 L38 19Z"/>
-      <path class="rocket-body" d="M17 16 C25 6 45 5 63 16 C45 27 25 26 17 16Z"/>
+      <path class="rocket-body" style="fill:url(#rocket-hull-${i})" d="M17 16 C25 6 45 5 63 16 C45 27 25 26 17 16Z"/>
       <path class="rocket-nose" d="M55 11 Q70 16 55 21 Q61 16 55 11Z"/>
       <path class="rocket-window" d="M42 12.5 Q49 16 42 19.5 Q38 16 42 12.5Z"/>
       <path class="rocket-panel" d="M25 12 L31 16 L25 20" />
@@ -100,9 +100,7 @@
   const resize=()=>{
     const r=stage.getBoundingClientRect();
     width=r.width;height=r.height;
-    tracksBack.setAttribute('viewBox',`0 0 ${width} ${height}`);
-    tracksFront.setAttribute('viewBox',`0 0 ${width} ${height}`);
-  };
+    };
   const observer=new ResizeObserver(resize);
   observer.observe(stage);resize();
 
@@ -122,14 +120,14 @@
       const tx=cx+(b.x-300)*scale,ty=cy+(b.y-300)*scale;
       const angle=Math.atan2(ty-y,tx-x);
       el.style.transform=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) translate(-50%,-50%)`;
-      svg.style.transform=`rotate(${angle}rad)`;
+      svg.style.transform=`translate(-50%,-50%) rotate(${angle}rad)`;
       el.classList.toggle('is-front',p.z>=0);
       el.classList.toggle('is-back',p.z<0);
       const inFrontOfSurface = p.z > Math.sqrt(Math.max(0,radius*radius-p.x*p.x-p.y*p.y));
       el.classList.toggle('is-near-surface',inFrontOfSurface);
       el.style.setProperty('--rocket-glow',spec.hue);
     });
-    frame=requestAnimationFrame(render);
+    if(!reducedMotion.matches) frame=requestAnimationFrame(render); else frame=0;
   };
   const start=()=>{
     if(!visible||document.hidden||frame)return;
