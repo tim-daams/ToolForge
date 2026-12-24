@@ -46,9 +46,22 @@ async function fetchPage(input) {
   return {url:current.origin+current.pathname,title,description,headings,body,links:links.slice(0,55),forms,internal:[...new Set(internal)]};
 }
 function json(res,status,body){return res.status(status).json(body)}
+const SUPABASE_URL='https://hhlgruvqbxzdtktlhhrt.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
+async function getAuthenticatedUser(req){
+  const authorization=req.headers.authorization||req.headers.Authorization||'';
+  const token=String(authorization).replace(/^Bearer\\s+/i,'').trim();
+  if(!token)return null;
+  const response=await fetch(SUPABASE_URL+'/auth/v1/user',{headers:{apikey:SUPABASE_PUBLISHABLE_KEY,Authorization:'Bearer '+token},signal:AbortSignal.timeout(5000)});
+  if(!response.ok)return null;
+  const user=await response.json();
+  return user?.id?user:null;
+}
 export default async function handler(req,res){
   res.setHeader('Cache-Control','no-store');
   if(req.method!=='POST')return json(res,405,{error:'Method not allowed.'});
+  let user;try{user=await getAuthenticatedUser(req)}catch{return json(res,401,{error:'Please sign in to use the Mystery Shopper.'});}
+  if(!user)return json(res,401,{error:'Please sign in to use the Mystery Shopper.'});
   if(!process.env.GEMINI_API_KEY)return json(res,503,{error:'AI analysis is not configured.'});
   try{
     const raw=typeof req.body==='string'?req.body:JSON.stringify(req.body||{});
