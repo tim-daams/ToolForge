@@ -17,12 +17,12 @@
     }
   });
 
-  // Reuse the Supabase session already used by the customer portal.
+  // Reuse the same Supabase client as live presence where it is already loaded.
   const SUPABASE_URL = 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
   if (!window.supabase?.createClient) return;
+  const client = window.toolforgeSupabaseClient || (window.toolforgeSupabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY));
 
-  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const isDutch = location.pathname === '/nl' || location.pathname.startsWith('/nl/');
   const dashboardUrl = isDutch ? '/account?lang=nl' : '/account';
 
