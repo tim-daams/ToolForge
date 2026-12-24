@@ -17,7 +17,7 @@ const ratingClass=v=>String(v||'').toLowerCase()==='strong'?'good':String(v||'')
 function reportSection(title,items,render){return items.length?'<section class="shopper-section"><h4>'+title+'</h4>'+items.map(render).join('')+'</section>':''}
 shopperButton?.addEventListener('click',async()=>{
  const raw=field.value.trim();if(!raw){field.focus();return}
- let url;try{url=new URL(/^https?:\\/\\//i.test(raw)?raw:'https://'+raw);if(!url.hostname.includes('.'))throw Error()}catch{field.setCustomValidity(nl?'Vul een geldig publiek webadres in.':'Enter a valid public website address.');field.reportValidity();return}
+ let url;try{url=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw);if(!url.hostname.includes('.'))throw Error()}catch{field.setCustomValidity(nl?'Vul een geldig publiek webadres in.':'Enter a valid public website address.');field.reportValidity();return}
  field.setCustomValidity('');shopperButton.disabled=true;shopperButton.textContent=copy.scanning;
  result.innerHTML='<div class="result-placeholder"><span>◌</span><strong>'+copy.scanning+'</strong><small>'+escapeHTML(url.hostname)+'</small></div>';
  try{
