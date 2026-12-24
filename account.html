@@ -1,53 +1,90 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="noindex,nofollow" />
-  <meta name="theme-color" content="#070b14" />
-  <link rel="icon" type="image/svg+xml" href="/assets/toolforge-mark.svg" sizes="any" />
-  <title>Customer account — ToolForge</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#070b14">
+  <link rel="icon" type="image/svg+xml" href="/assets/toolforge-mark.svg">
+  <title>ToolForge — Customer portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/admin.css" />
-  <link rel="stylesheet" href="/account.css" />
+  <link rel="stylesheet" href="/admin.css"><link rel="stylesheet" href="/account.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-<body>
-  <main class="admin-shell account-shell">
-    <header class="admin-header">
-      <a class="brand" href="/"><span class="brand-mark"><img src="/assets/toolforge-mark.svg" alt="" width="42" height="42" /></span><span class="brand-name">Tool<span>Forge</span></span></a>
-      <a class="quiet-button back-link" href="/">Back to website</a>
+<body class="portal-body">
+  <main class="portal-wrap">
+    <header class="portal-header">
+      <a class="brand" href="/"><span class="brand-mark"><img src="/assets/toolforge-mark.svg" alt="" width="42" height="42"></span><span class="brand-name">Tool<span>Forge</span></span></a>
+      <div class="portal-header-right"><span class="portal-secure"><i></i><span data-i18n="secure">SECURE CUSTOMER PORTAL</span></span><a class="quiet-button back-link" href="/">Back to website ↗</a></div>
     </header>
-    <section class="login-panel account-panel" id="authPanel">
-      <div class="eyebrow">TOOLFORGE / CUSTOMER AREA</div>
-      <h1 id="authTitle">Your ToolForge account</h1>
-      <p id="authIntro">Sign in to follow your project enquiries, or create an account to get started.</p>
+
+    <section class="login-panel account-panel portal-login" id="authPanel">
+      <div class="portal-login-mark"><img src="/assets/toolforge-mark.svg" alt="" width="52" height="52"></div>
+      <div class="eyebrow">TOOLFORGE / CUSTOMER ACCESS</div>
+      <h1 id="authTitle">Your workspace starts here.</h1>
+      <p id="authIntro">Sign in to manage your projects, track progress and keep everything in one place.</p>
       <form id="authForm">
-        <label for="accountEmail">Email address</label>
-        <input id="accountEmail" type="email" autocomplete="email" placeholder="you@company.com" required>
-        <label for="accountPassword">Password</label>
-        <input id="accountPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
-        <button class="primary-button" id="signInButton" type="submit">Sign in</button>
-        <button class="quiet-button account-secondary" id="signUpButton" type="button">Create account</button>
+        <label for="accountEmail">Email address</label><input id="accountEmail" type="email" autocomplete="email" placeholder="you@company.com" required>
+        <label for="accountPassword">Password</label><input id="accountPassword" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+        <button class="primary-button" id="signInButton" type="submit">Sign in to your account</button>
+        <button class="quiet-button account-secondary" id="signUpButton" type="button">Create a free account</button>
       </form>
       <p class="notice" id="authNotice" role="status"></p>
-      <p class="dashboard-footnote">Your account only shows enquiries submitted while you are signed in. Existing enquiries are not automatically linked to an account.</p>
+      <p class="dashboard-footnote" id="authFootnote">Your project information is private and only visible to you and the ToolForge team.</p>
     </section>
-    <section class="dashboard account-dashboard" id="accountDashboard" hidden>
-      <div class="dashboard-top">
-        <div><div class="eyebrow">YOUR SPACE / PROJECT OVERVIEW</div><h1 id="welcomeTitle">Your enquiries</h1><p id="accountEmailLabel"></p></div>
-        <button class="quiet-button" id="signOutButton">Sign out</button>
+
+    <section class="portal-app" id="accountDashboard" hidden>
+      <aside class="portal-sidebar">
+        <div class="portal-user"><div class="portal-avatar" id="userAvatar">TF</div><div class="portal-user-copy"><strong id="sidebarName">Your workspace</strong><span id="sidebarEmail"></span></div></div>
+        <div class="portal-nav-label" data-i18n="workspace">WORKSPACE</div>
+        <nav class="portal-nav" aria-label="Account navigation">
+          <button class="portal-nav-item active" type="button" data-view="overview"><span class="nav-symbol">⌂</span><span data-i18n="overview">Overview</span></button>
+          <button class="portal-nav-item" type="button" data-view="projects"><span class="nav-symbol">▤</span><span data-i18n="projects">My projects</span><span class="nav-count" id="navProjectCount">0</span></button>
+          <button class="portal-nav-item" type="button" data-view="profile"><span class="nav-symbol">◎</span><span data-i18n="profile">My profile</span></button>
+        </nav>
+        <div class="portal-sidebar-bottom"><div class="portal-help"><span class="help-icon">?</span><strong data-i18n="needHelp">Need a hand?</strong><p data-i18n="helpText">Have a question about a project? Get in touch.</p><a href="/#contact" data-i18n="contactUs">Contact ToolForge ↗</a></div><button class="portal-signout" id="signOutButton"><span>↪</span><span data-i18n="signOut">Sign out</span></button></div>
+      </aside>
+
+      <div class="portal-main">
+        <div class="portal-topbar"><div><span class="portal-breadcrumb">TOOLFORGE <b>/</b> <span id="breadcrumbCurrent">OVERVIEW</span></span><span class="portal-live"><i></i><span data-i18n="accountActive">ACCOUNT ACTIVE</span></span></div><a class="portal-home-link" href="/" data-i18n="backSite">← Back to website</a></div>
+        <section class="portal-view active" id="view-overview">
+          <div class="portal-welcome"><div><div class="eyebrow" data-i18n="overviewEyebrow">YOUR SPACE / AT A GLANCE</div><h1><span data-i18n="hello">Welcome back</span>, <span id="welcomeName">there</span>.</h1><p data-i18n="overviewIntro">Here’s what’s happening with your ToolForge projects.</p></div><a class="portal-new-project" href="/#contact"><span>＋</span><span data-i18n="newProject">Start a project</span></a></div>
+          <div class="portal-stats">
+            <article class="portal-stat"><div class="portal-stat-top"><span data-i18n="activeProjects">ACTIVE PROJECTS</span><span class="portal-stat-icon blue">↗</span></div><strong id="openCount">0</strong><small data-i18n="activeSub">Awaiting or in progress</small></article>
+            <article class="portal-stat"><div class="portal-stat-top"><span data-i18n="allRequests">TOTAL REQUESTS</span><span class="portal-stat-icon violet">▤</span></div><strong id="requestCount">0</strong><small data-i18n="totalSub">All your submitted enquiries</small></article>
+            <article class="portal-stat"><div class="portal-stat-top"><span data-i18n="completed">COMPLETED</span><span class="portal-stat-icon green">✓</span></div><strong id="closedCount">0</strong><small data-i18n="completedSub">Requests marked complete</small></article>
+          </div>
+          <div class="portal-section-head"><div><div class="eyebrow" data-i18n="recentActivity">RECENT ACTIVITY</div><h2 data-i18n="latestProjects">Your latest projects</h2></div><button class="portal-text-button" type="button" id="viewAllButton"><span data-i18n="viewAll">View all</span> ↗</button></div>
+          <p class="notice portal-notice" id="requestsNotice" role="status">Loading your projects…</p>
+          <div class="portal-project-list" id="overviewList"></div>
+          <div class="portal-bottom-note"><span class="portal-note-icon">✦</span><div><strong data-i18n="yourIdeas">Your next idea starts here.</strong><p data-i18n="yourIdeasText">Tell us what you want to improve. We’ll help turn it into something useful.</p></div><a href="/#contact" data-i18n="discussIdea">Discuss an idea ↗</a></div>
+        </section>
+
+        <section class="portal-view" id="view-projects">
+          <div class="portal-page-heading"><div class="eyebrow" data-i18n="projectsEyebrow">YOUR SPACE / PROJECT HISTORY</div><h1 data-i18n="allProjectsTitle">My projects</h1><p data-i18n="projectsIntro">Every enquiry you’ve sent to ToolForge, all in one place.</p></div>
+          <div class="portal-filter-row"><span id="projectResultLabel">0 projects</span><button class="portal-text-button" id="reloadButton" type="button">↻ <span data-i18n="refresh">Refresh</span></button></div>
+          <div class="portal-project-list" id="projectList"></div>
+        </section>
+
+        <section class="portal-view" id="view-profile">
+          <div class="portal-page-heading"><div class="eyebrow" data-i18n="profileEyebrow">YOUR SPACE / PERSONAL DETAILS</div><h1 data-i18n="profileTitle">My profile</h1><p data-i18n="profileIntro">Keep your contact details up to date.</p></div>
+          <div class="portal-profile-grid">
+            <form class="portal-form-card" id="profileForm"><div class="portal-card-heading"><div><h2 data-i18n="personalDetails">Personal details</h2><p data-i18n="personalDetailsSub">These details help us know who we’re working with.</p></div><span class="portal-card-icon">◎</span></div>
+              <label for="profileName" data-i18n="fullName">Full name</label><input id="profileName" maxlength="120" placeholder="Your name">
+              <label for="profileCompany" data-i18n="companyName">Company name</label><input id="profileCompany" maxlength="120" placeholder="Your company (optional)">
+              <label for="profilePhone" data-i18n="phone">Phone number</label><input id="profilePhone" type="tel" maxlength="40" placeholder="+31 6 12345678">
+              <label for="profileEmail" data-i18n="emailAddress">Email address</label><input id="profileEmail" type="email" disabled>
+              <button class="primary-button portal-save" type="submit" id="saveProfileButton" data-i18n="saveChanges">Save changes</button><p class="notice" id="profileNotice" role="status"></p>
+            </form>
+            <form class="portal-form-card" id="passwordForm"><div class="portal-card-heading"><div><h2 data-i18n="security">Security</h2><p data-i18n="securitySub">Change your account password.</p></div><span class="portal-card-icon">⌑</span></div>
+              <label for="newPassword" data-i18n="newPassword">New password</label><input id="newPassword" type="password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required>
+              <label for="confirmPassword" data-i18n="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" minlength="8" autocomplete="new-password" placeholder="Repeat your new password" required>
+              <button class="primary-button portal-save" type="submit" data-i18n="updatePassword">Update password</button><p class="notice" id="passwordNotice" role="status"></p>
+              <div class="portal-security-note"><span>✦</span><p data-i18n="securityNote">Use a unique password you don’t use on other websites.</p></div>
+            </form>
+          </div>
+        </section>
+        <footer class="portal-footer"><span>© <span id="portalYear"></span> TOOLFORGE</span><span data-i18n="footerPrivate">PRIVATE CUSTOMER AREA · YOUR DATA STAYS YOURS</span></footer>
       </div>
-      <div class="stats-grid">
-        <article class="stat-card"><span id="openLabel">OPEN ENQUIRIES</span><strong id="openCount">0</strong><small id="openSub">Waiting or in progress</small></article>
-        <article class="stat-card"><span id="totalLabel">TOTAL</span><strong id="requestCount">0</strong><small id="totalSub">All your enquiries</small></article>
-      </div>
-      <div class="list-heading"><h2 id="requestsHeading">Your enquiries</h2><button class="quiet-button" id="reloadButton">Refresh</button></div>
-      <p class="notice" id="requestsNotice" role="status">Loading your enquiries…</p>
-      <div class="lead-list" id="requestList"></div>
-      <p class="dashboard-footnote" id="privacyNote">Only you can view your enquiries. ToolForge can update their progress.</p>
     </section>
   </main>
   <script src="/account.js"></script>
