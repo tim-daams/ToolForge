@@ -41,17 +41,37 @@
     </a>
     <button class="menu-toggle" aria-label="Navigatie openen of sluiten" aria-expanded="false"><span></span><span></span></button>
     <nav class="nav-links" aria-label="Hoofdnavigatie">
-      <a href="#solutions">Diensten</a>
-      <a class="nav-demo-featured" href="/nl/demos">Demo Lab <span>↗</span></a>
-      <a class="nav-demo-featured nav-frontier" href="/nl/frontier-lab">Frontier Lab <span>↗</span></a>
-      <a href="#studio">Studio</a>
-      <a href="#learn">Leren</a>
-      <a href="#work">Werkwijze</a>
-      <a href="#pricing">Prijzen</a>
-      <a href="#faq">Veelgestelde vragen</a>
-      <a class="nav-account" href="/account?lang=nl">Account</a>
-      <a class="nav-cta" href="#contact">Start een project <span>↗</span></a>
-      <div class="language-switch" aria-label="Taal"><a href="/">EN</a><span>·</span><a href="/nl/" lang="nl" aria-current="page">NL</a></div>
+      <details class="nav-dropdown">
+        <summary>Platform</summary>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-link" href="/nl/demos">Demo Lab<span>↗</span></a>
+          <a class="nav-dropdown-link" href="/nl/frontier-lab">Frontier Lab<span>↗</span></a>
+          <a class="nav-dropdown-link" href="/account?lang=nl">Account</a>
+        </div>
+      </details>
+      <details class="nav-dropdown">
+        <summary>Diensten</summary>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-link" href="/nl/#solutions">Diensten</a>
+        </div>
+      </details>
+      <details class="nav-dropdown">
+        <summary>Studio</summary>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-link" href="/nl/#studio">Studio</a>
+          <a class="nav-dropdown-link" href="/nl/#work">Werkwijze</a>
+        </div>
+      </details>
+      <details class="nav-dropdown">
+        <summary>Ontdekken</summary>
+        <div class="nav-dropdown-menu">
+          <a class="nav-dropdown-link" href="/nl/#learn">Inzichten & gidsen</a>
+          <a class="nav-dropdown-link" href="/nl/#faq">Veelgestelde vragen</a>
+        </div>
+      </details>
+      <a class="nav-pricing" href="/nl/#pricing">Prijzen</a>
+      <a class="nav-cta" href="/nl/#contact">Start een project <span>↗</span></a>
+      <div class="language-switch" aria-label="Taal"><a href="/" lang="en">EN</a><span>·</span><a href="/nl/" lang="nl" aria-current="page">NL</a></div>
     </nav>
   </header>
 

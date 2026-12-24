@@ -8,6 +8,18 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
   nav.classList.remove('open'); menuToggle?.setAttribute('aria-expanded', 'false');
 }));
 
+// Close any expanded navigation dropdown as soon as the page is scrolled.
+const closeNavDropdowns = () => {
+  nav?.querySelectorAll('.nav-dropdown[open]').forEach(dropdown => dropdown.removeAttribute('open'));
+};
+window.addEventListener('scroll', closeNavDropdowns, { passive: true });
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeNavDropdowns();
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('.nav-dropdown')) closeNavDropdowns();
+});
+
 let quantity = 1;
 const quantityOutput = document.getElementById('quantity');
 const serviceType = document.getElementById('serviceType');
