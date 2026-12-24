@@ -311,3 +311,64 @@ document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
     ? 'Ik ben geïnteresseerd in een oplossing zoals de ' + labels[demo] + ' uit de ToolForge Demo Lab. '
     : "I'm interested in a solution like the ToolForge Demo Lab " + labels[demo] + '. ';
 })();
+
+/* Interactive workflow scanner — answers stay in the browser and are never submitted. */
+(() => {
+  const form = document.getElementById('workflowScanner');
+  const result = document.getElementById('scannerResult');
+  if (!form || !result) return;
+  const nl = document.documentElement.lang === 'nl';
+  const content = {
+    quotes: {
+      en: ['Quote flow & follow-up', 'A guided quote calculator can collect the right details up front, calculate a consistent estimate and prepare a structured enquiry.','quote'],
+      nl: ['Offerteproces & opvolging', 'Een offertecalculator kan vooraf de juiste gegevens verzamelen, een consistente prijsindicatie berekenen en een complete aanvraag klaarzetten.','quote']
+    },
+    booking: {
+      en: ['Bookings & scheduling', 'A booking flow can show services and availability, collect appointment requests and send consistent confirmations.','booking'],
+      nl: ['Afspraken & planning', 'Een boekingsproces kan diensten en beschikbaarheid tonen, afspraken laten aanvragen en consistente bevestigingen versturen.','booking']
+    },
+    admin: {
+      en: ['Admin & data handover', 'A connected workflow can move information between forms, spreadsheets and business tools, reducing repeated entry.','workflow'],
+      nl: ['Administratie & gegevensoverdracht', 'Een gekoppelde workflow kan informatie tussen formulieren, spreadsheets en bedrijfstools verplaatsen en dubbel invoerwerk verminderen.','workflow']
+    },
+    customers: {
+      en: ['Customer communication', 'A customer portal or automated message flow can handle routine updates and keep requests in one clear place.','crm'],
+      nl: ['Klantcommunicatie', 'Een klantportaal of geautomatiseerde berichtenstroom kan terugkerende updates afhandelen en aanvragen overzichtelijk bij elkaar houden.','crm']
+    },
+    inventory: {
+      en: ['Stock & reporting', 'A simple operations dashboard can bring stock levels and key figures together, with alerts for changes that need attention.','inventory'],
+      nl: ['Voorraad & rapportages', 'Een operationeel dashboard kan voorraad en belangrijke cijfers samenbrengen, met meldingen bij wijzigingen die aandacht vragen.','inventory']
+    }
+  };
+  form.addEventListener('change', () => { result.hidden = true; });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const pain = String(data.get('scannerPain') || '');
+    const hours = Number(data.get('scannerHours') || 0);
+    const method = String(data.get('scannerMethod') || '');
+    if (!content[pain] || !hours || !method) return;
+    const recommendation = content[pain][nl ? 'nl' : 'en'];
+    const estimate = Math.max(0.5, Math.round(hours * 0.3 * 2) / 2);
+    const methodCopy = nl
+      ? ({manual:'Omdat je veel handmatig werkt, is een kleine eerste automatisering waarschijnlijk de beste plek om te beginnen.',sheets:'Omdat je met spreadsheets en e-mail werkt, kan het koppelen van je bestaande stappen veel dubbel werk wegnemen.',apps:'Omdat je losse apps gebruikt, ligt een integratie tussen je bestaande systemen voor de hand.'})[method]
+      : ({manual:'Because much of this is handled manually, a small first automation is likely the best place to start.',sheets:'Because you rely on spreadsheets and email, connecting the steps you already use may remove repeated work.',apps:'Because you use separate apps, connecting your existing systems is a sensible place to start.'})[method];
+    const demoUrl = (nl ? '/nl/demos#' : '/demos#') + ({quote:'quote-demo',booking:'booking-demo',workflow:'workflow-demo',crm:'crm-demo',inventory:'inventory-demo'}[recommendation[2]]);
+    const contactUrl = (nl ? '/nl/' : '/') + '?scan=' + encodeURIComponent(pain) + '&hours=' + encodeURIComponent(String(hours)) + '#contact';
+    result.innerHTML = '';
+    const kicker = document.createElement('div'); kicker.className='result-kicker'; kicker.textContent=nl?'JOUW EERSTE KANS':'YOUR FIRST OPPORTUNITY';
+    const heading = document.createElement('h3'); heading.textContent=recommendation[0];
+    const desc = document.createElement('p'); desc.textContent=recommendation[1]+' '+methodCopy;
+    const metric = document.createElement('div'); metric.className='result-metric';
+    const number = document.createElement('strong'); number.textContent='~'+new Intl.NumberFormat(nl?'nl-NL':'en-GB',{maximumFractionDigits:1}).format(estimate);
+    const unit = document.createElement('span'); unit.textContent=nl?'uur per week om op te onderzoeken':'hours per week worth investigating';
+    metric.append(number,unit);
+    const note = document.createElement('p'); note.textContent=nl?'Dit is een grove verkenningsindicatie op basis van je antwoorden, geen gegarandeerde besparing. De werkelijke winst hangt af van je proces en de gekozen oplossing.':'This is a rough screening estimate based on your answers, not a guaranteed saving. Actual impact depends on your process and the solution selected.';
+    const actions = document.createElement('div'); actions.className='result-actions';
+    const contact = document.createElement('a'); contact.className='button button-primary'; contact.href=contactUrl; contact.textContent=nl?'Bespreek mijn proces ↗':'Discuss my workflow ↗';
+    const demo = document.createElement('a'); demo.className='button button-secondary'; demo.href=demoUrl; demo.textContent=nl?'Bekijk passende demo':'Explore a matching demo';
+    actions.append(contact,demo); result.append(kicker,heading,desc,metric,note,actions); result.hidden=false;
+    result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
+    if (typeof trackVercelEvent === 'function') trackVercelEvent('Workflow Scanner Completed',{pain_point:pain,weekly_hours_band:hours,working_method:method});
+  });
+})();
