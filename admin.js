@@ -12,7 +12,40 @@ const leadList = document.getElementById('leadList');
 let refreshTimer;
 let analyticsTimer;
 let registeredAccounts=[];
+let liveVisitorsChannel;
 
+function setLiveVisitorCount(value, status='Live') {
+  const count=document.getElementById('liveVisitors');
+  const updated=document.getElementById('liveVisitorsUpdated');
+  if(count)count.textContent=Number.isFinite(value)?value.toLocaleString():'—';
+  if(updated)updated.textContent=status;
+}
+function startLiveVisitorCounter(){
+  if(liveVisitorsChannel)return;
+  setLiveVisitorCount(0,'Connecting…');
+  liveVisitorsChannel=client.channel('toolforge-live-visitors');
+  liveVisitorsChannel
+    .on('presence',{event:'sync'},()=>{
+      const state=liveVisitorsChannel.presenceState();
+      const sessions=Object.values(state).reduce((total,entries)=>total+entries.length,0);
+      setLiveVisitorCount(sessions,'Live · updated just now');
+    })
+    .subscribe(status=>{
+      if(status==='SUBSCRIBED'){
+        const state=liveVisitorsChannel.presenceState();
+        const sessions=Object.values(state).reduce((total,entries)=>total+entries.length,0);
+        setLiveVisitorCount(sessions,'Live · connected');
+      }else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(status)){
+        setLiveVisitorCount(NaN,'Live count unavailable');
+      }
+    });
+}
+async function stopLiveVisitorCounter(){
+  if(!liveVisitorsChannel)return;
+  const channel=liveVisitorsChannel;liveVisitorsChannel=null;
+  await client.removeChannel(channel);
+  setLiveVisitorCount(NaN,'Not connected');
+}
 function showNotice(el, message, isError=false){el.textContent=message;el.classList.toggle('error',isError)}
 function escapeHtml(value=''){return String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
 function formatDate(value){return new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'}).format(new Date(value));}
@@ -174,15 +207,15 @@ async function verifyAdmin(){
     showNotice(loginNotice,'This account is not authorised for the ToolForge admin dashboard.',true);
     return;
   }
-  setView(true);await Promise.all([loadLeads(),loadAnalytics(),loadRegisteredAccounts()]);
+  setView(true);startLiveVisitorCounter();await Promise.all([loadLeads(),loadAnalytics(),loadRegisteredAccounts()]);
   clearInterval(refreshTimer);refreshTimer=setInterval(loadLeads,20000);
   clearInterval(analyticsTimer);analyticsTimer=setInterval(()=>{loadAnalytics();loadRegisteredAccounts();},60000);
 }
-document.getElementById('logoutButton').addEventListener('click',async()=>{clearInterval(refreshTimer);clearInterval(analyticsTimer);await client.auth.signOut();setView(false);});
+document.getElementById('logoutButton').addEventListener('click',async()=>{clearInterval(refreshTimer);clearInterval(analyticsTimer);await stopLiveVisitorCounter();await client.auth.signOut();setView(false);});
 document.getElementById('refreshButton').addEventListener('click',loadLeads);
 document.getElementById('analyticsRefresh').addEventListener('click',loadAnalytics);
 document.getElementById('accountsRefresh').addEventListener('click',loadRegisteredAccounts);
 document.getElementById('accountSearch').addEventListener('input',renderRegisteredAccounts);
 document.getElementById('analyticsRange').addEventListener('change',loadAnalytics);
-client.auth.onAuthStateChange((_event,session)=>{if(!session){clearInterval(refreshTimer);clearInterval(analyticsTimer);setView(false);}});
+client.auth.onAuthStateChange((_event,session)=>{if(!session){clearInterval(refreshTimer);clearInterval(analyticsTimer);stopLiveVisitorCounter();setView(false);}});
 verifyAdmin();
