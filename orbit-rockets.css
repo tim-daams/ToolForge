@@ -1,0 +1,38 @@
+/* Six independent orbital lanes around the homepage Mars globe. */
+.globe-stage{isolation:isolate;overflow:visible}
+.globe-stage>.globe-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;transform:none}
+.hero-orbit-tracks{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hero-orbit-tracks-back{z-index:1}
+.hero-orbit-tracks-front{z-index:3}
+.hero-orbit-track{fill:none;stroke:var(--orbit-colour,#e9a078);stroke-width:1.35;stroke-dasharray:2 8;stroke-linecap:round;opacity:.38;filter:drop-shadow(0 0 4px var(--orbit-colour,#e9a078))}
+.hero-orbit-rocket{position:absolute;left:0;top:0;width:66px;height:40px;z-index:1;pointer-events:none;will-change:transform;filter:drop-shadow(0 0 7px var(--rocket-glow,#e9a078))}
+.hero-orbit-rocket.is-front{z-index:4}
+.hero-orbit-rocket.is-back{z-index:1;opacity:.84}
+.hero-orbit-rocket svg{position:absolute;left:50%;top:50%;width:58px;height:28px;overflow:visible;transform-origin:50% 50%}
+.hero-orbit-rocket .rocket-body{fill:url(#rocket-hull-0);stroke:#fff0d9;stroke-width:1}
+.hero-orbit-rocket:nth-of-type(2) .rocket-body{fill:#e9bd87}
+.hero-orbit-rocket:nth-of-type(3) .rocket-body{fill:#f08b62}
+.hero-orbit-rocket:nth-of-type(4) .rocket-body{fill:#d9a77d}
+.hero-orbit-rocket:nth-of-type(5) .rocket-body{fill:#ffc08e}
+.hero-orbit-rocket:nth-of-type(6) .rocket-body{fill:#d78c70}
+.hero-orbit-rocket .rocket-fin{fill:#a15a40;stroke:#f3c3a2;stroke-width:.8}
+.hero-orbit-rocket .rocket-nose{fill:#fff0d9}
+.hero-orbit-rocket .rocket-window{fill:#fff4d8;stroke:#fffaf0;stroke-width:.7}
+.hero-orbit-rocket .rocket-panel{fill:none;stroke:#743d32;stroke-width:1.1;stroke-linecap:round}
+.hero-orbit-rocket .rocket-exhaust{fill:#ff8a45;filter:drop-shadow(0 0 4px #ff8a45);animation:orbitFlame .18s ease-in-out infinite alternate}
+.hero-orbit-rocket .rocket-exhaust-core{fill:#fff0a6;animation:orbitFlame .12s ease-in-out infinite alternate}
+.hero-orbit-label{position:absolute;left:50%;top:-4px;transform:translate(-50%,-100%);padding:4px 6px;border:1px solid #c9795570;border-radius:4px;background:#1a100ee8;color:#ffe8d9;font:700 7px 'DM Mono',monospace;letter-spacing:.65px;white-space:nowrap;box-shadow:0 4px 12px #0007}
+.hero-orbit-rocket.is-back .hero-orbit-label{opacity:.82}
+.globe-stage .globe-tag{z-index:6}
+.globe-stage .globe-scan{z-index:5;pointer-events:none}
+@keyframes orbitFlame{from{opacity:.72;transform:scaleX(.78)}to{opacity:1;transform:scaleX(1.16)}}
+@media(max-width:650px){
+ .hero-orbit-rocket{width:54px;height:34px}
+ .hero-orbit-rocket svg{width:49px;height:24px}
+ .hero-orbit-label{font-size:6.5px;padding:3px 4px;letter-spacing:.35px}
+ .hero-orbit-track{stroke-width:1.2;stroke-dasharray:2 9;opacity:.3}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-orbit-rocket .rocket-exhaust,.hero-orbit-rocket .rocket-exhaust-core{animation:none}
+ .hero-orbit-track{opacity:.24}
+}
