@@ -26,3 +26,11 @@
 .account-status{display:inline-block;padding:5px 8px;border-radius:20px;font:9px 'DM Mono',monospace;text-transform:uppercase}
 .account-status.confirmed{background:#123d36;color:#8ce4c3}.account-status.pending{background:#4a351b;color:#ffd18b}
 @media(max-width:680px){.accounts-panel{padding:17px}.accounts-heading{display:block}.accounts-heading>.quiet-button{margin-top:14px}.accounts-stats{grid-template-columns:1fr;gap:8px}.accounts-stats .stat-card{padding:13px}.accounts-toolbar{align-items:stretch;flex-direction:column}.accounts-toolbar input{max-width:none}}
+
+/* Readable page names in analytics */
+.analytics-card-note{margin:-8px 0 15px;color:#8198b1;font-size:10px;line-height:1.6}
+.page-rank-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:2px 0}
+.page-rank-copy{min-width:0;display:grid;gap:3px}
+.page-rank-copy strong{font-size:11px;font-weight:700;color:#dcecff;line-height:1.4}
+.page-rank-copy small{font:9px 'DM Mono',monospace;color:#71869f;overflow-wrap:anywhere}
+.page-rank-row>b{flex:none;color:#75d0ff;font:11px 'DM Mono',monospace}
