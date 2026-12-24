@@ -93,10 +93,10 @@ if (supabaseClient && !location.pathname.startsWith('/admin')) {
     if (event.target.closest('[data-experiment-cta]')) {
       trackVercelEvent('Homepage Hero CTA Click', { placement: 'hero_primary' });
     }
-    const banner = event.target.closest('a.giveaway-banner');
+    const banner = event.target.closest('a.shopper-promo, a.giveaway-banner');
     if (banner) {
       trackEvent('banner_click');
-      trackVercelEvent('Giveaway Banner Click', { placement: 'homepage_banner' });
+      trackVercelEvent('Mystery Shopper Banner Click', { placement: 'homepage_mystery_shopper_banner' });
       return;
     }
     const link = event.target.closest('a');
