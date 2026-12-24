@@ -104,13 +104,27 @@ Provide 2-4 strengths, 3-5 frictions and 3-5 prioritised actions. Be concrete an
 ${JSON.stringify(evidence)}`;
     const upstream=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent',{
       method:'POST',signal:AbortSignal.timeout(14000),headers:{'Content-Type':'application/json','x-goog-api-key':process.env.GEMINI_API_KEY},
-      body:JSON.stringify({systemInstruction:{parts:[{text:'You are an evidence-led customer experience auditor. Be commercially sharp, precise and fair. Do not hallucinate. Output valid JSON only.'}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.25,maxOutputTokens:1400,responseMimeType:'application/json'}})
+      body:JSON.stringify({systemInstruction:{parts:[{text:'You are an evidence-led customer experience auditor. Be commercially sharp, precise and fair. Do not hallucinate. Output valid JSON only.'}]},contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.25,maxOutputTokens:3000,responseMimeType:'application/json'}})
     });
     const result=await upstream.json();
     if(!upstream.ok)return json(res,upstream.status===429?429:502,{error:upstream.status===429?'The free AI quota is temporarily used up. Please try again later.':'The AI analysis provider is temporarily unavailable.'});
     const output=result.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('').trim();
     if(!output)return json(res,502,{error:'The AI returned an empty analysis.'});
-    let analysis;try{analysis=JSON.parse(output)}catch{return json(res,502,{error:'The AI returned an unreadable report. Please try again.'})}
+    let analysis;
+    try {
+      const cleaned=output.replace(/^\uFEFF/,'').replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim();
+      try { analysis=JSON.parse(cleaned); }
+      catch {
+        const first=cleaned.indexOf('{'), last=cleaned.lastIndexOf('}');
+        if(first<0||last<=first) throw new Error('No JSON object found');
+        analysis=JSON.parse(cleaned.slice(first,last+1));
+      }
+      if(!analysis || typeof analysis!=='object' || Array.isArray(analysis)) throw new Error('Invalid report shape');
+    } catch {
+      const finish=result.candidates?.[0]?.finishReason||'unknown';
+      console.error('Mystery Shopper report parsing failed; finishReason:',finish,'outputLength:',output.length);
+      return json(res,502,{error:finish==='MAX_TOKENS'?'The AI report was cut short. Please run the scan again.':'The AI returned an incomplete report. Please run the scan again.'});
+    }
     const arr=(v,max)=>Array.isArray(v)?v.slice(0,max):[];
     return json(res,200,{url:home.url,title:home.title,pagesScanned:pages.length,access:getMysteryShopperAccess(user),analysis:{
       verdict:String(analysis.verdict||'').slice(0,900),
