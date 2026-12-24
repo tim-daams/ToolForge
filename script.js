@@ -41,7 +41,10 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb
 const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 const analyticsContext = { language: document.documentElement.lang === 'nl' ? 'nl' : 'en', device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'mobile' : 'desktop' };
 function trackVercelEvent(name, data = {}) {
-  if (typeof window.va === 'function') window.va('event', { name, data: { ...analyticsContext, ...data } });
+  const experimentContext = window.toolforgeExperiment
+    ? { homepage_hero_copy: window.toolforgeExperiment.variant }
+    : {};
+  if (typeof window.va === 'function') window.va('event', { name, data: { ...analyticsContext, ...experimentContext, ...data } });
 }
 /* Privacy-friendly first-party analytics: no cookies, persistent IDs, or IP storage. */
 if (supabaseClient && !location.pathname.startsWith('/admin')) {
@@ -62,6 +65,9 @@ if (supabaseClient && !location.pathname.startsWith('/admin')) {
   };
   trackEvent('page_view');
   document.addEventListener('click', event => {
+    if (event.target.closest('[data-experiment-cta]')) {
+      trackVercelEvent('Homepage Hero CTA Click', { placement: 'hero_primary' });
+    }
     const banner = event.target.closest('a.giveaway-banner');
     if (banner) {
       trackEvent('banner_click');
