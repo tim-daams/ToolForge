@@ -516,12 +516,31 @@ body.mars-theme .pin-f{bottom:7%;right:22%}
 @media(prefers-reduced-motion:reduce){body.mars-theme .mc-pin{transition:none}}
 
 
-/* Real 3D Mars globe: the surface texture rotates across a lit sphere */
-body.mars-theme .mc-planet{animation:none!important;transform:none!important;will-change:auto}
-body.mars-theme .mc-planet-canvas{position:absolute;z-index:1;width:min(84%,430px);aspect-ratio:1;height:auto;display:block;opacity:0;pointer-events:none;transition:opacity .55s ease;filter:drop-shadow(0 8px 30px #0009)}
-body.mars-theme .mc-planet-stage.mc-webgl-ready .mc-planet-canvas{opacity:1}
-body.mars-theme .mc-planet-stage.mc-webgl-ready>.mc-planet{opacity:0}
-body.mars-theme .mc-planet{transition:opacity .55s ease}
-body.mars-theme .mc-texture-credit{display:block;flex-basis:100%;text-align:right;color:#76665f;font-size:6px;letter-spacing:.02em;margin-top:3px}
-@media(max-width:680px){body.mars-theme .mc-planet-canvas{width:min(83vw,330px)}}
-@media(prefers-reduced-motion:reduce){body.mars-theme .mc-planet-canvas{transition:none}}
+
+/* CSS texture-wrap globe: robust fallback without WebGL or cross-origin canvas */
+body.mars-theme .mc-planet-canvas{display:none!important}
+body.mars-theme .mc-planet{display:none!important}
+body.mars-theme .mc-globe-surface{
+ position:absolute;z-index:1;width:min(84%,430px);aspect-ratio:1;border-radius:50%;
+ background-image:
+  radial-gradient(ellipse at 29% 24%,#ffffff22 0%,#ffffff08 28%,transparent 48%),
+  linear-gradient(90deg,#09090d00 48%,#08080caa 100%),
+  url("https://mars.nasa.gov/system/downloadable_items/39175_global-color-views-mars-PIA00407.jpg");
+ background-repeat:no-repeat,no-repeat,repeat-x;
+ background-size:100% 100%,100% 100%,200% 100%;
+ background-position:center,center,0% 50%;
+ box-shadow:inset -34px -15px 48px #030306c9,inset 9px 5px 22px #ffd0a01a,0 0 70px #bc573344,0 22px 42px #0009;
+ animation:toolforge-globe-roll 42s linear infinite;
+ will-change:background-position;
+}
+body.mars-theme .mc-globe-surface:after{
+ content:"";position:absolute;inset:0;border-radius:50%;
+ background:radial-gradient(ellipse at 28% 22%,#fff2 0%,transparent 35%),linear-gradient(90deg,transparent 58%,#07070bd9 100%);
+ pointer-events:none;
+}
+@keyframes toolforge-globe-roll{
+ from{background-position:center,center,0% 50%}
+ to{background-position:center,center,200% 50%}
+}
+@media(max-width:680px){body.mars-theme .mc-globe-surface{width:min(83vw,330px)}}
+@media(prefers-reduced-motion:reduce){body.mars-theme .mc-globe-surface{animation:none;will-change:auto}}
