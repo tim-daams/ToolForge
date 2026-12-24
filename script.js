@@ -8,13 +8,21 @@ nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => 
   nav.classList.remove('open'); menuToggle?.setAttribute('aria-expanded', 'false');
 }));
 
-// Close any expanded navigation dropdown as soon as the page is scrolled.
+// Close navigation dropdowns and the mobile menu as soon as scrolling starts.
 const closeNavDropdowns = () => {
   nav?.querySelectorAll('.nav-dropdown[open]').forEach(dropdown => dropdown.removeAttribute('open'));
+
+  // The mobile menu is a separate open state on the nav element.
+  if (nav?.classList.contains('open')) {
+    nav.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+  }
 };
 window.addEventListener('scroll', closeNavDropdowns, { passive: true });
 // On mobile the navigation panel itself is the scroll container, not the window.
 nav?.addEventListener('scroll', closeNavDropdowns, { passive: true });
+// Catch touch-driven scrolling on mobile even when the page itself does not move.
+document.addEventListener('touchmove', closeNavDropdowns, { passive: true });
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeNavDropdowns();
 });
