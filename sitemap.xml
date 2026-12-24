@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://toolforge.agency/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolforge.agency/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://toolforge.agency/nl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolforge.agency/"/>
+  </url>
+  <url>
+    <loc>https://toolforge.agency/nl</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolforge.agency/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://toolforge.agency/nl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolforge.agency/"/>
+  </url>
+  <url>
+    <loc>https://toolforge.agency/demos</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolforge.agency/demos"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://toolforge.agency/nl/demos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolforge.agency/demos"/>
+  </url>
+  <url>
+    <loc>https://toolforge.agency/nl/demos</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://toolforge.agency/demos"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://toolforge.agency/nl/demos"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://toolforge.agency/demos"/>
+  </url>
+</urlset>
