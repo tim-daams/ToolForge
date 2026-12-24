@@ -43,6 +43,21 @@
         <article class="stat-card"><span>NEW</span><strong id="newCount">0</strong><small>Need your attention</small></article>
         <article class="stat-card"><span>TOTAL</span><strong id="totalCount">0</strong><small>All enquiries</small></article>
       </div>
+
+      <section class="accounts-panel" aria-labelledby="accountsTitle">
+        <div class="accounts-heading">
+          <div><div class="eyebrow">CUSTOMERS / AUTHENTICATION</div><h2 id="accountsTitle">Registered accounts</h2><p>People who have created a ToolForge account.</p></div>
+          <button class="quiet-button" id="accountsRefresh">Refresh accounts</button>
+        </div>
+        <div class="accounts-stats">
+          <article class="stat-card"><span>TOTAL ACCOUNTS</span><strong id="accountTotal">—</strong><small>All registrations</small></article>
+          <article class="stat-card"><span>CONFIRMED</span><strong id="accountConfirmed">—</strong><small>Email verified</small></article>
+          <article class="stat-card"><span>AWAITING CONFIRMATION</span><strong id="accountPending">—</strong><small>Email not verified</small></article>
+        </div>
+        <div class="accounts-toolbar"><input id="accountSearch" type="search" placeholder="Search by name or email…" aria-label="Search registered accounts"><span id="accountUpdated" class="muted"></span></div>
+        <p class="notice" id="accountsNotice" role="status">Registered accounts will appear here after the database setup.</p>
+        <div class="accounts-table-wrap"><table class="accounts-table"><thead><tr><th>ACCOUNT</th><th>REGISTERED</th><th>EMAIL STATUS</th><th>LAST SIGN-IN</th></tr></thead><tbody id="accountsTableBody"><tr><td colspan="4" class="empty-state">No account data loaded yet.</td></tr></tbody></table></div>
+      </section>
       <section class="analytics-panel" aria-labelledby="analyticsTitle">
         <div class="analytics-heading"><div><div class="eyebrow">TRAFFIC / PERFORMANCE</div><h2 id="analyticsTitle">Website analytics</h2><p>Privacy-friendly traffic and conversion insights. No visitor profiles or IP addresses are stored.</p></div><div class="analytics-controls"><select id="analyticsRange" aria-label="Analytics period"><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option></select><button class="quiet-button" id="analyticsRefresh">Refresh</button></div></div>
         <p class="notice" id="analyticsNotice" role="status">Analytics will appear after the database setup is complete.</p>
