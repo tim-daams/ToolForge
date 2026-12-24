@@ -381,3 +381,14 @@
 @media(max-width:850px){.scanner-shell{grid-template-columns:1fr}.scanner-copy{position:static}.scanner-copy>p{max-width:620px}.scanner-proof{margin-top:20px}}
 @media(max-width:650px){.workflow-scanner-section{padding-top:35px;padding-bottom:45px}.scanner-shell{padding:20px 14px;gap:24px;border-radius:12px}.scanner-copy h2{font-size:36px;letter-spacing:-1.8px}.scanner-question{padding:14px 10px}.scanner-question label{padding:10px}.scanner-result .result-actions{flex-direction:column}.scanner-result .result-actions a{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.scanner-result{animation:none}}
+
+/* Expanded workflow scanner opportunity report */
+.scanner-result .result-report-details{margin-top:19px;padding:17px;border:1px solid #2a4964;border-radius:8px;background:#0a1725}
+.scanner-result .result-report-details h4{margin:0 0 10px;color:#dff3ff;font-size:12px}
+.scanner-result .result-report-details ul{margin:0;padding-left:19px}
+.scanner-result .result-report-details li{margin:7px 0;color:#a9bfd2;font-size:10px;line-height:1.65}
+.scanner-result>h4{margin:18px 0 8px;color:#dff3ff;font-size:12px}
+.scanner-result>ol{margin:0;padding-left:20px;color:#a9bfd2;font-size:10px;line-height:1.8}
+.scanner-result .result-caveat{margin-top:16px;padding:12px;border-left:2px solid #e5a84c;background:#171d25;color:#aab8c7;font-size:9px;line-height:1.7}
+.scanner-result .result-metric strong{font-size:clamp(28px,4vw,40px)}
+@media(max-width:650px){.scanner-result{padding:15px}.scanner-result .result-report-details{padding:13px}.scanner-result .result-metric{align-items:flex-start;flex-direction:column;gap:3px}}
