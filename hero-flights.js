@@ -6,9 +6,9 @@
   const fx = document.getElementById('heroFx');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const orbits = [
-    { rot: -26, rx: 232, ry: 74, dur: 30 },
-    { rot: 20, rx: 206, ry: 112, dur: 38 },
-    { rot: 64, rx: 168, ry: 128, dur: 46 }
+    { rot: -26, rx: 232, ry: 74, dur: 14 },
+    { rot: 20, rx: 206, ry: 112, dur: 18 },
+    { rot: 64, rx: 168, ry: 128, dur: 22 }
   ];
   const names = ['QUOTE', 'FLOW', 'BOOK', 'APP', 'DATA', 'AI'];
   const surface = 188;
