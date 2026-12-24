@@ -12,6 +12,7 @@ const copy=nl?{
 };
 const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shopperButton=$('run-shopper'),field=$('shopper-url'),result=$('shopper-result');
+field?.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.isComposing){event.preventDefault();if(!shopperButton.disabled)shopperButton.click();}});
 
 const SUPABASE_URL='https://hhlgruvqbxzdtktlhhrt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
@@ -94,6 +95,7 @@ if(chat){const controls=document.createElement('div');controls.className='voice-
  window.forgeSpeakReply=speakReply;
 }
 const task=$('agent-task'),agentButton=$('run-agent'),agentResult=$('agent-result');
+task?.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();if(!agentButton.disabled)agentButton.click();}});
 agentButton?.addEventListener('click',async()=>{
  const raw=task.value.trim();if(!raw){task.focus();return}
  agentButton.disabled=true;agentButton.textContent=nl?'AI analyseert…':'AI is analysing…';
