@@ -541,7 +541,6 @@
 .nav-dropdown-link span{color:#f0a078}
 .nav-pricing{white-space:nowrap}
 .nav-links .nav-cta{white-space:nowrap}
-.nav-dropdown:focus-within .nav-dropdown-menu{display:grid}
 @media(hover:hover) and (min-width:651px){.nav-dropdown:hover .nav-dropdown-menu{display:grid}}
 @media(min-width:651px){.nav-dropdown:not([open]) .nav-dropdown-menu{display:none}}
 @media(max-width:1000px) and (min-width:651px){.site-header{padding-left:20px;padding-right:20px;gap:14px}.nav-links{gap:11px;font-size:11px}.nav-links .nav-cta{padding:10px 11px}.language-switch{padding:7px 8px}}
