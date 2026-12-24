@@ -42,7 +42,7 @@ const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBL
 if (supabaseClient && !location.pathname.startsWith('/admin')) {
   const rawPagePath = location.pathname || '/';
   // Keep equivalent static-file and clean URLs grouped under one readable route.
-  const pagePath = rawPagePath.replace(/\\/index\\.html$/i,'/').replace(/\\.html$/i,'').replace(/\\/+$/,'') || '/';
+  const pagePath = rawPagePath.replace(/\/index\.html$/i,'/').replace(/\.html$/i,'').replace(/\/+$/,'') || '/';
   const params = new URLSearchParams(location.search);
   const referrerHost = (() => { try { return document.referrer ? new URL(document.referrer).hostname : ''; } catch { return ''; } })();
   const source = (params.get('utm_source') || referrerHost || 'Direct / none').slice(0,120);
