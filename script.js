@@ -40,7 +40,9 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb
 const supabaseClient = window.supabase?.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 /* Privacy-friendly first-party analytics: no cookies, persistent IDs, or IP storage. */
 if (supabaseClient && !location.pathname.startsWith('/admin')) {
-  const pagePath = location.pathname || '/';
+  const rawPagePath = location.pathname || '/';
+  // Keep equivalent static-file and clean URLs grouped under one readable route.
+  const pagePath = rawPagePath.replace(/\\/index\\.html$/i,'/').replace(/\\.html$/i,'').replace(/\\/+$/,'') || '/';
   const params = new URLSearchParams(location.search);
   const referrerHost = (() => { try { return document.referrer ? new URL(document.referrer).hostname : ''; } catch { return ''; } })();
   const source = (params.get('utm_source') || referrerHost || 'Direct / none').slice(0,120);
