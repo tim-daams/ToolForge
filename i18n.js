@@ -116,8 +116,9 @@
     if (href === 'demos.html') a.href = '/nl/demos';
     else if (href === 'index.html') a.href = '/nl/';
     else if (href.startsWith('index.html#')) a.href = '/nl/' + href.slice('index.html'.length);
-    else if (href.startsWith('#') && location.pathname.includes('demos')) a.href = '/nl/' + href;
-    else if (href.startsWith('#')) a.href = '/nl/' + href;
+    // Keep in-page demo anchors on the Dutch Demo Lab itself. Only homepage anchors
+    // should be redirected to the Dutch homepage.
+    else if (href.startsWith('#') && !/^\/nl\/demos(?:\.html)?\/?$/.test(location.pathname)) a.href = '/nl/' + href;
   });
   document.querySelectorAll('.language-switch').forEach(el => el.innerHTML = '<a href="' + (location.pathname.includes('demos') ? '/demos.html' : '/') + '" lang="en">EN</a><span>·</span><strong lang="nl">NL</strong>');
   document.querySelectorAll('[data-package]').forEach(link => {

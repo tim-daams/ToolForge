@@ -29,7 +29,7 @@ This document is the current working handoff. Read it before changing code. The 
 - Mobile performance is important. The owner specifically compared the site unfavorably with a competitor's smooth mobile experience after heavy visual changes. Prefer CSS transforms and lightweight effects; avoid turning a flat image into a fake 3D object or adding expensive continuous animations.
 - The Mars visual was previously criticised because it rotated as a flat image rather than looking like a 3D planet. Do not reintroduce that treatment as if it were real 3D.
 - Keep review/testimonial disclaimers discreet in the footer or lower page area, not as a prominent warning block. Never represent fictional reviews as genuine customer reviews.
-) consistently on both English and Dutch pages. The shared demo calculator formats estimates in USD; do not reintroduce euro symbols in demo prices unless the owner explicitly changes the international pricing decision.
+Apply this consistently on both English and Dutch pages. The shared demo calculator formats estimates in USD; do not reintroduce euro symbols in demo prices unless the owner explicitly changes the international pricing decision.
 - A promotional video banner is on both homepages and links to this X post:
   https://x.com/TheToolForge/status/2135888809313071381
   Video source currently used:
