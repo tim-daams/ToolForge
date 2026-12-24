@@ -342,7 +342,7 @@ document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
   }
 })();
  
-/* Interactive workflow scanner — answers stay in the browser and are never submitted. */
+/* Interactive workflow scanner — answers stay in the browser unless the visitor chooses to contact ToolForge. */
 (() => {
   const form = document.getElementById('workflowScanner');
   const result = document.getElementById('scannerResult');
@@ -350,26 +350,42 @@ document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
   const nl = document.documentElement.lang === 'nl';
   const content = {
     quotes: {
-      en: ['Quote flow & follow-up', 'A guided quote calculator can collect the right details up front, calculate a consistent estimate and prepare a structured enquiry.','quote'],
-      nl: ['Offerteproces & opvolging', 'Een offertecalculator kan vooraf de juiste gegevens verzamelen, een consistente prijsindicatie berekenen en een complete aanvraag klaarzetten.','quote']
+      en: {title:'Quote flow & follow-up',description:'Your quoting process is a strong candidate for automation: capture the right details once, calculate consistently and keep every lead moving.',demo:'quote',tasks:['Guided quote intake with required job details and photos','Automatic pricing rules and ready-to-send estimates','Follow-up reminders when a quote has not received a reply'],first:'Map every step from the first customer message to an accepted quote.'},
+      nl: {title:'Offerteproces & opvolging',description:'Je offerteproces is een sterke kandidaat voor automatisering: gegevens één keer vastleggen, consequent calculeren en iedere aanvraag actief opvolgen.',demo:'quote',tasks:['Slimme offerte-intake met verplichte gegevens en foto’s','Automatische prijsregels en direct verstuurbare prijsindicaties','Herinneringen wanneer een offerte nog geen reactie heeft gekregen'],first:'Breng iedere stap in kaart: van het eerste klantbericht tot een akkoord op de offerte.'}
     },
     booking: {
-      en: ['Bookings & scheduling', 'A booking flow can show services and availability, collect appointment requests and send consistent confirmations.','booking'],
-      nl: ['Afspraken & planning', 'Een boekingsproces kan diensten en beschikbaarheid tonen, afspraken laten aanvragen en consistente bevestigingen versturen.','booking']
+      en: {title:'Bookings & scheduling',description:'Scheduling can often be streamlined end to end, especially when availability, confirmations and reminders are handled in separate conversations.',demo:'booking',tasks:['Online availability and self-service booking requests','Automatic confirmations, reminders and calendar updates','Simple rescheduling and cancellation flows'],first:'List the services, availability rules and exceptions that currently need manual handling.'},
+      nl: {title:'Afspraken & planning',description:'Planning kan vaak van begin tot eind slimmer, zeker wanneer beschikbaarheid, bevestigingen en herinneringen nu via losse gesprekken lopen.',demo:'booking',tasks:['Online beschikbaarheid en zelf afspraken laten aanvragen','Automatische bevestigingen, herinneringen en agenda-updates','Eenvoudig verzetten en annuleren zonder heen-en-weer berichten'],first:'Leg diensten, beschikbaarheidsregels en uitzonderingen vast die nu handmatig worden verwerkt.'}
     },
     admin: {
-      en: ['Admin & data handover', 'A connected workflow can move information between forms, spreadsheets and business tools, reducing repeated entry.','workflow'],
-      nl: ['Administratie & gegevensoverdracht', 'Een gekoppelde workflow kan informatie tussen formulieren, spreadsheets en bedrijfstools verplaatsen en dubbel invoerwerk verminderen.','workflow']
+      en: {title:'Admin & data handover',description:'Repeated copying and checking between systems is exactly the kind of work that connected forms and workflows can reduce.',demo:'workflow',tasks:['One structured intake form instead of repeated data entry','Automatic syncing between spreadsheets, CRM and business tools','Generated documents, status updates and recurring reports'],first:'Find the three places where the same information is entered or checked more than once.'},
+      nl: {title:'Administratie & gegevensoverdracht',description:'Gegevens steeds opnieuw overtypen en controleren is precies het soort werk dat gekoppelde formulieren en workflows kunnen verminderen.',demo:'workflow',tasks:['Eén slim intakeformulier in plaats van gegevens telkens overtypen','Automatische synchronisatie tussen spreadsheets, CRM en bedrijfstools','Automatisch aangemaakte documenten, statusupdates en rapportages'],first:'Zoek de drie plekken waar dezelfde informatie meer dan één keer wordt ingevoerd of gecontroleerd.'}
     },
     customers: {
-      en: ['Customer communication', 'A customer portal or automated message flow can handle routine updates and keep requests in one clear place.','crm'],
-      nl: ['Klantcommunicatie', 'Een klantportaal of geautomatiseerde berichtenstroom kan terugkerende updates afhandelen en aanvragen overzichtelijk bij elkaar houden.','crm']
+      en: {title:'Customer communication',description:'Routine questions and status updates can be handled through a clearer customer journey, without losing the personal touch where it matters.',demo:'crm',tasks:['A central enquiry inbox with clear ownership and status','Automatic answers for routine questions and progress updates','Follow-up tasks and customer history in one lightweight CRM'],first:'Group the ten questions or updates customers ask most often.'},
+      nl: {title:'Klantcommunicatie',description:'Terugkerende vragen en statusupdates kunnen via een duidelijkere klantreis worden afgehandeld, zonder het persoonlijke contact te verliezen waar dat belangrijk is.',demo:'crm',tasks:['Eén centrale aanvraagstroom met duidelijke status en eigenaar','Automatische antwoorden op standaardvragen en voortgangsupdates','Opvolgtaken en klantgeschiedenis in één overzichtelijk CRM'],first:'Verzamel de tien vragen of updates die klanten het vaakst stellen.'}
     },
     inventory: {
-      en: ['Stock & reporting', 'A simple operations dashboard can bring stock levels and key figures together, with alerts for changes that need attention.','inventory'],
-      nl: ['Voorraad & rapportages', 'Een operationeel dashboard kan voorraad en belangrijke cijfers samenbrengen, met meldingen bij wijzigingen die aandacht vragen.','inventory']
+      en: {title:'Stock & reporting',description:'Stock checks and reporting become less reactive when key figures update automatically and exceptions are flagged early.',demo:'inventory',tasks:['A central stock overview with low-stock thresholds','Automatic alerts for changes, shortages and reorder points','Scheduled performance and stock reports'],first:'Identify the stock figures you check most often and where each number comes from.'},
+      nl: {title:'Voorraad & rapportages',description:'Voorraadbeheer en rapportages worden minder reactief wanneer cijfers automatisch worden bijgewerkt en afwijkingen op tijd worden gesignaleerd.',demo:'inventory',tasks:['Eén centraal voorraadoverzicht met minimumvoorraden','Automatische meldingen bij wijzigingen, tekorten en bestelmomenten','Periodieke prestatie- en voorraadrapportages'],first:'Bepaal welke voorraadcijfers je het vaakst controleert en waar die gegevens vandaan komen.'}
     }
   };
+  const methodCopy = nl ? {
+    manual:'Je werkt grotendeels handmatig. Dat biedt vaak de meeste ruimte om herhaalstappen te schrappen, mits uitzonderingen goed worden afgevangen.',
+    sheets:'Je werkt met spreadsheets en e-mail. De grootste kans zit waarschijnlijk in het koppelen van bestaande stappen en het voorkomen van dubbele invoer.',
+    apps:'Je gebruikt losse apps. De winst zit vooral in betrouwbare koppelingen, automatische overdracht en één duidelijk overzicht.'
+  } : {
+    manual:'You handle much of this manually. That can leave substantial room to remove repeat steps, provided exceptions are handled properly.',
+    sheets:'You rely on spreadsheets and email. The biggest opportunity is likely connecting existing steps and eliminating duplicate entry.',
+    apps:'You use separate apps. The opportunity is mainly in reliable integrations, automatic handovers and one clear overview.'
+  };
+  const rates = {
+    quotes:[.50,.72], booking:[.62,.82], admin:[.55,.78], customers:[.50,.74], inventory:[.48,.70]
+  };
+  const methodAdjustment = {manual:.04,sheets:0,apps:-.04};
+  const fmt = n => new Intl.NumberFormat(nl?'nl-NL':'en-GB',{maximumFractionDigits:1}).format(n);
+  const esc = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const roundHalf = n => Math.round(n*2)/2;
   form.addEventListener('change', () => { result.hidden = true; });
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -378,26 +394,57 @@ document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
     const hours = Number(data.get('scannerHours') || 0);
     const method = String(data.get('scannerMethod') || '');
     if (!content[pain] || !hours || !method) return;
-    const recommendation = content[pain][nl ? 'nl' : 'en'];
-    const estimate = Math.max(0.5, Math.round(hours * 0.3 * 2) / 2);
-    const methodCopy = nl
-      ? ({manual:'Omdat je veel handmatig werkt, is een kleine eerste automatisering waarschijnlijk de beste plek om te beginnen.',sheets:'Omdat je met spreadsheets en e-mail werkt, kan het koppelen van je bestaande stappen veel dubbel werk wegnemen.',apps:'Omdat je losse apps gebruikt, ligt een integratie tussen je bestaande systemen voor de hand.'})[method]
-      : ({manual:'Because much of this is handled manually, a small first automation is likely the best place to start.',sheets:'Because you rely on spreadsheets and email, connecting the steps you already use may remove repeated work.',apps:'Because you use separate apps, connecting your existing systems is a sensible place to start.'})[method];
-    const demoUrl = (nl ? '/nl/demos#' : '/demos#') + ({quote:'quote-demo',booking:'booking-demo',workflow:'workflow-demo',crm:'crm-demo',inventory:'inventory-demo'}[recommendation[2]]);
-    const contactUrl = (nl ? '/nl/' : '/') + '?scan=' + encodeURIComponent(pain) + '&hours=' + encodeURIComponent(String(hours)) + '#contact';
+    const recommendation = content[pain][nl?'nl':'en'];
+    const [baseLow,baseHigh] = rates[pain];
+    const adjustment = methodAdjustment[method] || 0;
+    const lowRate = Math.max(.35,Math.min(.82,baseLow+adjustment));
+    const highRate = Math.max(lowRate,Math.min(.90,baseHigh+adjustment));
+    const low = roundHalf(hours*lowRate);
+    const high = Math.min(roundHalf(hours*highRate),roundHalf(hours*.90));
+    const annualLow = Math.round(low*46);
+    const annualHigh = Math.round(high*46);
+    const demoUrl = (nl?'/nl/demos#':'/demos#') + ({quote:'quote-demo',booking:'booking-demo',workflow:'workflow-demo',crm:'crm-demo',inventory:'inventory-demo'}[recommendation.demo]);
+    const contactUrl = (nl?'/nl/':'/') + '?scan='+encodeURIComponent(pain)+'&hours='+encodeURIComponent(String(hours))+'&saving='+encodeURIComponent(low+'-'+high)+'#contact';
+    const title = nl?'JOUW AUTOMATISERINGSRAPPORT':'YOUR AUTOMATION OPPORTUNITY REPORT';
+    const range = fmt(low)+'–'+fmt(high);
+    const weeklyLabel = nl?'uur per week mogelijk terug te winnen':'hours per week potentially recoverable';
+    const annualLabel = nl?'uur per jaar (op basis van 46 werkweken)':'hours per year (based on 46 working weeks)';
+    const tasksTitle = nl?'Waar de winst kan zitten':'Where the opportunity may be';
+    const planTitle = nl?'Eerste stap':'First step';
+    const methodText = methodCopy[method];
+    const caveat = nl
+      ? 'Dit is een ambitieuze verkenningsinschatting, geen belofte of gegarandeerde besparing. De berekening gebruikt een indicatief automatiseringspercentage per proces en werkwijze. De uitkomst hangt af van uitzonderingen, software, datakwaliteit, implementatie en hoeveel werk daadwerkelijk automatiseerbaar is. Bij de keuze 25+ uur rekent de scan met 32 uur als rekenbasis.'
+      : 'This is an ambitious screening estimate, not a promise or guaranteed saving. The calculation applies an indicative automation range to the process and working method selected. Actual results depend on exceptions, software, data quality, implementation and how much work is genuinely automatable. The 25+ hour option uses 32 hours as its calculation baseline.';
+    const plan = nl
+      ? ['Week 1 — Breng het huidige proces en de uitzonderingen in kaart.','Week 2 — Kies één terugkerende stap en bepaal welke gegevens nodig zijn.','Week 3 — Bouw en test een kleine workflow met echte praktijksituaties.','Week 4 — Meet de tijdwinst, verbeter uitzonderingen en breid pas daarna uit.']
+      : ['Week 1 — Map the current process and its exceptions.','Week 2 — Pick one recurring step and define the data it needs.','Week 3 — Build and test a small workflow against real scenarios.','Week 4 — Measure the time saved, refine exceptions and only then expand.'];
+    const reportHtml = `<!doctype html><html lang="${nl?'nl':'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} — ToolForge</title><style>
+      *{box-sizing:border-box}body{margin:0;padding:40px 18px;background:#eef3f8;color:#142235;font:15px/1.65 Arial,sans-serif}.report{max-width:820px;margin:auto;padding:42px;background:#fff;border:1px solid #dce5ef;border-radius:16px;box-shadow:0 12px 40px #172b4412}.brand{font-weight:800;letter-spacing:-1px;color:#10243a;font-size:23px}.brand span{color:#168acb}.kicker{margin-top:42px;color:#168acb;font:700 11px monospace;letter-spacing:1.6px}.report h1{font-size:34px;line-height:1.12;letter-spacing:-1.3px;margin:12px 0}.muted{color:#63758a}.metric{margin:28px 0;padding:25px;border-radius:12px;background:#0d2034;color:#fff}.metric strong{display:block;color:#78dcff;font-size:48px;line-height:1.1}.metric span{color:#c1d5e7}.metric small{display:block;margin-top:12px;color:#9eb4c9}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{padding:20px;border:1px solid #dce5ef;border-radius:10px;margin:16px 0}.panel h2{font-size:17px;margin:0 0 10px}.panel ul,.panel ol{padding-left:20px;margin:8px 0}.panel li{margin:8px 0}.cta{display:inline-block;margin-top:18px;padding:12px 18px;border-radius:7px;background:#087fbe;color:white;text-decoration:none;font-weight:700}.foot{margin-top:30px;padding-top:18px;border-top:1px solid #dce5ef;color:#718096;font-size:12px}.print{position:fixed;right:18px;top:18px;border:0;border-radius:8px;background:#087fbe;color:#fff;padding:12px 16px;font-weight:700;cursor:pointer}@media(max-width:620px){.report{padding:25px 19px}.grid{grid-template-columns:1fr}.report h1{font-size:29px}.metric strong{font-size:39px}}@media print{body{padding:0;background:#fff}.report{border:0;box-shadow:none;padding:15mm;max-width:none}.print{display:none}.panel,.metric{break-inside:avoid}}
+      </style></head><body><button class="print" onclick="window.print()">${nl?'Print / opslaan als PDF':'Print / save as PDF'}</button><main class="report"><div class="brand">Tool<span>Forge</span></div><div class="kicker">${esc(title)}</div><h1>${esc(recommendation.title)}</h1><p class="muted">${esc(recommendation.description)}</p><section class="metric"><strong>${esc(range)}</strong><span>${esc(weeklyLabel)}</span><small>${esc(fmt(annualLow)+'–'+fmt(annualHigh)+' '+annualLabel)}</small></section><div class="grid"><section class="panel"><h2>${esc(tasksTitle)}</h2><ul>${recommendation.tasks.map(t=>'<li>'+esc(t)+'</li>').join('')}</ul></section><section class="panel"><h2>${esc(planTitle)}</h2><p>${esc(recommendation.first)}</p><p>${esc(methodText)}</p></section></div><section class="panel"><h2>${nl?'Een praktisch 30-dagenplan':'A practical 30-day plan'}</h2><ol>${plan.map(t=>'<li>'+esc(t)+'</li>').join('')}</ol></section><p class="muted">${esc(caveat)}</p><a class="cta" href="${esc('https://toolforge.agency'+contactUrl)}">${nl?'Bespreek mijn proces met ToolForge':'Discuss my workflow with ToolForge'}</a><div class="foot">ToolForge · toolforge.agency<br>${nl?'Persoonlijk rapport op basis van jouw antwoorden.':'Personalised report based on your answers.'}</div></main></body></html>`;
     result.innerHTML = '';
-    const kicker = document.createElement('div'); kicker.className='result-kicker'; kicker.textContent=nl?'JOUW EERSTE KANS':'YOUR FIRST OPPORTUNITY';
-    const heading = document.createElement('h3'); heading.textContent=recommendation[0];
-    const desc = document.createElement('p'); desc.textContent=recommendation[1]+' '+methodCopy;
+    const kicker = document.createElement('div'); kicker.className='result-kicker'; kicker.textContent=title;
+    const heading = document.createElement('h3'); heading.textContent=recommendation.title;
+    const desc = document.createElement('p'); desc.textContent=recommendation.description+' '+methodText;
     const metric = document.createElement('div'); metric.className='result-metric';
-    const number = document.createElement('strong'); number.textContent='~'+new Intl.NumberFormat(nl?'nl-NL':'en-GB',{maximumFractionDigits:1}).format(estimate);
-    const unit = document.createElement('span'); unit.textContent=nl?'uur per week om op te onderzoeken':'hours per week worth investigating';
+    const number = document.createElement('strong'); number.textContent=range;
+    const unit = document.createElement('span'); unit.textContent=weeklyLabel;
     metric.append(number,unit);
-    const note = document.createElement('p'); note.textContent=nl?'Dit is een grove verkenningsindicatie op basis van je antwoorden, geen gegarandeerde besparing. De werkelijke winst hangt af van je proces en de gekozen oplossing.':'This is a rough screening estimate based on your answers, not a guaranteed saving. Actual impact depends on your process and the solution selected.';
+    const annual = document.createElement('p'); annual.textContent=fmt(annualLow)+'–'+fmt(annualHigh)+' '+annualLabel+'.';
+    const tasks = document.createElement('div'); tasks.className='result-report-details';
+    const taskHeading = document.createElement('h4'); taskHeading.textContent=tasksTitle;
+    const list = document.createElement('ul'); recommendation.tasks.forEach(t=>{const li=document.createElement('li');li.textContent=t;list.append(li);});
+    const planHeading = document.createElement('h4'); planHeading.textContent=nl?'Jouw eerste stap + 30-dagenplan':'Your first step + 30-day plan';
+    const first = document.createElement('p'); first.textContent=recommendation.first;
+    const planList=document.createElement('ol'); plan.forEach(t=>{const li=document.createElement('li');li.textContent=t;planList.append(li);});
+    const note = document.createElement('p'); note.className='result-caveat'; note.textContent=caveat;
     const actions = document.createElement('div'); actions.className='result-actions';
     const contact = document.createElement('a'); contact.className='button button-primary'; contact.href=contactUrl; contact.textContent=nl?'Bespreek mijn proces ↗':'Discuss my workflow ↗';
     const demo = document.createElement('a'); demo.className='button button-secondary'; demo.href=demoUrl; demo.textContent=nl?'Bekijk passende demo':'Explore a matching demo';
-    actions.append(contact,demo); result.append(kicker,heading,desc,metric,note,actions); result.hidden=false;
+    const download = document.createElement('button'); download.type='button'; download.className='button button-secondary'; download.textContent=nl?'Download mijn rapport':'Download my report';
+    download.addEventListener('click',()=>{const blob=new Blob([reportHtml],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=nl?'toolforge-automatiseringsrapport.html':'toolforge-automation-report.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);});
+    actions.append(contact,demo,download);
+    result.append(kicker,heading,desc,metric,annual,tasks,taskHeading,list,planHeading,first,planList,note,actions);
+    result.hidden=false;
     result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
   });
 })();
