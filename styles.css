@@ -451,3 +451,23 @@
 @media(prefers-reduced-motion:reduce){
  .globe-stage .hero-flight-system{display:none}
 }
+
+/* Circular Mars flight path: upper orbit is occluded by Mars, lower orbit passes in front. */
+.globe-stage .hero-flight-back{z-index:1}
+.globe-stage .globe-canvas{z-index:2}
+.globe-stage .hero-flight-front{z-index:3}
+.globe-stage .hero-flight-system{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hero-orbit-track{fill:none;stroke:#e9a078;stroke-width:1.6;stroke-dasharray:3 8;opacity:.5;filter:drop-shadow(0 0 5px #d66b45)}
+.hero-orbit-ship{filter:drop-shadow(0 0 8px #f08b62)}
+.hero-flight-back .hero-hull{fill:url(#mars-back-hull);stroke:#fff0d9;stroke-width:1}
+.hero-flight-front .hero-hull{fill:url(#mars-front-hull);stroke:#fff0d9;stroke-width:1}
+.hero-flight-back .hero-wing,.hero-flight-front .hero-wing{fill:#9d5842;stroke:#f0b18a;stroke-width:1}
+.hero-flight-back .hero-window,.hero-flight-front .hero-window{fill:#fff0cf;stroke:#fff8e9;stroke-width:.8}
+.hero-flight-back .hero-flame-outer,.hero-flight-front .hero-flame-outer{fill:#ff9a57;filter:drop-shadow(0 0 5px #ff7b42)}
+.hero-flight-back .hero-flame-inner,.hero-flight-front .hero-flame-inner{fill:#fff0b5}
+.hero-orbit-tag rect{fill:#21120fe8;stroke:#c97955;stroke-width:1}
+.hero-orbit-tag text{fill:#ffeadb;font:700 11px 'DM Mono',monospace;letter-spacing:1px}
+.hero-orbit-tag{filter:drop-shadow(0 0 7px #d66b45)}
+.hero-lander{filter:drop-shadow(0 0 10px #ff9a57)}
+@media(max-width:650px){.globe-stage .hero-flight-system{inset:1%;width:98%;height:98%}.hero-orbit-tag text{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.globe-stage .hero-flight-system{display:none}}
