@@ -112,7 +112,7 @@
     const scale=Math.min(width,height)/600;
     const cx=width/2,cy=height/2;
     crafts.forEach(({spec,el,svg},i)=>{
-      if(!reducedMotion.matches) spec._theta=(spec._theta ?? spec.start)+spec.speed*dt;
+      if(!reducedMotion.matches) spec._theta=(spec._theta ?? spec.start)+spec.speed*1.7*dt;
       const theta=spec._theta ?? spec.start;
       const p=point3D(spec,theta,1),q=point3D(spec,theta+(spec.speed>=0?.008:-.008),1);
       const a=project(p),b=project(q);
