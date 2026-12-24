@@ -57,6 +57,11 @@ if (supabaseClient && !location.pathname.startsWith('/admin')) {
   };
   trackEvent('page_view');
   document.addEventListener('click', event => {
+    const banner = event.target.closest('a.giveaway-banner');
+    if (banner) {
+      trackEvent('banner_click');
+      return;
+    }
     const link = event.target.closest('a');
     if (!link) return;
     if (link.matches('a[href^="mailto:"],a[href^="tel:"],[data-analytics="contact"]') || /#contact(?:$|[?])/.test(link.getAttribute('href') || '')) {
