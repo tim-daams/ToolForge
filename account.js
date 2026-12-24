@@ -18,6 +18,12 @@ document.querySelector('.back-link').textContent=t.back;document.getElementById(
 const $=id=>document.getElementById(id),authPanel=$('authPanel'),dashboard=$('accountDashboard'),authNotice=$('authNotice'),requestsNotice=$('requestsNotice');
 const returnTo=(()=>{const next=new URLSearchParams(location.search).get('next');return next&&next.startsWith('/')&&!next.startsWith('//')&&!next.startsWith('/account')?next:null;})();
 function continueAfterAuth(){if(returnTo){location.replace(returnTo);return true;}return false;}
+if(returnTo&&/frontier-lab/.test(returnTo)){
+ $('authTitle').textContent=nl?'Ontgrendel de gratis Mystery Shopper.':'Unlock the free Mystery Shopper.';
+ $('authIntro').textContent=nl?'Log in of maak gratis een account aan. Daarna keer je direct terug naar de websiteanalyse.':'Sign in or create a free account. You’ll return straight to the website analysis afterwards.';
+ $('authFootnote').textContent=nl?'Je blijft ingelogd terwijl je ToolForge gebruikt. Je volledige analyse is gratis beschikbaar met een account.':'You’ll stay signed in while using ToolForge. Your full analysis is free with an account.';
+}
+
 
 let currentUser=null,requests=[],busy=false;
 function notice(el,msg,error=false){el.textContent=msg;el.classList.toggle('error',error);}
