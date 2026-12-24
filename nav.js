@@ -17,7 +17,7 @@
     }
   });
 
-  // Keep the dashboard shortcut in sync with the same Supabase session used by Account.
+  // Reuse the Supabase session already used by the customer portal.
   const SUPABASE_URL = 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
   const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
   if (!window.supabase?.createClient) return;
@@ -25,15 +25,15 @@
   const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   const isDutch = location.pathname === '/nl' || location.pathname.startsWith('/nl/');
   const dashboardUrl = isDutch ? '/account?lang=nl' : '/account';
-  const dashboardLabel = isDutch ? 'Dashboard' : 'Dashboard';
 
   document.querySelectorAll('.nav-links').forEach((nav) => {
     if (nav.querySelector('.nav-dashboard')) return;
     const link = document.createElement('a');
     link.className = 'nav-dashboard nav-pricing';
     link.href = dashboardUrl;
-    link.textContent = dashboardLabel;
+    link.textContent = 'Dashboard';
     link.hidden = true;
+    link.style.display = 'none';
     link.setAttribute('data-dashboard-link', '');
     const anchor = nav.querySelector('.nav-pricing, .nav-cta, .language-switch');
     nav.insertBefore(link, anchor || null);
@@ -42,6 +42,7 @@
   const setSignedIn = (signedIn) => {
     document.querySelectorAll('[data-dashboard-link]').forEach((link) => {
       link.hidden = !signedIn;
+      link.style.display = signedIn ? '' : 'none';
     });
   };
 
