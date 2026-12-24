@@ -47,3 +47,64 @@ if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-moti
  const revealObserver=new IntersectionObserver((entries,observer)=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}});},{threshold:.08,rootMargin:'0px 0px -35px 0px'});
  revealTargets.forEach(el=>revealObserver.observe(el));
 }
+
+
+// Lightweight WebGL globe for the Demo Lab hero. Falls back to the static NASA image.
+(()=>{
+ const stage=document.querySelector('.mc-planet-stage');
+ const canvas=stage?.querySelector('.mc-planet-canvas');
+ if(!stage||!canvas||!window.WebGLRenderingContext)return;
+ const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
+ if(!gl)return;
+ const vertexSource=`
+ attribute vec3 aPosition; attribute vec2 aUv;
+ uniform float uAngle; varying vec2 vUv; varying vec3 vNormal;
+ void main(){
+   float c=cos(uAngle),s=sin(uAngle);
+   vec3 p=vec3(aPosition.x*c+aPosition.z*s,aPosition.y,-aPosition.x*s+aPosition.z*c);
+   vNormal=vec3(aPosition.x*c+aPosition.z*s,aPosition.y,-aPosition.x*s+aPosition.z*c);
+   vUv=aUv;
+   float w=3.0-p.z;
+   gl_Position=vec4(p.x*1.88,p.y*1.88,p.z-3.0,w);
+ }`;
+ const fragmentSource=`
+ precision mediump float; varying vec2 vUv; varying vec3 vNormal; uniform sampler2D uTexture;
+ void main(){
+   vec3 n=normalize(vNormal); vec3 light=normalize(vec3(-0.48,0.24,0.92));
+   float diffuse=max(dot(n,light),0.0);
+   float illumination=0.16+0.96*diffuse;
+   vec3 tex=texture2D(uTexture,vUv).rgb;
+   float limb=smoothstep(-0.18,0.22,n.z);
+   vec3 color=tex*illumination;
+   color*=mix(0.52,1.0,limb);
+   color+=vec3(0.30,0.095,0.045)*pow(1.0-max(n.z,0.0),3.0)*0.20;
+   gl_FragColor=vec4(color,1.0);
+ }`;
+ const shader=(type,source)=>{const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));return sh};
+ let program;
+ try{
+   program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertexSource));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragmentSource));gl.linkProgram(program);
+   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
+ }catch(e){return}
+ const lat=56,lon=72,verts=[],uvs=[],indices=[];
+ for(let y=0;y<=lat;y++){const v=y/lat,theta=v*Math.PI;for(let x=0;x<=lon;x++){const u=x/lon,phi=u*Math.PI*2;verts.push(Math.sin(theta)*Math.cos(phi),Math.cos(theta),Math.sin(theta)*Math.sin(phi));uvs.push(1-u,1-v);}}
+ for(let y=0;y<lat;y++)for(let x=0;x<lon;x++){const a=y*(lon+1)+x,b=a+lon+1;indices.push(a,b,a+1,b,b+1,a+1);}
+ const buffer=(data,target)=>{const b=gl.createBuffer();gl.bindBuffer(target,b);gl.bufferData(target,data,target===gl.ELEMENT_ARRAY_BUFFER?gl.STATIC_DRAW:gl.STATIC_DRAW);return b};
+ gl.useProgram(program);
+ const pos=buffer(new Float32Array(verts),gl.ARRAY_BUFFER);gl.bindBuffer(gl.ARRAY_BUFFER,pos);const pLoc=gl.getAttribLocation(program,'aPosition');gl.enableVertexAttribArray(pLoc);gl.vertexAttribPointer(pLoc,3,gl.FLOAT,false,0,0);
+ const uv=buffer(new Float32Array(uvs),gl.ARRAY_BUFFER);gl.bindBuffer(gl.ARRAY_BUFFER,uv);const uvLoc=gl.getAttribLocation(program,'aUv');gl.enableVertexAttribArray(uvLoc);gl.vertexAttribPointer(uvLoc,2,gl.FLOAT,false,0,0);
+ const ib=buffer(new Uint16Array(indices),gl.ELEMENT_ARRAY_BUFFER);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);
+ const texture=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.uniform1i(gl.getUniformLocation(program,'uTexture'),0);
+ const image=new Image();image.crossOrigin='anonymous';image.src='https://www.solarsystemscope.com/textures/download/2k_mars.jpg';
+ image.onload=()=>{try{gl.bindTexture(gl.TEXTURE_2D,texture);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,image);gl.generateMipmap(gl.TEXTURE_2D);stage.classList.add('mc-webgl-ready');start()}catch(e){}};
+ let raf=0,last=0,angle=0,visible=true;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const angleLoc=gl.getUniformLocation(program,'uAngle');
+ function resize(){const size=Math.max(1,Math.round(canvas.clientWidth*Math.min(window.devicePixelRatio||1,1.5)));if(canvas.width!==size||canvas.height!==size){canvas.width=size;canvas.height=size;}gl.viewport(0,0,canvas.width,canvas.height);}
+ function draw(now){if(!visible)return;resize();if(last)angle+=(now-last)*0.000075;last=now;gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);gl.useProgram(program);gl.uniform1f(angleLoc,angle);gl.drawElements(gl.TRIANGLES,indices.length,gl.UNSIGNED_SHORT,0);if(!reduced)raf=requestAnimationFrame(draw);}
+ function start(){if(raf)cancelAnimationFrame(raf);last=0;draw(performance.now());}
+ if('IntersectionObserver'in window){new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible&&stage.classList.contains('mc-webgl-ready'))start();else if(raf){cancelAnimationFrame(raf);raf=0;}},{threshold:0.05}).observe(stage);}else start();
+ window.addEventListener('resize',()=>{if(visible&&stage.classList.contains('mc-webgl-ready'))resize()},{passive:true});
+})();
