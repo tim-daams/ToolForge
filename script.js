@@ -337,7 +337,7 @@ document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
       ? 'Ik heb de ToolForge-werkprocesscan gedaan. Ik wil graag onderzoeken hoe '+label+' slimmer kan. Mijn indicatie is '+(hours||'?')+' uur per week. '
       : 'I completed the ToolForge Workflow Scanner. I would like to explore how '+label+' could work smarter. My estimate is '+(hours||'?')+' hours per week. ';
     if(project) project.value = nl
-      ? (projectName === 'Custom web application' ? 'Webapplicatie op maat' : 'AI & automatisering')
+      ? (projectName === 'Custom web application' ? 'Webapplicatie op maat' : 'AI & bedrijfsautomatisering')
       : projectName;
   }
 })();
@@ -399,6 +399,5 @@ document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
     const demo = document.createElement('a'); demo.className='button button-secondary'; demo.href=demoUrl; demo.textContent=nl?'Bekijk passende demo':'Explore a matching demo';
     actions.append(contact,demo); result.append(kicker,heading,desc,metric,note,actions); result.hidden=false;
     result.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
-    if (typeof trackVercelEvent === 'function') trackVercelEvent('Workflow Scanner Completed',{pain_point:pain,weekly_hours_band:hours,working_method:method});
   });
 })();
