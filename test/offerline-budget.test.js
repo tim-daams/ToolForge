@@ -57,6 +57,7 @@ test('this branch does not change the existing site, Cloudflare Workers AI route
     || path.startsWith('api/offerline/')
     || path.startsWith('offerline/')
     || path === 'supabase/offerline.sql'
+    || path === 'supabase/offerline-profile-migration.sql'
     || path.startsWith('test/offerline-');
   for (const path of changed) {
     assert.equal(forbidden(path), false, path);
