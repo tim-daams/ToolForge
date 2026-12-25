@@ -30,12 +30,12 @@ test('Offerline SQL does not touch the studio leads table and locks anon out', (
   assert.match(server, /chooseDraft\(''/);
 });
 
-test('API source uses compare-and-set, the service role, and never Gemini or Frontier', () => {
+test('API source uses compare-and-set, the service role, and keeps Gemini calls server-side', () => {
   assert.match(server, /decisionFilter\(/);
   assert.match(server, /SUPABASE_SERVICE_ROLE_KEY/);
-  assert.match(server, /XAI_API_KEY/);
-  assert.match(server, /XAI_MODEL/);
-  assert.equal(/GEMINI|frontier-ai|frontier-audit|generativelanguage/i.test(server), false);
+  assert.match(server, /OFFERLINE_GEMINI_API_KEY/);
+  assert.match(server, /OFFERLINE_GEMINI_MODEL/);
+  assert.match(server, /generativelanguage\.googleapis\.com/);
   const apiFiles = [];
   const walk = dir => {
     for (const name of readdirSync(dir, { withFileTypes: true })) {
