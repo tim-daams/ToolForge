@@ -2,7 +2,7 @@
 
 Nothing in this branch is live. Do not merge it, and do not deploy it, until these steps are done on purpose. Running the SQL and saving the environment variables are manual. This repository does not do either one.
 
-Offerline does not call `api/frontier-ai.js` or `api/frontier-audit.js`. Those stay on Gemini.
+Offerline does not call `api/frontier-ai.js` or `api/frontier-audit.js`. Those existing site routes are untouched. Offerline uses Cloudflare Workers AI server-side.
 
 ## 1. Database, once, in the existing Supabase project
 
@@ -40,7 +40,7 @@ Add these. Do not commit the values, and do not replace variables that are alrea
 
 The enquiry route sets `maxDuration` to 60 seconds. On Vercel Pro, Fluid compute defaults to 300 seconds and allows up to 800 seconds (1,800 seconds is a separate beta). The explicit 60 second limit is below that Pro maximum. It is not a Hobby cap. Docs checked 16 December 2026: [function duration](https://vercel.com/docs/functions/configuring-functions/duration) and [limits](https://vercel.com/docs/functions/limitations).
 
-The code's own worst case for one paste is 48 seconds: 4 seconds for the auth check, nine 4 second database calls, and one 8 second Gemini call. The route allows 60 seconds, so those timeouts finish before Vercel kills the invocation. A local test with mocked calls measures a normal paste in well under 5 seconds, and a hung model call aborting at 8 seconds. That measurement does not call the production Supabase project or Gemini. There is no second model call and no paid-model fallback.
+The code's own worst case for one paste is 48 seconds: 4 seconds for the auth check, nine 4 second database calls, and one 8 second Cloudflare Workers AI call. The route allows 60 seconds, so those timeouts finish before Vercel kills the invocation. A local test with mocked calls measures a normal paste in well under 5 seconds, and a hung model call aborting at 8 seconds. That measurement does not call the production Supabase project or Cloudflare Workers AI. There is no second model call and no paid-model fallback.
 
 The copyable link puts the offer token in the URL fragment (`#t=`), not the query string and not the API path. The browser does not send a fragment to Vercel, so the document request is `/offerline/o`. The page then posts the token in a JSON body to `/api/offerline/public/view` and `/api/offerline/public/accept`. Access logs that record only the URL do not receive the token. A log drain that stores request bodies would. The server does not write the token to a log line. Only a hash of the token is stored. Acceptance is still the single SQL update.
 
@@ -48,15 +48,15 @@ Saving a rate card is one database function. A failure rolls the whole card back
 
 Do not add Google Calendar, email, n8n or payment keys for this version. Those paths are not built.
 
-Customer data sent to Gemini, what is stored, retention, and deletion are written in [OFFERLINE_PRIVACY.md](OFFERLINE_PRIVACY.md).
+Customer data sent to Cloudflare Workers AI, what is stored, retention, and deletion are written in [OFFERLINE_PRIVACY.md](OFFERLINE_PRIVACY.md).
 
 ## Tests in GitHub
 
-`.github/workflows/offerline.yml` runs `npm test` on every pull request and on pushes to `feature/offerline-mvp`. That job uses the local Postgres build in the tests. It has no Supabase or Google Gemini secrets.
+`.github/workflows/offerline.yml` runs `npm test` on every pull request and on pushes to `feature/offerline-mvp`. That job uses the local Postgres build in the tests. It has no Supabase or Cloudflare or Supabase secrets.
 
 A second job runs only when the repository variable `OFFERLINE_RUN_SUPABASE_TESTS` is `true`. It refuses the production host `hhlgruvqbxzdtktlhhrt` and does not connect or run SQL. To use a separate test project later: create a new Supabase project, run `supabase/offerline.sql` there yourself, store its URL in the secret `OFFERLINE_TEST_SUPABASE_URL`, and set the variable. Do not put the production URL in that secret. Do not use real customer messages.
 
-Google's Gemini free tier has usage limits that Google can change. If the quota is reached, Offerline stops and shows an error; it never switches to a paid model. Important for the Netherlands/EEA: Google's terms say you may use only Paid Services when making API Clients available to users in the EEA, Switzerland or UK. That means this free-tier integration is for isolated development tests only and must not be used to serve Offerline to EEA customers. Google's data-use terms apply the Paid Services protections to EEA accounts even on unpaid quota, but that does not remove the separate Paid-Services-only restriction.\n\n## 3. What you can try after both steps
+Cloudflare Workers AI Free includes 10,000 Neurons per day. The daily allowance resets at 00:00 UTC; once the Free allowance or model capacity is exhausted, requests fail. The code does not retry through another provider, upgrade the account, or invoke a paid fallback. Cloudflare may change pricing, limits, and model availability; verify the current dashboard before launch. The default model is listed by Cloudflare as supporting JSON Mode and Zero Data Retention. This does not by itself establish that the full Offerline data flow meets the AVG/GDPR: review Cloudflare's current terms, DPA, international-transfer mechanism, region/processing details, and retention settings before sending real customer enquiries. Use synthetic data for Preview tests.\n\n## 3. What you can try after both steps
 
 1. Open `/offerline` and sign in with a Supabase Auth user.
 2. Create the business.
@@ -70,4 +70,4 @@ The public page and the owner page both say that no email is sent and no time is
 
 ## 4. What the automated tests do not prove
 
-They use a local Postgres build and the handler code. They do not call your Supabase project, xAI, Vercel or Google. A real enquiry has not been priced.
+They use a local Postgres build and the handler code. They do not call your Supabase project, xAI, Vercel or Cloudflare. A real enquiry has not been priced.
