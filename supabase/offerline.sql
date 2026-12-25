@@ -283,16 +283,16 @@ as $$
 declare
   row public.offers%rowtype;
 begin
-  update public.offers
+  update public.offers as o
      set status = 'accepted', accepted_at = now()
-   where token_hash = p_token_hash
-     and status = 'approved'
-     and expires_at > now()
+   where o.token_hash = p_token_hash
+     and o.status = 'approved'
+     and o.expires_at > now()
      and exists (
        select 1
        from jsonb_array_elements(
          case
-           when jsonb_typeof(snapshot->'lines') = 'array' then snapshot->'lines'
+           when jsonb_typeof(o.snapshot->'lines') = 'array' then o.snapshot->'lines'
            else '[]'::jsonb
          end
        ) as line
