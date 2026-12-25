@@ -202,10 +202,10 @@ async function extractEnquiry(raw, card) {
       const service = matches[0];
       let quantity = 1;
       if (service.unit === 'hour') {
-        const amount = normalized.match(/\b(\d{1,3})\s*(?:hours?|hrs?|uur|uren)\\b/);
+        const amount = normalized.match(/\b(\d{1,3})\s*(?:hours?|hrs?|uur|uren)\b/);
         if (amount) quantity = Number(amount[1]);
       } else if (service.unit === 'item') {
-        const amount = normalized.match(/\b(\d{1,3})\s*(?:items?|pieces?|stuks?)\\b/);
+        const amount = normalized.match(/\b(\d{1,3})\s*(?:items?|pieces?|stuks?)\b/);
         if (amount) quantity = Number(amount[1]);
       }
       payload.requested_services = [{ code: service.code, label: service.name, quantity: Math.max(1, Math.min(1000, quantity)) }];
