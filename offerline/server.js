@@ -5,8 +5,17 @@ import {
   publicView, isUuid, effectiveStatus
 } from './engine.js';
 
-const SUPABASE_URL = process.env.SUPABASE_URL || 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
+const SUPABASE_URL = String(process.env.SUPABASE_URL || '').trim();
+const SUPABASE_PUBLISHABLE_KEY = String(process.env.SUPABASE_PUBLISHABLE_KEY || '').trim();
+
+function hasSupabaseUrl() {
+  try {
+    const parsed = new URL(SUPABASE_URL);
+    return parsed.protocol === 'https:' && parsed.hostname.endsWith('.supabase.co');
+  } catch {
+    return false;
+  }
+}
 export const AUTH_TIMEOUT_MS = 4000;
 export const DATA_TIMEOUT_MS = 4000;
 export const CLOUDFLARE_TIMEOUT_MS = 8000;
@@ -41,6 +50,7 @@ export async function readJson(req, limit = 16000) {
 }
 
 async function sb(path, { method = 'GET', body, prefer } = {}) {
+  if (!hasSupabaseUrl()) throw fail(503, 'Offerline database is not configured. Set SUPABASE_URL to the intended Supabase project in Vercel.');
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!key) throw fail(503, 'Offerline database is not configured. Set SUPABASE_SERVICE_ROLE_KEY in the existing Vercel project.');
   const response = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
@@ -66,6 +76,7 @@ async function sb(path, { method = 'GET', body, prefer } = {}) {
 }
 
 export async function getUser(req) {
+  if (!hasSupabaseUrl() || !SUPABASE_PUBLISHABLE_KEY) throw fail(503, 'Offerline authentication is not configured. Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in Vercel.');
   const token = String(req.headers.authorization || req.headers.Authorization || '').replace(/^Bearer\s+/i, '').trim();
   if (!token) return null;
   const response = await fetch(SUPABASE_URL + '/auth/v1/user', {
