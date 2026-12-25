@@ -191,12 +191,12 @@ async function extractEnquiry(raw, card) {
   // from the saved rate card in priceEnquiry().
   if (Array.isArray(payload?.requested_services) && payload.requested_services.length === 0) {
     const normalized = String(raw).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const words = normalized.split(/\\s+/);
     const matches = card.services.filter(service => {
       if (!service.active) return false;
       const name = String(service.name || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
       const code = String(service.code || '').toLowerCase();
-      return (name && normalized.includes(name)) || (code && new RegExp('(^| )' + code.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\  try { return JSON.parse(text); } catch { throw fail(502, 'Cloudflare Workers AI returned extraction that was not JSON.'); }
-}') + '( |$)').test(normalized));
+      return (name && normalized.includes(name)) || (code && words.includes(code));
     });
     if (matches.length === 1) {
       const service = matches[0];
