@@ -16,7 +16,7 @@ The request does not include the offer token, the token pepper, other enquiries,
 
 Customer wording in the offer is not requested from the model. `chooseDraft` is called with an empty model draft, so the text is the deterministic template built from the priced lines. Prices come only from `priceEnquiry`.
 
-## Free-tier data handling\n\nGoogle's Gemini API free tier may use prompts and responses to improve Google products, and human reviewers may process them. The pasted enquiry can contain names, phone numbers, email addresses, addresses, vehicle details, and other personal data. Do not use real customer enquiries until the business has reviewed Google's current terms, provided the required customer notice, and decided that this data handling is acceptable. A free API key does not make customer data confidential.\n\n## What is stored in Supabase
+## Free-tier data handling\n\nGoogle's terms distinguish Unpaid Services and Paid Services. For users in the EEA, Switzerland or UK, Google applies the Paid Services data-use protections even when unpaid quota is used: prompts and responses are not used to improve Google's products, and are processed under the applicable data-processing terms. However, the same terms separately require Paid Services when making an API Client available to users in the EEA, Switzerland or UK. Therefore this free-tier integration must remain an isolated development test and must not be used to serve Offerline to EEA customers. The pasted enquiry can contain names, phone numbers, email addresses, addresses, vehicle details, and other personal data. Do not use real customer enquiries in this Preview test.\n\n## What is stored in Supabase
 
 In the existing Supabase project, after `supabase/offerline.sql` has been applied:
 
