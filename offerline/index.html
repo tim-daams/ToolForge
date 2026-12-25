@@ -48,6 +48,22 @@
   </section>
 
   <section class="panel" id="cardPanel" hidden>
+    <h2>Business profile</h2>
+    <p class="muted">These details appear on every customer offer.</p>
+    <div class="profile-grid">
+      <label>Trading name<input id="profileName" maxlength="120"></label>
+      <label>Legal name<input id="legalName" maxlength="120"></label>
+      <label>Business email<input id="businessEmail" type="email" maxlength="180"></label>
+      <label>Phone<input id="businessPhone" maxlength="60"></label>
+      <label>Street and number<input id="businessAddress" maxlength="180"></label>
+      <label>Postal code<input id="businessPostal" maxlength="120"></label>
+      <label>City<input id="businessCity" maxlength="120"></label>
+      <label>Country<input id="businessCountry" maxlength="120" value="Netherlands"></label>
+      <label>Website<input id="businessWebsite" maxlength="180" placeholder="https://"></label>
+      <label>VAT number<input id="vatNumber" maxlength="120"></label>
+    </div>
+    <div class="actions"><button id="saveProfile" type="button">Save business profile</button></div>
+    <hr>
     <h2>Rate card</h2>
     <p class="muted" id="businessLabel"></p>
     <label for="minimum">Minimum job, in euros</label><input id="minimum" inputmode="decimal" value="0.00">
@@ -59,6 +75,14 @@
   </section>
 
   <section class="panel" id="pastePanel" hidden>
+    <h2>Customer details</h2>
+    <p class="muted">Optional details for this specific offer.</p>
+    <div class="profile-grid">
+      <label>Customer name<input id="customerName" maxlength="120"></label>
+      <label>Customer email<input id="customerEmail" type="email" maxlength="180"></label>
+      <label>Customer phone<input id="customerPhone" maxlength="60"></label>
+      <label>Customer address<input id="customerAddress" maxlength="240"></label>
+    </div>
     <h2>Paste an enquiry</h2>
     <label for="enquiry">Customer message</label>
     <textarea id="enquiry" maxlength="8000" placeholder="The customer message, unchanged."></textarea>
