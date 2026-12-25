@@ -25,7 +25,16 @@
   <form id="authForm">
     <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
     <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" required>
-    <div class="actions"><button type="submit">Sign in</button><button class="quiet" id="signUp" type="button">Create account</button></div>
+    <div class="actions"><button type="submit">Sign in</button><button class="quiet" id="signUp" type="button">Create account</button><button class="quiet" id="forgotPassword" type="button">Forgot password?</button></div>
+  </form>
+</section>
+<section class="panel" id="resetPanel" hidden>
+  <h2>Reset password</h2>
+  <p class="muted">Choose a new password for your Offerline account.</p>
+  <form id="resetForm">
+    <label for="newPassword">New password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+    <label for="confirmPassword">Confirm new password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
+    <div class="actions"><button type="submit">Save new password</button></div>
   </form>
 </section>
 
