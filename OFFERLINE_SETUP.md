@@ -32,7 +32,8 @@ Add these. Do not commit the values, and do not replace variables that are alrea
 |---|---|---|
 | `SUPABASE_SERVICE_ROLE_KEY` | Yes | Server-side database access. Never put it in a page. |
 | `CLOUDFLARE_ACCOUNT_ID` | Yes, before a paste can be priced | Cloudflare account ID. Preview only. |
-| `CLOUDFLARE_API_TOKEN` | Yes, before a paste can be priced | Secret token with Workers AI permissions. Preview only; never expose it to browser code. |\n| `OFFERLINE_CLOUDFLARE_MODEL` | No | Defaults to `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, which supports JSON Mode. Do not select a model that requires paid billing. |
+| `CLOUDFLARE_API_TOKEN` | Yes, before a paste can be priced | Secret token with Workers AI permissions. Preview only; never expose it to browser code. |
+| `OFFERLINE_CLOUDFLARE_MODEL` | No | Defaults to `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, which supports JSON Mode. Do not select a model that requires paid billing. |
 | `OFFER_TOKEN_PEPPER` | Yes, before approval can mint a link | Long random string mixed into the offer-token hash. |
 | `SUPABASE_URL` | No | Defaults to the project URL already used by the site. |
 | `SUPABASE_PUBLISHABLE_KEY` | No | Defaults to the publishable key already in the site. |
@@ -52,7 +53,7 @@ Customer data sent to Cloudflare Workers AI, what is stored, retention, and dele
 
 ## Tests in GitHub
 
-`.github/workflows/offerline.yml` runs `npm test` on every pull request and on pushes to `feature/offerline-mvp`. That job uses the local Postgres build in the tests. It has no Supabase or Cloudflare or Supabase secrets.
+`.github/workflows/offerline.yml` runs `npm test` on every pull request and on pushes to `feature/offerline-mvp`. That job uses the local Postgres build in the tests. It has no Supabase or Cloudflare secrets.
 
 A second job runs only when the repository variable `OFFERLINE_RUN_SUPABASE_TESTS` is `true`. It refuses the production host `hhlgruvqbxzdtktlhhrt` and does not connect or run SQL. To use a separate test project later: create a new Supabase project, run `supabase/offerline.sql` there yourself, store its URL in the secret `OFFERLINE_TEST_SUPABASE_URL`, and set the variable. Do not put the production URL in that secret. Do not use real customer messages.
 
@@ -70,4 +71,4 @@ The public page and the owner page both say that no email is sent and no time is
 
 ## 4. What the automated tests do not prove
 
-They use a local Postgres build and the handler code. They do not call your Supabase project, xAI, Vercel or Cloudflare. A real enquiry has not been priced.
+They use a local Postgres build and the handler code. They do not call your Supabase project, Cloudflare or Vercel. A real enquiry has not been priced.
