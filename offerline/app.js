@@ -107,11 +107,35 @@ async function refresh() {
 }
 $('authForm').addEventListener('submit', async event => {
   event.preventDefault();
-  if (!client) return notice('Account library failed to load.', true);
+  const submit = $('authForm').querySelector('button[type="submit"]');
+  if (!client) {
+    notice('Offerline is still connecting to authentication. Please wait a moment and try again. If this message stays, reload the page.', true);
+    return;
+  }
+  if (submit) { submit.disabled = true; submit.dataset.originalText ||= submit.textContent; submit.textContent = 'Signing in…'; }
   notice('Signing in…');
-  const { error } = await client.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
-  if (error) return notice(error.message, true);
-  try { await refresh(); notice(''); } catch (err) { if (/No Offerline business/.test(err.message)) showApp(null); else notice(err.message, true); }
+  try {
+    const { error } = await client.auth.signInWithPassword({
+      email: $('email').value.trim(),
+      password: $('password').value
+    });
+    if (error) {
+      notice(error.message || 'Sign-in failed. Check your email and password.', true);
+      return;
+    }
+    notice('Signed in. Loading your Offerline account…');
+    try {
+      await refresh();
+      notice('');
+    } catch (err) {
+      if (/No Offerline business/.test(err.message)) showApp(null);
+      else notice('You are signed in, but Offerline could not load your business: ' + err.message, true);
+    }
+  } catch (err) {
+    notice('Sign-in could not be completed: ' + (err?.message || 'Unknown connection error. Please try again.'), true);
+  } finally {
+    if (submit) { submit.disabled = false; submit.textContent = submit.dataset.originalText || 'Sign in'; }
+  }
 });
 $('signUp').addEventListener('click', async () => {
   if (!client) return notice('Account library failed to load.', true);
@@ -257,7 +281,8 @@ async function initializeSupabase() {
       else notice(error.message, true);
     }
   } catch (error) {
-    notice('Could not connect to Offerline authentication: ' + error.message, true);
+    $('authForm').querySelectorAll('input, button').forEach(control => { control.disabled = false; });
+    notice('Offerline could not connect to authentication: ' + (error?.message || 'Unknown configuration error. Reload the page and try again.'), true);
   }
 }
 initializeSupabase();
