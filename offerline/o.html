@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Offer</title>
+<link rel="icon" type="image/svg+xml" href="/assets/toolforge-mark.svg">
+<link rel="stylesheet" href="/offerline/offerline.css">
+</head>
+<body>
+<main class="public-main">
+<header class="public-header">
+  <a class="brand" href="/"><img src="/assets/toolforge-mark.svg" alt="" width="34" height="34">Tool<span>Forge</span></a>
+  <span class="eyebrow">Offerline · Proposal</span>
+</header>
+<section class="offer-heading">
+  <p class="eyebrow" id="offerLabel">PRICE PROPOSAL</p>
+  <h1 id="title">Your offer</h1>
+  <p class="muted" id="subtitle">A clear breakdown of the requested work.</p>
+</section>
+<p class="notice" id="notice" role="status"></p>
+<section class="panel offer-paper" id="offer" hidden>
+  <div class="offer-parties">
+    <section id="businessBlock" class="party">
+      <h2>From</h2><div id="businessDetails"></div>
+    </section>
+    <section id="customerBlock" class="party" hidden>
+      <h2>Prepared for</h2><div id="customerDetails"></div>
+    </section>
+  </div>
+  <div class="offer-table">
+    <div class="offer-table-head"><span>Description</span><span>Amount</span></div>
+    <div id="lines"></div>
+  </div>
+  <div class="offer-total"><span id="totalLabel">Total</span><strong id="total"></strong></div>
+  <div class="offer-note"><p id="text"></p></div>
+  <p class="muted offer-disclaimer" id="reserve"></p>
+  <div class="actions offer-actions"><button id="accept" type="button" hidden>Accept the priced lines</button></div>
+  <p class="offer-footer">Prepared with Offerline · ToolForge</p>
+</section>
+</main>
+<script src="/offerline/public.js"></script>
+</body>
+</html>
