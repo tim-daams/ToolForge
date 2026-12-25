@@ -127,7 +127,7 @@ test('accept is single-use, a repeat is reported, and an expired offer is not ac
   await db.exec('reset role');
   await db.query(`
     insert into public.offers (business_id, enquiry_id, status, version, total_cents, snapshot, token_hash, expires_at)
-    select $1, id, 'approved', 2, 1000, '{"lines":[]}'::jsonb, 'hash-live', now() + interval '1 day'
+    select $1, id, 'approved', 2, 1000, '{"lines":[{"kind":"priced"}]}'::jsonb, 'hash-live', now() + interval '1 day'
     from public.enquiries where business_id = $1 limit 1
   `, [businessA]);
   await db.query(`
@@ -158,6 +158,20 @@ test('accept is single-use, a repeat is reported, and an expired offer is not ac
   assert.equal(still.rows[0].status, 'approved');
   const closed = await db.query("select * from public.offerline_accept('hash-closed')");
   assert.equal(closed.rows[0].result, 'not_open');
+
+  await db.query(`
+    insert into public.enquiries (business_id, raw_text, idempotency_key, status)
+    values ($1, 'empty offer', 'key-empty', 'extracted')
+  `, [businessA]);
+  await db.query(`
+    insert into public.offers (business_id, enquiry_id, status, version, total_cents, snapshot, token_hash, expires_at)
+    select $1, id, 'approved', 2, 0, '{"lines":[]}'::jsonb, 'hash-empty', now() + interval '1 day'
+    from public.enquiries where idempotency_key = 'key-empty'
+  `, [businessA]);
+  const empty = await db.query("select * from public.offerline_accept('hash-empty')");
+  assert.equal(empty.rows[0].result, 'not_open');
+  const emptyStatus = await db.query("select status from public.offers where token_hash = 'hash-empty'");
+  assert.equal(emptyStatus.rows[0].status, 'approved');
   const closedStatus = await db.query("select status from public.offers where token_hash = 'hash-closed'");
   assert.equal(closedStatus.rows[0].status, 'pending_approval');
   await db.close();
