@@ -372,8 +372,20 @@ document.querySelectorAll('[data-tech-explorer]').forEach(explorer => {
 (() => {
   const form = document.getElementById('workflowScanner');
   const result = document.getElementById('scannerResult');
+  const toggle = document.querySelector('.scanner-toggle');
   if (!form || !result) return;
   const nl = document.documentElement.lang === 'nl';
+  if (toggle) {
+    toggle.addEventListener('click', () => {
+      const opening = form.hidden;
+      form.hidden = !opening;
+      toggle.setAttribute('aria-expanded', String(opening));
+      toggle.innerHTML = opening
+        ? (nl ? 'Verberg de werkprocesscan <span aria-hidden="true">−</span>' : 'Hide the workflow scan <span aria-hidden="true">−</span>')
+        : (nl ? 'Start de gratis werkprocesscan <span aria-hidden="true">＋</span>' : 'Start the free workflow scan <span aria-hidden="true">＋</span>');
+      if (opening) form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
+  }
   const content = {
     quotes: {
       en: {title:'Quote flow & follow-up',description:'Your quoting process is a strong candidate for automation: capture the right details once, calculate consistently and keep every lead moving.',demo:'quote',tasks:['Guided quote intake with required job details and photos','Automatic pricing rules and ready-to-send estimates','Follow-up reminders when a quote has not received a reply'],first:'Map every step from the first customer message to an accepted quote.'},
