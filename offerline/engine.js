@@ -35,6 +35,7 @@ export function normalizeCard(input) {
     const name = String(row.name || '').trim();
     const unit = row.unit;
     if (!SERVICE_CODE.test(code) || !name || name.length > 160) return { error: 'A service code or name is invalid.' };
+    if (code === 'unknown') return { error: 'The service code unknown is reserved.' };
     if (!['job', 'hour', 'item'].includes(unit)) return { error: 'A service unit is invalid.' };
     if (!Number.isInteger(row.price_cents) || row.price_cents < 0 || row.price_cents > 100000000) return { error: 'A service price must be whole cents.' };
     const max = row.max_qty == null ? (unit === 'job' ? 1 : 99) : row.max_qty;
@@ -108,7 +109,7 @@ export function priceEnquiry(card, extraction) {
   if (!wanted.length) blockers.push('nothing_requested');
 
   for (const item of wanted) {
-    const service = card.services.find(row => row.active && row.code === item.code);
+    const service = item.code === 'unknown' ? null : card.services.find(row => row.active && row.code === item.code);
     if (!service) {
       lines.push({ kind: 'unpriced', label: item.label, reason: 'no_rate' });
       blockers.push('no_rate:' + item.label);
@@ -126,7 +127,9 @@ export function priceEnquiry(card, extraction) {
     });
   }
 
-  const matches = (mod, line) => line.kind === 'priced' && (mod.applies_to === '*' || mod.applies_to === line.code);
+  const matches = (mod, line) => line.kind === 'priced'
+    && card.services.some(service => service.code === line.code)
+    && (mod.applies_to === '*' || mod.applies_to === line.code);
   for (const mod of card.modifiers.filter(row => row.active && row.kind === 'fixed')) {
     if (!lines.some(line => matches(mod, line))) continue;
     lines.push({ kind: 'priced', code: mod.code, label: mod.name, quantity: 1, unit_cents: mod.amount, amount_cents: mod.amount, rule_id: mod.id || mod.code });
@@ -195,6 +198,7 @@ export function resolveExisting(enquiry, offer) {
   if (!enquiry) return { action: 'create' };
   if (offer) return { action: 'reuse', offer };
   if (enquiry.status === 'extraction_failed') return { action: 'reuse_failure', enquiry };
+  if (enquiry.status === 'extracting') return { action: 'in_progress', enquiry };
   return { action: 'resume', enquiry };
 }
 

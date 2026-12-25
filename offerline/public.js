@@ -1,7 +1,7 @@
 const params = new URLSearchParams(location.search);
 const token = params.get('t') || '';
 const $ = id => document.getElementById(id);
-const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[ch]));
+const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 function paint(offer) {
   const nl = offer.language === 'nl';
   document.documentElement.lang = nl ? 'nl' : 'en';

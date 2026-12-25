@@ -1,12 +1,13 @@
 import { createHash, randomBytes } from 'node:crypto';
 import {
   normalizeCard, validateExtraction, priceEnquiry, chooseDraft, resolveExisting,
-  withinRateLimit, planDecision, planAccept, decisionFilter, requireSameBusiness,
+  withinRateLimit, planDecision, decisionFilter, requireSameBusiness,
   publicView, isUuid, effectiveStatus
 } from './engine.js';
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
+export const XAI_TIMEOUT_MS = 6000;
 const APP_URL = process.env.APP_URL || 'https://toolforge.agency';
 
 export function json(res, status, body) {
@@ -153,7 +154,7 @@ async function grok(messages, schema, name) {
       messages,
       response_format: schema ? { type: 'json_schema', json_schema: { name, strict: true, schema } } : undefined
     }),
-    signal: AbortSignal.timeout(15000)
+    signal: AbortSignal.timeout(XAI_TIMEOUT_MS)
   });
   if (!response.ok) throw fail(502, response.status === 429 ? 'xAI is rate limiting. Try again shortly.' : 'xAI did not return a usable extraction.');
   const data = await response.json();
@@ -167,17 +168,6 @@ async function extractEnquiry(raw, card) {
     { role: 'user', content: raw }
   ], EXTRACTION_SCHEMA, 'enquiry_extraction');
   try { return JSON.parse(text); } catch { throw fail(502, 'xAI returned extraction that was not JSON.'); }
-}
-
-async function draftEnquiry(businessName, extraction, priced) {
-  try {
-    return await grok([
-      { role: 'system', content: 'Write a short customer offer in ' + (extraction.language === 'nl' ? 'Dutch' : 'English') + '. Use only the amounts in the payload. Do not add a service, a date, a weekday, or a time. Do not say an email was sent or a slot was booked.' },
-      { role: 'user', content: JSON.stringify({ business: businessName, lines: priced.lines, total_cents: priced.total_cents }) }
-    ], null, null);
-  } catch {
-    return '';
-  }
 }
 
 function offerBody(offer, enquiry) {
@@ -281,43 +271,55 @@ export async function handlePaste(req, res) {
   if (existing.action === 'reuse') return json(res, 200, { reused: true, ...offerBody(found.offer, found.enquiry) });
   if (existing.action === 'reuse_failure') return json(res, 502, { error: 'This enquiry already failed extraction. Paste it again with a new Idempotency-Key.', enquiry_id: found.enquiry.id });
 
-  const recent = await sb('enquiries?business_id=eq.' + ctx.business.id + '&created_at=gte.' + new Date(Date.now() - 3600000).toISOString() + '&select=created_at');
-  if (!withinRateLimit(recent.map(row => Date.parse(row.created_at)), Date.now())) return json(res, 429, { error: 'Hourly paste limit reached (30).' });
-
-  let enquiry = found.enquiry;
-  if (!enquiry) {
-    try {
-      const inserted = await sb('enquiries', { method: 'POST', body: { business_id: ctx.business.id, raw_text: raw, idempotency_key: key, status: 'received' } });
-      enquiry = inserted[0];
-    } catch (error) {
-      if (error.code !== '23505') throw error;
-      const raced = await findKeyed(ctx.business.id, key);
-      if (raced.offer) return json(res, 200, { reused: true, ...offerBody(raced.offer, raced.enquiry) });
-      enquiry = raced.enquiry;
-    }
+  if (!found.enquiry) {
+    const recent = await sb('enquiries?business_id=eq.' + ctx.business.id + '&created_at=gte.' + new Date(Date.now() - 3600000).toISOString() + '&select=created_at');
+    if (!withinRateLimit(recent.map(row => Date.parse(row.created_at)), Date.now())) return json(res, 429, { error: 'Hourly paste limit reached (30).' });
   }
 
+  const claimRows = await sb('rpc/offerline_claim_enquiry', { method: 'POST', body: { p_business: ctx.business.id, p_key: key, p_raw: raw } });
+  const claim = Array.isArray(claimRows) ? claimRows[0] : claimRows;
+  if (!claim?.enquiry_id) return json(res, 502, { error: 'The enquiry could not be claimed.' });
+  if (!claim.claimed) {
+    const raced = await findKeyed(ctx.business.id, key);
+    const racedState = resolveExisting(raced.enquiry, raced.offer);
+    if (racedState.action === 'reuse') return json(res, 200, { reused: true, ...offerBody(raced.offer, raced.enquiry) });
+    if (racedState.action === 'reuse_failure') return json(res, 502, { error: 'This enquiry already failed extraction. Paste it again with a new Idempotency-Key.', enquiry_id: raced.enquiry.id });
+    return json(res, 409, { error: 'This enquiry is already being processed. Use the same Idempotency-Key again in a moment.' });
+  }
+
+  const sourceText = found.enquiry?.raw_text || raw;
   let modelPayload;
   try {
-    modelPayload = await extractEnquiry(raw, card);
+    modelPayload = await extractEnquiry(sourceText, card);
   } catch (error) {
-    await sb('enquiries?id=eq.' + enquiry.id, { method: 'PATCH', body: { status: 'extraction_failed' }, prefer: 'return=minimal' });
-    return json(res, error.status || 502, { error: error.message, enquiry_id: enquiry.id });
+    await sb('enquiries?id=eq.' + claim.enquiry_id + '&status=eq.extracting', { method: 'PATCH', body: { status: 'extraction_failed' }, prefer: 'return=minimal' });
+    return json(res, error.status || 502, { error: error.message, enquiry_id: claim.enquiry_id });
   }
   const validated = validateExtraction(modelPayload, card);
   if (validated.error) {
-    await sb('enquiries?id=eq.' + enquiry.id, { method: 'PATCH', body: { status: 'extraction_failed' }, prefer: 'return=minimal' });
-    return json(res, 502, { error: validated.error, enquiry_id: enquiry.id });
+    await sb('enquiries?id=eq.' + claim.enquiry_id + '&status=eq.extracting', { method: 'PATCH', body: { status: 'extraction_failed' }, prefer: 'return=minimal' });
+    return json(res, 502, { error: validated.error, enquiry_id: claim.enquiry_id });
   }
   const priced = priceEnquiry(card, validated.value);
-  const modelDraft = await draftEnquiry(ctx.business.name, validated.value, priced);
-  const draft = chooseDraft(modelDraft, ctx.business.name, validated.value.language, priced);
+  const draft = chooseDraft('', ctx.business.name, validated.value.language, priced);
   const snapshot = { ...priced, language: validated.value.language, timing_note: validated.value.timing_note, location_text: validated.value.location_text, open_questions: validated.value.open_questions, draft: draft.text, draft_source: draft.source };
-  const offers = await sb('offers', { method: 'POST', body: { business_id: ctx.business.id, enquiry_id: enquiry.id, status: 'pending_approval', version: 1, total_cents: priced.total_cents, snapshot } });
-  await sb('extractions', { method: 'POST', body: { enquiry_id: enquiry.id, business_id: ctx.business.id, model: process.env.XAI_MODEL, payload: validated.value }, prefer: 'return=minimal' });
-  await sb('enquiries?id=eq.' + enquiry.id, { method: 'PATCH', body: { status: 'extracted' }, prefer: 'return=minimal' });
+  let offers;
+  try {
+    offers = await sb('offers', { method: 'POST', body: { business_id: ctx.business.id, enquiry_id: claim.enquiry_id, status: 'pending_approval', version: 1, total_cents: priced.total_cents, snapshot } });
+  } catch (error) {
+    if (error.code !== '23505') throw error;
+    const raced = await findKeyed(ctx.business.id, key);
+    if (raced.offer) return json(res, 200, { reused: true, ...offerBody(raced.offer, raced.enquiry) });
+    throw error;
+  }
+  try {
+    await sb('extractions', { method: 'POST', body: { enquiry_id: claim.enquiry_id, business_id: ctx.business.id, model: process.env.XAI_MODEL, payload: validated.value }, prefer: 'return=minimal' });
+  } catch (error) {
+    if (error.code !== '23505') throw error;
+  }
+  await sb('enquiries?id=eq.' + claim.enquiry_id + '&status=eq.extracting', { method: 'PATCH', body: { status: 'extracted' }, prefer: 'return=minimal' });
   await audit(ctx.business.id, ctx.user.id, 'offer_drafted', offers[0].id, { blockers: priced.blockers.length, draft_source: draft.source });
-  return json(res, 201, offerBody(offers[0], enquiry));
+  return json(res, 201, offerBody(offers[0], { raw_text: raw }));
 }
 
 export async function handleGetOffer(req, res) {
@@ -382,23 +384,20 @@ export async function handlePublicGet(req, res) {
 
 export async function handleAccept(req, res) {
   if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
-  const offer = await offerByToken(req.query?.token);
-  if (!offer) return json(res, 404, { error: 'Offer not found.' });
-  const planned = planAccept(offer, Date.now());
-  if (planned.error === 'expired') return json(res, 410, { error: 'This offer has expired.' });
-  if (planned.error) return json(res, 404, { error: 'Offer not found.' });
-  if (!planned.repeated) {
-    const updated = await sb('offers?id=eq.' + offer.id + '&status=eq.approved', { method: 'PATCH', body: { status: 'accepted', accepted_at: planned.offer.accepted_at } });
-    if (!updated.length) {
-      const again = await offerByToken(req.query.token);
-      if (again?.status === 'accepted') return json(res, 200, publicView(again, '', Date.now()));
-      return json(res, 409, { error: 'This offer could not be accepted.' });
-    }
-    await audit(offer.business_id, null, 'offer_accepted', offer.id, {});
-    offer.status = 'accepted';
-  }
-  const businesses = await sb('businesses?id=eq.' + offer.business_id + '&select=name&limit=1');
-  return json(res, 200, publicView({ ...offer, status: 'accepted' }, businesses[0]?.name || 'Offer', Date.now()));
+  const token = req.query?.token;
+  if (!/^[A-Za-z0-9_-]{32,120}$/.test(token || '')) return json(res, 404, { error: 'Offer not found.' });
+  const rows = await sb('rpc/offerline_accept', { method: 'POST', body: { p_token_hash: hashToken(token) } });
+  const outcome = Array.isArray(rows) ? rows[0] : rows;
+  if (!outcome || outcome.result === 'not_found' || outcome.result === 'not_open') return json(res, 404, { error: 'Offer not found.' });
+  if (outcome.result === 'expired') return json(res, 410, { error: 'This offer has expired.' });
+  if (outcome.result === 'accepted') await audit(outcome.business_id, null, 'offer_accepted', outcome.offer_id, {});
+  const businesses = await sb('businesses?id=eq.' + outcome.business_id + '&select=name&limit=1');
+  return json(res, 200, publicView({
+    status: 'accepted',
+    expires_at: null,
+    snapshot: outcome.snapshot || {},
+    business_id: outcome.business_id
+  }, businesses[0]?.name || 'Offer', Date.now()));
 }
 
 export function sendError(res, error) {

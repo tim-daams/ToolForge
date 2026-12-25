@@ -3,9 +3,12 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/offerline-engine.test.js test/offerline-contract.test.js"
+    "test": "node --test test/offerline-engine.test.js test/offerline-contract.test.js test/offerline-db.test.js test/offerline-auth.test.js test/offerline-budget.test.js"
   },
   "dependencies": {
     "@vercel/flags-core": "^1.11.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.2.17"
   }
 }

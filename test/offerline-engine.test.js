@@ -85,7 +85,7 @@ test('idempotency reuses an offer and does not redo a failed extraction', () => 
   assert.deepEqual(resolveExisting(null, null), { action: 'create' });
   assert.equal(resolveExisting({ id: 'e', status: 'extracted' }, { id: 'o' }).action, 'reuse');
   assert.equal(resolveExisting({ id: 'e', status: 'extraction_failed' }, null).action, 'reuse_failure');
-  assert.equal(resolveExisting({ id: 'e', status: 'received' }, null).action, 'resume');
+  assert.equal(resolveExisting({ id: 'e', status: 'extracting' }, null).action, 'in_progress');
 });
 
 test('rate limit, tenant match and compare-and-set approval', () => {
@@ -121,9 +121,69 @@ test('accept is idempotent, refuses an open approval, and expires', () => {
   assert.equal(effectiveStatus({ status: 'approved', expires_at: new Date(now - 1).toISOString() }, now), 'expired');
 });
 
+test('percent rounding, a fixed modifier once, and unknown services stay unpriced', () => {
+  const awkward = normalizeCard({
+    minimum_cents: 0,
+    services: [{ code: 'odd', name: 'Odd', unit: 'item', price_cents: 333, max_qty: 2 }],
+    modifiers: [
+      { code: 'cut', name: 'Cut', kind: 'percent', amount: 10, applies_to: 'odd' },
+      { code: 'call', name: 'Call-out', kind: 'fixed', amount: 500, applies_to: '*' }
+    ]
+  }).card;
+  const priced = priceEnquiry(awkward, { requested_services: [{ code: 'odd', label: 'Odd', quantity: 2 }, { code: 'mystery', label: 'Mystery', quantity: 1 }] });
+  assert.equal(priced.total_cents, null);
+  assert.equal(priced.lines.some(line => line.kind === 'priced' && line.label === 'Mystery'), false);
+  assert.equal(priced.lines.filter(line => line.code === 'call').length, 1);
+  const known = priceEnquiry(awkward, { requested_services: [{ code: 'odd', label: 'Odd', quantity: 1 }] });
+  assert.equal(known.lines.find(line => line.code === 'cut').amount_cents, 33);
+  assert.equal(known.total_cents, 333 + 33 + 500);
+  const half = normalizeCard({
+    minimum_cents: 0,
+    services: [{ code: 'odd', name: 'Odd', unit: 'job', price_cents: 335, max_qty: 1 }],
+    modifiers: [{ code: 'cut', name: 'Cut', kind: 'percent', amount: 10, applies_to: 'odd' }]
+  }).card;
+  assert.equal(priceEnquiry(half, { requested_services: [{ code: 'odd', label: 'Odd', quantity: 9 }] }).lines.find(line => line.code === 'cut').amount_cents, 34);
+});
+
 test('euro parsing does not use binary floats', () => {
   assert.equal(parseEurosToCents('10.10'), 1010);
   assert.equal(parseEurosToCents('10,1'), 1010);
   assert.equal(parseEurosToCents('10.999'), null);
   assert.equal(formatCents(1010), '€10.10');
+});
+
+test('a percent surcharge uses service lines only and does not compound', () => {
+  const stacked = normalizeCard({
+    minimum_cents: 0,
+    services: [{ code: 'odd', name: 'Odd', unit: 'job', price_cents: 1000 }],
+    modifiers: [
+      { code: 'call', name: 'Call-out', kind: 'fixed', amount: 200, applies_to: '*' },
+      { code: 'a', name: 'A', kind: 'percent', amount: 10, applies_to: '*' },
+      { code: 'b', name: 'B', kind: 'percent', amount: 10, applies_to: '*' }
+    ]
+  }).card;
+  const priced = priceEnquiry(stacked, { requested_services: [{ code: 'odd', label: 'Odd', quantity: 1 }] });
+  assert.equal(priced.lines.find(line => line.code === 'a').amount_cents, 100);
+  assert.equal(priced.lines.find(line => line.code === 'b').amount_cents, 100);
+  assert.equal(priced.lines.filter(line => line.code === 'call').length, 1);
+  assert.equal(priced.total_cents, 1400);
+});
+
+test('the code unknown is reserved and never receives a rate', () => {
+  const rejected = normalizeCard({
+    minimum_cents: 0,
+    services: [{ code: 'unknown', name: 'Mystery', unit: 'job', price_cents: 5000 }],
+    modifiers: []
+  });
+  assert.match(rejected.error, /unknown/);
+  const forced = {
+    currency: 'EUR',
+    minimum_cents: 0,
+    services: [{ code: 'unknown', name: 'Mystery', unit: 'job', price_cents: 5000, max_qty: 1, active: true }],
+    modifiers: []
+  };
+  const priced = priceEnquiry(forced, { requested_services: [{ code: 'unknown', label: 'Mystery wash', quantity: 1 }] });
+  assert.equal(priced.total_cents, null);
+  assert.equal(priced.lines.some(line => line.kind === 'priced'), false);
+  assert.ok(priced.blockers.some(item => item.startsWith('no_rate:')));
 });

@@ -54,9 +54,10 @@ create table if not exists public.enquiries (
   business_id uuid not null references public.businesses(id) on delete cascade,
   source text not null default 'paste' check (source = 'paste'),
   raw_text text not null check (char_length(raw_text) between 1 and 8000),
-  status text not null default 'received' check (status in ('received','extracted','extraction_failed')),
+  status text not null default 'received' check (status in ('received','extracting','extracted','extraction_failed')),
   idempotency_key text not null check (char_length(idempotency_key) between 8 and 80),
   created_at timestamptz not null default now(),
+  claimed_at timestamptz not null default now(),
   unique (business_id, idempotency_key)
 );
 
@@ -96,6 +97,17 @@ create table if not exists public.audit_log (
 create index if not exists enquiries_business_created_idx on public.enquiries (business_id, created_at desc);
 create index if not exists offers_business_created_idx on public.offers (business_id, created_at desc);
 
+alter table public.enquiries add column if not exists claimed_at timestamptz;
+update public.enquiries set claimed_at = created_at where claimed_at is null;
+alter table public.enquiries alter column claimed_at set default now();
+alter table public.enquiries alter column claimed_at set not null;
+alter table public.enquiries drop constraint if exists enquiries_status_check;
+alter table public.enquiries add constraint enquiries_status_check
+  check (status in ('received','extracting','extracted','extraction_failed'));
+alter table public.services drop constraint if exists services_code_check;
+alter table public.services add constraint services_code_check
+  check (code ~ '^[a-z0-9_]{1,40}$' and code <> 'unknown');
+
 create or replace function public.is_member(bid uuid)
 returns boolean
 language sql
@@ -121,6 +133,14 @@ alter table public.enquiries enable row level security;
 alter table public.extractions enable row level security;
 alter table public.offers enable row level security;
 alter table public.audit_log enable row level security;
+alter table public.businesses force row level security;
+alter table public.memberships force row level security;
+alter table public.services force row level security;
+alter table public.modifiers force row level security;
+alter table public.enquiries force row level security;
+alter table public.extractions force row level security;
+alter table public.offers force row level security;
+alter table public.audit_log force row level security;
 
 drop policy if exists offerline_business_select on public.businesses;
 create policy offerline_business_select on public.businesses
@@ -155,8 +175,134 @@ create policy offerline_audit_select on public.audit_log
   for select to authenticated using (public.is_member(business_id));
 
 revoke all on public.businesses, public.memberships, public.services, public.modifiers,
+  public.enquiries, public.extractions, public.offers, public.audit_log from public;
+revoke all on public.businesses, public.memberships, public.services, public.modifiers,
   public.enquiries, public.extractions, public.offers, public.audit_log from anon;
 grant select on public.businesses, public.memberships, public.services, public.modifiers,
   public.enquiries, public.extractions, public.offers, public.audit_log to authenticated;
+
+grant select, insert, update, delete on public.businesses, public.memberships, public.services, public.modifiers,
+  public.enquiries, public.extractions, public.offers, public.audit_log to service_role;
+grant usage, select on sequence public.audit_log_id_seq to service_role;
+
+-- One transaction: the first caller inserts the enquiry as extracting.
+-- A concurrent caller with the same key locks that row and gets claimed = false.
+-- claimed_at is a lease. PostgREST cannot keep a transaction open during extraction,
+-- so a crashed attempt can be continued after 45 seconds without inserting a second row.
+create or replace function public.offerline_claim_enquiry(p_business uuid, p_key text, p_raw text)
+returns table (enquiry_id uuid, enquiry_status text, claimed boolean)
+language plpgsql
+security invoker
+set search_path = public
+as $$
+declare
+  existing public.enquiries%rowtype;
+  taken public.enquiries%rowtype;
+begin
+  if p_key !~ '^[A-Za-z0-9_-]{8,80}$' or char_length(coalesce(p_raw, '')) < 1 or char_length(p_raw) > 8000 then
+    raise exception 'Invalid enquiry claim' using errcode = '22023';
+  end if;
+  insert into public.enquiries (business_id, raw_text, idempotency_key, status)
+  values (p_business, p_raw, p_key, 'extracting')
+  on conflict (business_id, idempotency_key) do nothing
+  returning * into existing;
+  if found then
+    enquiry_id := existing.id;
+    enquiry_status := existing.status;
+    claimed := true;
+    return next;
+    return;
+  end if;
+  select * into existing from public.enquiries
+  where business_id = p_business and idempotency_key = p_key
+  for update;
+  if not found then
+    enquiry_id := null;
+    enquiry_status := null;
+    claimed := false;
+    return next;
+    return;
+  end if;
+  if exists (select 1 from public.offers o where o.enquiry_id = existing.id) or existing.status = 'extraction_failed' then
+    enquiry_id := existing.id;
+    enquiry_status := existing.status;
+    claimed := false;
+    return next;
+    return;
+  end if;
+  if existing.status = 'extracting' and existing.claimed_at > now() - interval '45 seconds' then
+    enquiry_id := existing.id;
+    enquiry_status := existing.status;
+    claimed := false;
+    return next;
+    return;
+  end if;
+  update public.enquiries
+     set status = 'extracting', claimed_at = now()
+   where id = existing.id
+     and not exists (select 1 from public.offers o where o.enquiry_id = existing.id)
+  returning * into taken;
+  if not found then
+    enquiry_id := existing.id;
+    enquiry_status := existing.status;
+    claimed := false;
+    return next;
+    return;
+  end if;
+  enquiry_id := taken.id;
+  enquiry_status := taken.status;
+  claimed := true;
+  return next;
+end;
+$$;
+
+-- The update matches only an approved, unexpired offer. A second call cannot match it again.
+create or replace function public.offerline_accept(p_token_hash text)
+returns table (result text, offer_id uuid, business_id uuid, snapshot jsonb)
+language plpgsql
+security invoker
+set search_path = public
+as $$
+declare
+  row public.offers%rowtype;
+begin
+  update public.offers
+     set status = 'accepted', accepted_at = now()
+   where token_hash = p_token_hash
+     and status = 'approved'
+     and expires_at > now()
+  returning * into row;
+  if found then
+    result := 'accepted';
+    offer_id := row.id;
+    business_id := row.business_id;
+    snapshot := row.snapshot;
+    return next;
+    return;
+  end if;
+  select * into row from public.offers where token_hash = p_token_hash;
+  if not found then
+    result := 'not_found';
+    return next;
+    return;
+  end if;
+  offer_id := row.id;
+  business_id := row.business_id;
+  snapshot := row.snapshot;
+  if row.status = 'accepted' then
+    result := 'repeated';
+  elsif row.status = 'approved' then
+    result := 'expired';
+  else
+    result := 'not_open';
+  end if;
+  return next;
+end;
+$$;
+
+revoke all on function public.offerline_claim_enquiry(uuid, text, text) from public, anon, authenticated;
+revoke all on function public.offerline_accept(text) from public, anon, authenticated;
+grant execute on function public.offerline_claim_enquiry(uuid, text, text) to service_role;
+grant execute on function public.offerline_accept(text) to service_role;
 
 notify pgrst, 'reload schema';

@@ -3,7 +3,7 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb
 const client = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
 const $ = id => document.getElementById(id);
 const notice = (message, error) => { const el = $('notice'); el.textContent = message || ''; el.classList.toggle('error', !!error); };
-const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&', '<': '<', '>': '>', '"': '"', "'": '&#39;' }[ch]));
+const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 const euros = cents => (Number(cents || 0) / 100).toFixed(2);
 const cents = value => { const match = String(value ?? '').trim().match(/^(\d{1,7})(?:[.,](\d{1,2}))?$/); return match ? Number(match[1]) * 100 + Number((match[2] || '').padEnd(2, '0')) : null; };
 
@@ -26,14 +26,14 @@ async function api(path, options = {}) {
 function serviceRow(service = {}) {
   const row = document.createElement('div');
   row.className = 'row';
-  row.innerHTML = '<input data-code placeholder="code" value="' + esc(service.code || '') + '"><input data-name placeholder="Name" value="' + esc(service.name || '') + '"><select data-unit><option value="job">per job</option><option value="hour">per hour</option><option value="item">per item</option></select><input data-price inputmode="decimal" placeholder="0.00" value="' + esc(service.price_cents == null ? '' : euros(service.price_cents)) + '">';
+  row.innerHTML = '<label>Code<input data-code placeholder="valet" value="' + esc(service.code || '') + '"></label><label>Name<input data-name placeholder="Name" value="' + esc(service.name || '') + '"></label><label>Unit<select data-unit><option value="job">per job</option><option value="hour">per hour</option><option value="item">per item</option></select></label><label>Euros<input data-price inputmode="decimal" placeholder="79.00" value="' + esc(service.price_cents == null ? '' : euros(service.price_cents)) + '"></label>';
   row.querySelector('[data-unit]').value = service.unit || 'job';
   return row;
 }
 function modifierRow(mod = {}) {
   const row = document.createElement('div');
   row.className = 'row';
-  row.innerHTML = '<input data-code placeholder="code" value="' + esc(mod.code || '') + '"><input data-name placeholder="Name" value="' + esc(mod.name || '') + '"><select data-kind><option value="fixed">fixed euros</option><option value="percent">percent</option></select><input data-amount placeholder="0.00 or 10" value="' + esc(mod.amount == null ? '' : (mod.kind === 'percent' ? String(mod.amount) : euros(mod.amount))) + '">';
+  row.innerHTML = '<label>Code<input data-code placeholder="weekend" value="' + esc(mod.code || '') + '"></label><label>Name<input data-name placeholder="Name" value="' + esc(mod.name || '') + '"></label><label>Kind<select data-kind><option value="fixed">fixed euros</option><option value="percent">percent</option></select></label><label>Amount<input data-amount inputmode="decimal" placeholder="20.00 or 10" value="' + esc(mod.amount == null ? '' : (mod.kind === 'percent' ? String(mod.amount) : euros(mod.amount))) + '"></label>';
   row.querySelector('[data-kind]').value = mod.kind || 'fixed';
   return row;
 }

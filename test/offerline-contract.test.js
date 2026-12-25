@@ -17,6 +17,12 @@ test('Offerline SQL does not touch the studio leads table and locks anon out', (
   assert.equal(/grant\s+(insert|update|delete)[\s\S]{0,80}to anon/i.test(sql), false);
   assert.match(sql, /create or replace function public\.is_member/i);
   assert.match(sql, /token_hash text unique/);
+  assert.match(sql, /offerline_claim_enquiry/);
+  assert.match(sql, /offerline_accept/);
+  assert.match(sql, /for update/);
+  assert.match(sql, /force row level security/i);
+  assert.match(sql, /code <> 'unknown'/);
+  assert.match(sql, /revoke all on function public\.offerline_claim_enquiry[\s\S]*from public, anon, authenticated/i);
 });
 
 test('API source uses compare-and-set, the service role, and never Gemini or Frontier', () => {
@@ -39,4 +45,18 @@ test('API source uses compare-and-set, the service role, and never Gemini or Fro
   assert.match(api, /handlePaste/);
   assert.match(api, /handleDecide/);
   assert.match(api, /handleAccept/);
+});
+
+test('owner and public pages escape text before inserting HTML', () => {
+  const amp = '&' + 'amp;';
+  const lt = '&' + 'lt;';
+  const gt = '&' + 'gt;';
+  const quot = '&' + 'quot;';
+  for (const name of ['offerline/app.js', 'offerline/public.js']) {
+    const source = readFileSync(join(root, name), 'utf8');
+    const start = source.indexOf('const esc =');
+    const end = source.indexOf('\n', start);
+    const fn = new Function(source.slice(start, end) + '\nreturn esc;')();
+    assert.equal(fn('<img src=x onerror=alert(1)>&"'), lt + 'img src=x onerror=alert(1)' + gt + amp + quot);
+  }
 });
