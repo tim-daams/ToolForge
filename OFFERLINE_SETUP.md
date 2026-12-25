@@ -31,8 +31,8 @@ Add these. Do not commit the values, and do not replace variables that are alrea
 | Name | Required now | What it is |
 |---|---|---|
 | `SUPABASE_SERVICE_ROLE_KEY` | Yes | Server-side database access. Never put it in a page. |
-| `XAI_API_KEY` | Yes, before a paste can be priced | Extraction only. One call. |
-| `XAI_MODEL` | Yes, before a paste can be priced | Model id from the xAI console that supports structured outputs. There is no default. |
+| `OFFERLINE_GEMINI_API_KEY` | Yes, before a paste can be priced | Google AI Studio API key. Preview only. |
+| `OFFERLINE_GEMINI_MODEL` | No | Defaults to `gemini-3.8-flash`. Keep this on a model with free-tier access in your Google AI Studio project. No paid fallback. |
 | `OFFER_TOKEN_PEPPER` | Yes, before approval can mint a link | Long random string mixed into the offer-token hash. |
 | `SUPABASE_URL` | No | Defaults to the project URL already used by the site. |
 | `SUPABASE_PUBLISHABLE_KEY` | No | Defaults to the publishable key already in the site. |
@@ -40,7 +40,7 @@ Add these. Do not commit the values, and do not replace variables that are alrea
 
 The enquiry route sets `maxDuration` to 60 seconds. On Vercel Pro, Fluid compute defaults to 300 seconds and allows up to 800 seconds (1,800 seconds is a separate beta). The explicit 60 second limit is below that Pro maximum. It is not a Hobby cap. Docs checked 16 December 2026: [function duration](https://vercel.com/docs/functions/configuring-functions/duration) and [limits](https://vercel.com/docs/functions/limitations).
 
-The code's own worst case for one paste is 48 seconds: 4 seconds for the auth check, nine 4 second database calls, and one 8 second xAI call. The route allows 60 seconds, so those timeouts finish before Vercel kills the invocation. A local test with mocked calls measures a normal paste in well under 5 seconds, and a hung model call aborting at 8 seconds. That measurement does not call the production Supabase project or xAI. There is no second model call.
+The code's own worst case for one paste is 48 seconds: 4 seconds for the auth check, nine 4 second database calls, and one 8 second Gemini call. The route allows 60 seconds, so those timeouts finish before Vercel kills the invocation. A local test with mocked calls measures a normal paste in well under 5 seconds, and a hung model call aborting at 8 seconds. That measurement does not call the production Supabase project or Gemini. There is no second model call and no paid-model fallback.
 
 The copyable link puts the offer token in the URL fragment (`#t=`), not the query string and not the API path. The browser does not send a fragment to Vercel, so the document request is `/offerline/o`. The page then posts the token in a JSON body to `/api/offerline/public/view` and `/api/offerline/public/accept`. Access logs that record only the URL do not receive the token. A log drain that stores request bodies would. The server does not write the token to a log line. Only a hash of the token is stored. Acceptance is still the single SQL update.
 
@@ -48,15 +48,15 @@ Saving a rate card is one database function. A failure rolls the whole card back
 
 Do not add Google Calendar, email, n8n or payment keys for this version. Those paths are not built.
 
-Customer data sent to xAI, what is stored, retention, and deletion are written in [OFFERLINE_PRIVACY.md](OFFERLINE_PRIVACY.md).
+Customer data sent to Gemini, what is stored, retention, and deletion are written in [OFFERLINE_PRIVACY.md](OFFERLINE_PRIVACY.md).
 
 ## Tests in GitHub
 
-`.github/workflows/offerline.yml` runs `npm test` on every pull request and on pushes to `feature/offerline-mvp`. That job uses the local Postgres build in the tests. It has no Supabase or xAI secrets.
+`.github/workflows/offerline.yml` runs `npm test` on every pull request and on pushes to `feature/offerline-mvp`. That job uses the local Postgres build in the tests. It has no Supabase or Google Gemini secrets.
 
 A second job runs only when the repository variable `OFFERLINE_RUN_SUPABASE_TESTS` is `true`. It refuses the production host `hhlgruvqbxzdtktlhhrt` and does not connect or run SQL. To use a separate test project later: create a new Supabase project, run `supabase/offerline.sql` there yourself, store its URL in the secret `OFFERLINE_TEST_SUPABASE_URL`, and set the variable. Do not put the production URL in that secret. Do not use real customer messages.
 
-## 3. What you can try after both steps
+Google's Gemini free tier has usage limits that Google can change. If the quota is reached, Offerline stops and shows an error; it never switches to a paid model. Google may use free-tier prompts and responses to improve its products, so do not paste sensitive customer data until the privacy implications and customer notice are addressed.\n\n## 3. What you can try after both steps
 
 1. Open `/offerline` and sign in with a Supabase Auth user.
 2. Create the business.
