@@ -64,9 +64,8 @@
 <section id="app" hidden>
   <section class="panel" id="createPanel" hidden>
     <h2>Create the business</h2>
-    <label for="businessName">Business name</label><input id="businessName" maxlength="120">
-    <label for="locale">Offer language default</label>
-    <select id="locale"><option value="nl">Dutch</option><option value="en">English</option></select>
+    <label for="businessName">Business name</label><input id="businessName" maxlength="120" required>
+    <input id="locale" type="hidden" value="nl">
     <div class="actions"><button id="createBusiness" type="button">Create</button></div>
   </section>
 
