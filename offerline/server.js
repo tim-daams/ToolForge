@@ -84,7 +84,7 @@ async function membership(userId) {
 
 async function loadCard(businessId) {
   const [businesses, services, modifiers] = await Promise.all([
-    sb('businesses?id=eq.' + businessId + '&select=id,name,locale,minimum_cents,currency&limit=1'),
+    sb('businesses?id=eq.' + businessId + '&select=id,name,legal_name,address_line1,postal_code,city,country,email,phone,website,vat_number,locale,minimum_cents,currency&limit=1'),
     sb('services?business_id=eq.' + businessId + '&select=id,code,name,unit,price_cents,max_qty,active&order=name.asc'),
     sb('modifiers?business_id=eq.' + businessId + '&select=id,code,name,kind,amount,applies_to,active&order=name.asc')
   ]);
@@ -248,6 +248,23 @@ export async function handleBusiness(req, res) {
     const offers = await sb('offers?business_id=eq.' + member.business_id + '&select=id,status,version,total_cents,created_at,expires_at&order=created_at.desc&limit=20');
     return json(res, 200, { business: loaded.business, services: loaded.services, modifiers: loaded.modifiers, offers });
   }
+  if (req.method === 'PUT') {
+    const ctx = await ownerContext(req);
+    const body = await readJson(req);
+    const fields = ['legal_name','address_line1','postal_code','city','country','email','phone','website','vat_number'];
+    const values = {};
+    for (const field of fields) {
+      const value = body[field] == null ? '' : String(body[field]).trim();
+      if (value.length > (field === 'address_line1' ? 180 : 120)) return json(res, 400, { error: 'A business profile field is too long.' });
+      values[field] = value || null;
+    }
+    if (values.email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(values.email)) return json(res, 400, { error: 'Enter a valid business email address.' });
+    if (values.website && !/^https?:\\/\\//i.test(values.website)) values.website = 'https://' + values.website;
+    await sb('businesses?id=eq.' + ctx.business.id, { method: 'PATCH', body: values, prefer: 'return=minimal' });
+    await audit(ctx.business.id, ctx.user.id, 'business_profile_updated', ctx.business.id, {});
+    const loaded = await loadCard(ctx.business.id);
+    return json(res, 200, { business: loaded.business, services: loaded.services, modifiers: loaded.modifiers });
+  }
   if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
   const user = await getUser(req);
   if (!user) return json(res, 401, { error: 'Sign in required.' });
@@ -293,6 +310,14 @@ export async function handlePaste(req, res) {
   if (!/^[A-Za-z0-9_-]{8,80}$/.test(key)) return json(res, 400, { error: 'Send an Idempotency-Key of 8 to 80 letters, numbers, _ or -.' });
   const raw = String(body.text || '').trim();
   if (raw.length < 1 || raw.length > 8000) return json(res, 400, { error: 'Paste an enquiry of at most 8000 characters.' });
+  const customer = body.customer && typeof body.customer === 'object' ? body.customer : {};
+  const customerFields = {
+    customer_name: String(customer.name || '').trim().slice(0, 120) || null,
+    customer_email: String(customer.email || '').trim().slice(0, 180) || null,
+    customer_phone: String(customer.phone || '').trim().slice(0, 60) || null,
+    customer_address: String(customer.address || '').trim().slice(0, 240) || null
+  };
+  if (customerFields.customer_email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerFields.customer_email)) return json(res, 400, { error: 'Enter a valid customer email address.' });
   const card = cardFrom(ctx);
   if (!card.services.some(service => service.active)) return json(res, 400, { error: 'Add at least one active service to the rate card first.' });
 
@@ -318,6 +343,7 @@ export async function handlePaste(req, res) {
   }
 
   const sourceText = found.enquiry?.raw_text || raw;
+  await sb('enquiries?id=eq.' + claim.enquiry_id + '&business_id=eq.' + ctx.business.id, { method: 'PATCH', body: customerFields, prefer: 'return=minimal' });
   let modelPayload;
   try {
     modelPayload = await extractEnquiry(sourceText, card);
@@ -334,7 +360,7 @@ export async function handlePaste(req, res) {
   // Customer wording stays on the deterministic template. A model draft is not requested:
   // this version makes one extraction call, and every amount comes from priceEnquiry.
   const draft = chooseDraft('', ctx.business.name, validated.value.language, priced);
-  const snapshot = { ...priced, language: validated.value.language, timing_note: validated.value.timing_note, location_text: validated.value.location_text, open_questions: validated.value.open_questions, draft: draft.text, draft_source: draft.source };
+  const snapshot = { ...priced, language: validated.value.language, timing_note: validated.value.timing_note, location_text: validated.value.location_text, open_questions: validated.value.open_questions, customer: { name: customerFields.customer_name, email: customerFields.customer_email, phone: customerFields.customer_phone, address: customerFields.customer_address }, draft: draft.text, draft_source: draft.source };
   let offers;
   try {
     offers = await sb('offers', { method: 'POST', body: { business_id: ctx.business.id, enquiry_id: claim.enquiry_id, status: 'pending_approval', version: 1, total_cents: priced.total_cents, snapshot } });
@@ -416,8 +442,8 @@ export async function handlePublicView(req, res) {
   const body = await readJson(req);
   const offer = await offerByToken(offerToken(body));
   if (!offer || !['approved', 'accepted'].includes(offer.status)) return json(res, 404, { error: 'Offer not found.' });
-  const businesses = await sb('businesses?id=eq.' + offer.business_id + '&select=name&limit=1');
-  return json(res, 200, publicView(offer, businesses[0]?.name || 'Offer', Date.now()));
+  const businesses = await sb('businesses?id=eq.' + offer.business_id + '&select=name,legal_name,address_line1,postal_code,city,country,email,phone,website,vat_number&limit=1');
+  return json(res, 200, publicView(offer, businesses[0] || { name: 'Offer' }, Date.now()));
 }
 
 export async function handleAccept(req, res) {
@@ -430,13 +456,13 @@ export async function handleAccept(req, res) {
   if (!outcome || outcome.result === 'not_found' || outcome.result === 'not_open') return json(res, 404, { error: 'Offer not found.' });
   if (outcome.result === 'expired') return json(res, 410, { error: 'This offer has expired.' });
   if (outcome.result === 'accepted') await audit(outcome.business_id, null, 'offer_accepted', outcome.offer_id, {});
-  const businesses = await sb('businesses?id=eq.' + outcome.business_id + '&select=name&limit=1');
+  const businesses = await sb('businesses?id=eq.' + outcome.business_id + '&select=name,legal_name,address_line1,postal_code,city,country,email,phone,website,vat_number&limit=1');
   return json(res, 200, publicView({
     status: 'accepted',
     expires_at: null,
     snapshot: outcome.snapshot || {},
     business_id: outcome.business_id
-  }, businesses[0]?.name || 'Offer', Date.now()));
+  }, businesses[0] || { name: 'Offer' }, Date.now()));
 }
 
 export async function handleDeleteEnquiry(req, res) {
