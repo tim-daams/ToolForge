@@ -1,6 +1,4 @@
-const SUPABASE_URL = 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
-const client = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+let client = null;
 const $ = id => document.getElementById(id);
 const notice = (message, error) => { const el = $('notice'); el.textContent = message || ''; el.classList.toggle('error', !!error); };
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -173,9 +171,29 @@ $('result').addEventListener('click', async event => {
   } catch (error) { notice(error.message, true); }
 });
 
-if (client) {
-  client.auth.getSession().then(async ({ data }) => {
+// The browser uses the same environment-specific Supabase project as the server API.
+// On the Offerline preview this is the isolated test project; production keeps the site's existing defaults.
+$('authForm').querySelectorAll('input, button').forEach(control => { control.disabled = true; });
+async function initializeSupabase() {
+  try {
+    const response = await fetch('/api/offerline/config', { cache: 'no-store' });
+    const config = await response.json().catch(() => ({}));
+    if (!response.ok || !config.url || !config.publishableKey) {
+      throw new Error(config.error || 'Offerline authentication configuration is unavailable.');
+    }
+    if (!window.supabase?.createClient) throw new Error('Account library failed to load.');
+    client = window.supabase.createClient(config.url, config.publishableKey);
+    $('authForm').querySelectorAll('input, button').forEach(control => { control.disabled = false; });
+    const { data, error } = await client.auth.getSession();
+    if (error) throw error;
     if (!data.session) return;
-    try { await refresh(); } catch (error) { if (/No Offerline business/.test(error.message)) showApp(null); else notice(error.message, true); }
-  });
-} else notice('Account library failed to load.', true);
+    try { await refresh(); }
+    catch (error) {
+      if (/No Offerline business/.test(error.message)) showApp(null);
+      else notice(error.message, true);
+    }
+  } catch (error) {
+    notice('Could not connect to Offerline authentication: ' + error.message, true);
+  }
+}
+initializeSupabase();
