@@ -147,7 +147,7 @@ $('createBusiness').addEventListener('click', async () => {
   try {
     await api('/api/offerline/business', { method: 'POST', body: JSON.stringify({ name: $('businessName').value.trim(), locale: $('locale').value }) });
     await refresh();
-    notice('Business created. Add the rate card before pasting an enquiry.');
+    notice('Business created. Describe your first customer job below.');
   } catch (error) { notice(error.message, true); }
 });
 $('saveProfile').addEventListener('click', async () => {
