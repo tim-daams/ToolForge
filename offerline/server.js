@@ -317,7 +317,7 @@ export async function handlePaste(req, res) {
     throw error;
   }
   try {
-    await sb('extractions', { method: 'POST', body: { enquiry_id: claim.enquiry_id, business_id: ctx.business.id, model: process.env.OFFERLINE_GEMINI_MODEL, payload: validated.value }, prefer: 'return=minimal' });
+    await sb('extractions', { method: 'POST', body: { enquiry_id: claim.enquiry_id, business_id: ctx.business.id, model: process.env.OFFERLINE_CLOUDFLARE_MODEL || '@cf/meta/llama-3.3-70b-instruct-fp8-fast', payload: validated.value }, prefer: 'return=minimal' });
   } catch (error) {
     if (error.code !== '23505') throw error;
   }
