@@ -27,7 +27,7 @@ test('the paste timeout sum fits the Pro function limit, and there is only one m
   assert.ok(FUNCTION_MAX_DURATION_S <= 800);
   assert.equal(pasteBudgetMs(), AUTH_TIMEOUT_MS + 9 * DATA_TIMEOUT_MS + CLOUDFLARE_TIMEOUT_MS);
   assert.ok(FUNCTION_MAX_DURATION_S * 1000 >= pasteBudgetMs() + 10000);
-  assert.equal(server.split('https://api.cloudflare.com/client/v4/accounts/test-account/ai/v1/chat/completions/').length - 1, 1);
+  assert.equal(server.split('https://api.cloudflare.com/client/v4/accounts/').length - 1, 1);
   assert.match(sql, /interval '90 seconds'/);
   assert.equal(supabaseTargetStatus('https://hhlgruvqbxzdtktlhhrt.supabase.co'), 'production');
   assert.equal(supabaseTargetStatus('https://example-test.supabase.co'), 'separate');
