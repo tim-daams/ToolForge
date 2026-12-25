@@ -5,12 +5,13 @@ import { execSync } from 'node:child_process';
 import { join } from 'node:path';
 
 process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role';
-process.env.OFFERLINE_GEMINI_API_KEY = 'test-gemini';
-process.env.OFFERLINE_GEMINI_MODEL = 'test-model';
+process.env.CLOUDFLARE_ACCOUNT_ID = 'test-account';
+process.env.CLOUDFLARE_API_TOKEN = 'test-cloudflare-token';
+process.env.OFFERLINE_CLOUDFLARE_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 process.env.OFFER_TOKEN_PEPPER = 'test-pepper';
 
 const {
-  GEMINI_TIMEOUT_MS, AUTH_TIMEOUT_MS, DATA_TIMEOUT_MS, FUNCTION_MAX_DURATION_S, pasteBudgetMs, handlePaste, sendError
+  CLOUDFLARE_TIMEOUT_MS, AUTH_TIMEOUT_MS, DATA_TIMEOUT_MS, FUNCTION_MAX_DURATION_S, pasteBudgetMs, handlePaste, sendError
 } = await import('../offerline/server.js');
 const { supabaseTargetStatus } = await import('./offerline-supabase-guard.js');
 
@@ -24,16 +25,16 @@ test('the paste timeout sum fits the Pro function limit, and there is only one m
   assert.equal(maxDuration, FUNCTION_MAX_DURATION_S);
   assert.equal(FUNCTION_MAX_DURATION_S, 60);
   assert.ok(FUNCTION_MAX_DURATION_S <= 800);
-  assert.equal(pasteBudgetMs(), AUTH_TIMEOUT_MS + 9 * DATA_TIMEOUT_MS + GEMINI_TIMEOUT_MS);
+  assert.equal(pasteBudgetMs(), AUTH_TIMEOUT_MS + 9 * DATA_TIMEOUT_MS + CLOUDFLARE_TIMEOUT_MS);
   assert.ok(FUNCTION_MAX_DURATION_S * 1000 >= pasteBudgetMs() + 10000);
-  assert.equal(server.split('https://generativelanguage.googleapis.com/').length - 1, 1);
+  assert.equal(server.split('https://api.cloudflare.com/client/v4/accounts/test-account/ai/v1/chat/completions/').length - 1, 1);
   assert.match(sql, /interval '90 seconds'/);
   assert.equal(supabaseTargetStatus('https://hhlgruvqbxzdtktlhhrt.supabase.co'), 'production');
   assert.equal(supabaseTargetStatus('https://example-test.supabase.co'), 'separate');
   assert.equal(supabaseTargetStatus(''), 'missing');
 });
 
-test('this branch does not change the existing site, Gemini routes or leads schema', () => {
+test('this branch does not change the existing site, Cloudflare Workers AI routes or leads schema', () => {
   const changed = execSync('git diff --name-only 6048cd81139d5c01997ace55fa174cc43cdfc630', { cwd: root, encoding: 'utf8' })
     .trim().split('\n').filter(Boolean);
   const forbidden = path => path === 'index.html'
@@ -81,13 +82,13 @@ function extraction() {
   return { language: 'en', requested_services: [{ code: 'valet', label: 'Valet', quantity: 1 }], timing_note: '', location_text: '', open_questions: [] };
 }
 
-describe('paste timing against mocked Supabase and Gemini', { concurrency: false }, () => {
+describe('paste timing against mocked Supabase and Cloudflare Workers AI', { concurrency: false }, () => {
   test('a paste with short mock latency finishes well inside the Pro limit', async () => {
     globalThis.fetch = async (url, options = {}) => {
       const target = String(url);
-      if (target.includes('generativelanguage.googleapis.com')) {
+      if (target.includes('api.cloudflare.com/client/v4/accounts/test-account/ai/v1/chat/completions')) {
         await new Promise(resolve => setTimeout(resolve, 200));
-        return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(extraction()) }] } }] });
+        return Response.json({ choices: [{ message: { content: JSON.stringify(extraction()) } }] });
       }
       await new Promise(resolve => setTimeout(resolve, 15));
       if (target.includes('/auth/v1/user')) return Response.json({ id: user });
@@ -125,7 +126,7 @@ describe('paste timing against mocked Supabase and Gemini', { concurrency: false
     let failed = false;
     globalThis.fetch = async (url, options = {}) => {
       const target = String(url);
-      if (target.includes('generativelanguage.googleapis.com')) {
+      if (target.includes('api.cloudflare.com/client/v4/accounts/test-account/ai/v1/chat/completions')) {
         await new Promise((resolve, reject) => {
           const timer = setTimeout(resolve, 120000);
           options.signal.addEventListener('abort', () => {
@@ -157,7 +158,7 @@ describe('paste timing against mocked Supabase and Gemini', { concurrency: false
     const elapsed = Date.now() - started;
     assert.equal(res.statusCode, 502, JSON.stringify(res.body));
     assert.equal(failed, true);
-    assert.ok(elapsed >= GEMINI_TIMEOUT_MS - 500, String(elapsed));
+    assert.ok(elapsed >= CLOUDFLARE_TIMEOUT_MS - 500, String(elapsed));
     assert.ok(elapsed < FUNCTION_MAX_DURATION_S * 1000, String(elapsed));
   }, { timeout: 20000 });
 });
