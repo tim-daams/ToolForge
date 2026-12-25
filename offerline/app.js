@@ -80,6 +80,16 @@ function showApp(data) {
   $('cardPanel').hidden = false;
   $('pastePanel').hidden = false;
   $('businessLabel').textContent = data.business.name + ' · prices in cents on the server, shown here in euros';
+  $('profileName').value = data.business.name || '';
+  $('legalName').value = data.business.legal_name || '';
+  $('businessEmail').value = data.business.email || '';
+  $('businessPhone').value = data.business.phone || '';
+  $('businessAddress').value = data.business.address_line1 || '';
+  $('businessPostal').value = data.business.postal_code || '';
+  $('businessCity').value = data.business.city || '';
+  $('businessCountry').value = data.business.country || 'Netherlands';
+  $('businessWebsite').value = data.business.website || '';
+  $('vatNumber').value = data.business.vat_number || '';
   $('minimum').value = euros(data.business.minimum_cents);
   $('services').replaceChildren(...(data.services.filter(service => service.active).map(serviceRow)));
   if (!$('services').children.length) $('services').append(serviceRow());
@@ -150,6 +160,23 @@ $('createBusiness').addEventListener('click', async () => {
     notice('Business created. Add the rate card before pasting an enquiry.');
   } catch (error) { notice(error.message, true); }
 });
+$('saveProfile').addEventListener('click', async () => {
+  try {
+    const saved = await api('/api/offerline/business', { method: 'PUT', body: JSON.stringify({
+      legal_name: $('legalName').value,
+      address_line1: $('businessAddress').value,
+      postal_code: $('businessPostal').value,
+      city: $('businessCity').value,
+      country: $('businessCountry').value,
+      email: $('businessEmail').value,
+      phone: $('businessPhone').value,
+      website: $('businessWebsite').value,
+      vat_number: $('vatNumber').value
+    }) });
+    current = { ...current, ...saved, offers: current.offers || [] };
+    notice('Business profile saved.');
+  } catch (error) { notice(error.message, true); }
+});
 $('addService').addEventListener('click', () => $('services').append(serviceRow()));
 $('addModifier').addEventListener('click', () => $('modifiers').append(modifierRow()));
 $('saveCard').addEventListener('click', async () => {
@@ -164,7 +191,15 @@ $('saveCard').addEventListener('click', async () => {
 $('price').addEventListener('click', async () => {
   try {
     notice('Pricing…');
-    const offer = await api('/api/offerline/enquiries', { method: 'POST', headers: { 'Idempotency-Key': crypto.randomUUID().replace(/-/g, '') }, body: JSON.stringify({ text: $('enquiry').value }) });
+    const offer = await api('/api/offerline/enquiries', { method: 'POST', headers: { 'Idempotency-Key': crypto.randomUUID().replace(/-/g, '') }, body: JSON.stringify({
+      text: $('enquiry').value,
+      customer: {
+        name: $('customerName').value,
+        email: $('customerEmail').value,
+        phone: $('customerPhone').value,
+        address: $('customerAddress').value
+      }
+    }) });
     renderResult(offer);
     notice(offer.reused ? 'This idempotency key was already used.' : 'Draft ready for approval.');
   } catch (error) { notice(error.message, true); }
