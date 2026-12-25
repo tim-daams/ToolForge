@@ -1,6 +1,6 @@
 # Offerline setup
 
-Nothing in this branch is live. Do not merge it, and do not deploy it, until these steps are done on purpose. Running the SQL and saving the environment variables are manual. This repository does not do either one.
+This branch is deployed only to Vercel Preview. Do not merge it or deploy it to Production without explicit approval. Running the SQL and saving the environment variables are manual. This repository does not do either one.
 
 Offerline does not call `api/frontier-ai.js` or `api/frontier-audit.js`. Those existing site routes are untouched. Offerline uses Cloudflare Workers AI server-side.
 
@@ -31,8 +31,8 @@ Add these. Do not commit the values, and do not replace variables that are alrea
 | Name | Required now | What it is |
 |---|---|---|
 | `SUPABASE_SERVICE_ROLE_KEY` | Yes | Server-side database access. Never put it in a page. |
-| `OFFERLINE_GEMINI_API_KEY` | Yes, before a paste can be priced | Google AI Studio API key. Preview only. |
-| `OFFERLINE_GEMINI_MODEL` | No | Defaults to `gemini-3.8-flash`. Keep this on a model with free-tier access in your Google AI Studio project. No paid fallback. |
+| `CLOUDFLARE_ACCOUNT_ID` | Yes, before a paste can be priced | Cloudflare account ID. Preview only. |
+| `CLOUDFLARE_API_TOKEN` | Yes, before a paste can be priced | Secret token with Workers AI permissions. Preview only; never expose it to browser code. |\n| `OFFERLINE_CLOUDFLARE_MODEL` | No | Defaults to `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, which supports JSON Mode. Do not select a model that requires paid billing. |
 | `OFFER_TOKEN_PEPPER` | Yes, before approval can mint a link | Long random string mixed into the offer-token hash. |
 | `SUPABASE_URL` | No | Defaults to the project URL already used by the site. |
 | `SUPABASE_PUBLISHABLE_KEY` | No | Defaults to the publishable key already in the site. |
