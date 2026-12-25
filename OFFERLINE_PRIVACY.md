@@ -1,22 +1,30 @@
 # Offerline privacy
 
-This describes the current code. It is not a legal opinion. Nothing here has been sent to Google Gemini or stored in the production Supabase project by the tests.
+This describes the current Offerline code and is not legal advice. Automated tests use invented enquiry text and do not call Cloudflare or the production Supabase project.
 
-## What is sent to Google Gemini
+## What is sent to Cloudflare Workers AI
 
-One Gemini generateContent request per new extraction, to `https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`.
+One request is sent for each new enquiry extraction to the Cloudflare Workers AI OpenAI-compatible Chat Completions endpoint:
 
-The request contains:
+`https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1/chat/completions`
 
-- The pasted enquiry, in the user message. That text can include whatever the customer wrote: name, phone, email, address, vehicle, date, and other free text.
-- A system instruction plus the active service codes and units from that business's rate card. Prices, minimums, and modifier amounts are not included.
-- The model name from `OFFERLINE_GEMINI_MODEL` (default `gemini-3.8-flash`), temperature 0, and a JSON response schema for language, service codes, labels, quantities, a timing note, a location string, and open questions. The schema has no price fields. The server rejects a response that contains a price, amount, total, cents, cost, or tariff field.
+The default model is `@cf/meta/llama-3.3-70b-instruct-fp8-fast`. It is listed in Cloudflare's model catalog as supporting Zero Data Retention and JSON Mode. The request contains:
 
-The request does not include the offer token, the token pepper, other enquiries, or the service-role key.
+- The pasted enquiry. It can contain a customer's name, phone number, email, address, vehicle, date, and other free text.
+- A system instruction and the active service codes and units from that business's rate card. Prices, minimums, and modifier amounts are not included.
+- A JSON response schema for language, service codes, labels, quantities, a timing note, a location string, and open questions. The schema contains no price fields.
+
+The request does not include the offer token, token pepper, other enquiries, or Supabase service-role key. The Cloudflare API token and account ID are read only on the server and are not returned to the browser.
 
 Customer wording in the offer is not requested from the model. `chooseDraft` is called with an empty model draft, so the text is the deterministic template built from the priced lines. Prices come only from `priceEnquiry`.
 
-## Free-tier data handling\n\nGoogle's terms distinguish Unpaid Services and Paid Services. For users in the EEA, Switzerland or UK, Google applies the Paid Services data-use protections even when unpaid quota is used: prompts and responses are not used to improve Google's products, and are processed under the applicable data-processing terms. However, the same terms separately require Paid Services when making an API Client available to users in the EEA, Switzerland or UK. Therefore this free-tier integration must remain an isolated development test and must not be used to serve Offerline to EEA customers. The pasted enquiry can contain names, phone numbers, email addresses, addresses, vehicle details, and other personal data. Do not use real customer enquiries in this Preview test.\n\n## What is stored in Supabase
+## Free allowance and fallback behavior
+
+Cloudflare Workers AI Free includes 10,000 Neurons per day, resetting at 00:00 UTC. Once the allowance or available model capacity is exhausted, requests fail. Offerline does not switch providers, upgrade billing, retry on a paid model, or create a paid fallback. Limits, pricing, and model availability can change; check Cloudflare's current pricing and dashboard.
+
+Cloudflare's model listing marks the default model as Zero Data Retention. That model-level designation should not be treated as a complete AVG/GDPR assessment. Before launch, review Cloudflare's current terms, DPA, international data-transfer mechanism, region/processing details, and applicable retention controls. Do not use real customer enquiries in Preview tests.
+
+## What is stored in Supabase
 
 In the existing Supabase project, after `supabase/offerline.sql` has been applied:
 
@@ -32,7 +40,7 @@ In the existing Supabase project, after `supabase/offerline.sql` has been applie
 
 `anon` cannot read these tables. A signed-in user can select only rows for a business they belong to. Writes go through the API with the service role.
 
-## How long it is kept
+## How long Offerline keeps data
 
 There is no retention timer. Rows stay until they are deleted.
 
@@ -42,7 +50,7 @@ Deleting the business row cascades memberships, services, modifiers, enquiries, 
 
 ## What has to be checked before launch
 
-1. The Google Gemini terms that apply to this API key: retention, training use, and whether a data-processing agreement is required. Confirm that in the Google Gemini console or contract. This repository does not set those terms.
+1. Cloudflare's current terms and DPA, including the applicable international data-transfer mechanism, data processing locations, and retention controls.
 2. The Supabase region, backup retention, and data-processing terms for the existing project.
 3. Who the controller is for the enquiry text. Offerline stores it for the business that pastes it.
 4. How long the business wants enquiries kept. The product does not expire them on its own.
@@ -50,4 +58,4 @@ Deleting the business row cascades memberships, services, modifiers, enquiries, 
 
 ## Tests
 
-Automated tests use invented strings such as `enquiry a` and `Please valet the car`. They do not call Google Gemini or the production database.
+Automated tests use invented strings such as `enquiry a` and `Please valet the car`. They do not call Cloudflare Workers AI or the production database.
