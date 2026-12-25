@@ -2,6 +2,8 @@ import test, { describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 
+process.env.SUPABASE_URL = 'https://offerline-test.supabase.co';
+process.env.SUPABASE_PUBLISHABLE_KEY = 'test-publishable-key';
 process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role';
 process.env.XAI_API_KEY = 'test-xai';
 process.env.XAI_MODEL = 'test-model';
