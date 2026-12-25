@@ -131,12 +131,12 @@ language sql
 stable
 security definer
 set search_path = public
-as $
+as $$
   select exists (
     select 1 from public.memberships
     where business_id = bid and user_id = (select auth.uid())
   );
-$;
+$$;
 
 revoke all on function private.is_member(uuid) from public, anon;
 grant execute on function private.is_member(uuid) to authenticated;
