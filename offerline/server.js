@@ -627,3 +627,52 @@ export async function handleQuickQuote(req, res) {
   await audit(ctx.business.id,ctx.user.id,'offer_drafted',inserted[0].id,{draft_source:'ai_estimate',line_count:snapshot.lines.length});
   return json(res,201,offerBody(inserted[0],{raw_text:raw}));
 }
+
+
+export async function handleUpdateQuickDraft(req,res) {
+  if (req.method !== 'PATCH') return json(res,405,{error:'Method not allowed.'});
+  const ctx=await ownerContext(req);
+  const id=req.query?.id;
+  if (!isUuid(id)) return json(res,400,{error:'Unknown offer.'});
+  const body=await readJson(req);
+  if (!Number.isInteger(body.version) || !Array.isArray(body.unit_prices_cents)) return json(res,400,{error:'Please refresh the quote and try again.'});
+  const rows=await sb('offers?id=eq.'+id+'&select=*');
+  const current=requireSameBusiness(rows[0],ctx.business.id);
+  if (!current || current.status!=='pending_approval') return json(res,404,{error:'This draft is no longer editable.'});
+  if (current.version!==body.version) return json(res,409,{error:'This draft changed. Refresh it before editing prices.'});
+  const snapshot={...current.snapshot};
+  if (!Array.isArray(snapshot.lines) || body.unit_prices_cents.length!==snapshot.lines.length) return json(res,400,{error:'The quote lines changed. Refresh and try again.'});
+  let total=0;
+  snapshot.lines=snapshot.lines.map((line,index)=>{
+    const unitPrice=body.unit_prices_cents[index];
+    if (!Number.isInteger(unitPrice) || unitPrice<0 || unitPrice>100000000) throw fail(400,'Enter a valid price for every line.');
+    const quantity=Number(line.quantity||1);
+    const amount=unitPrice*quantity;
+    if (!Number.isSafeInteger(amount) || amount>1000000000) throw fail(400,'One of the line totals is too high.');
+    total+=amount;
+    return {...line,unit_cents:unitPrice,amount_cents:amount,price_origin:'business_adjusted'};
+  });
+  if (!Number.isSafeInteger(total) || total>1000000000) throw fail(400,'The quotation total is too high.');
+  snapshot.total_cents=total;
+  const nl=snapshot.language!=='en';
+  const money=value=>'€ '+(value/100).toLocaleString(nl?'nl-NL':'en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const lines=snapshot.lines.map(line=>line.label+' — '+line.quantity+' × '+money(line.unit_cents)+' = '+money(line.amount_cents));
+  snapshot.draft=[
+    snapshot.title|| (nl?'Offerte':'Quotation'),'',
+    snapshot.intro||'',
+    '',...lines,'',
+    (nl?'Totaal excl. btw: ':'Subtotal excl. VAT: ')+money(total),
+    nl?'Btw wordt vastgesteld na controle van de toepasselijke regeling.':'VAT will be confirmed after checking the applicable tax treatment.',
+    '',
+    snapshot.assumptions?.length?(nl?'Aannames en controlepunten:':'Assumptions and items to confirm:')+'\\n'+snapshot.assumptions.map(x=>'• '+x).join('\\n'):'',
+    snapshot.open_questions?.length?(nl?'Nog te bevestigen:':'Still to confirm:')+'\\n'+snapshot.open_questions.map(x=>'• '+x).join('\\n'):'',
+    '',
+    nl?'Deze offerte is een concept en wordt pas definitief na controle en goedkeuring door de ondernemer.':'This quotation is a draft and becomes final only after review and approval by the business.'
+  ].filter(Boolean).join('\\n');
+  const updated=await sb('offers?id=eq.'+id+'&business_id=eq.'+ctx.business.id+'&version=eq.'+body.version+'&status=eq.pending_approval',{
+    method:'PATCH',body:{snapshot,total_cents:total,version:body.version+1}
+  });
+  if (!updated.length) return json(res,409,{error:'This draft changed. Refresh it before editing prices.'});
+  await audit(ctx.business.id,ctx.user.id,'offer_prices_updated',id,{line_count:snapshot.lines.length});
+  return json(res,200,offerBody(updated[0],null));
+}
