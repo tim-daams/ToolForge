@@ -7,8 +7,19 @@ import {
 
 const SUPABASE_URL = process.env.SUPABASE_URL || 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
-export const XAI_TIMEOUT_MS = 6000;
+export const AUTH_TIMEOUT_MS = 4000;
+export const DATA_TIMEOUT_MS = 4000;
+export const XAI_TIMEOUT_MS = 8000;
+// New paste waits on these steps one after another. Card reads run in parallel and count as one.
+// auth + membership + card + enquiry lookup + rate limit + claim + offer + extraction + status + audit = 1 + 9.
+export const PASTE_DATA_CALLS = 9;
+export function pasteBudgetMs() {
+  return AUTH_TIMEOUT_MS + PASTE_DATA_CALLS * DATA_TIMEOUT_MS + XAI_TIMEOUT_MS;
+}
+// Pro Fluid default is 300s and the Pro maximum is 800s. 60s covers the timeout sum with margin.
+export const FUNCTION_MAX_DURATION_S = 60;
 const APP_URL = process.env.APP_URL || 'https://toolforge.agency';
+// Links use this origin, which is already the public site. Set APP_URL only to that same origin.
 
 export function json(res, status, body) {
   res.setHeader('Cache-Control', 'no-store');
@@ -41,7 +52,7 @@ async function sb(path, { method = 'GET', body, prefer } = {}) {
       Prefer: prefer || 'return=representation'
     },
     body: body == null ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(8000)
+    signal: AbortSignal.timeout(DATA_TIMEOUT_MS)
   });
   const text = await response.text();
   let data = null;
@@ -59,7 +70,7 @@ export async function getUser(req) {
   if (!token) return null;
   const response = await fetch(SUPABASE_URL + '/auth/v1/user', {
     headers: { apikey: SUPABASE_PUBLISHABLE_KEY, Authorization: 'Bearer ' + token },
-    signal: AbortSignal.timeout(5000)
+    signal: AbortSignal.timeout(AUTH_TIMEOUT_MS)
   });
   if (!response.ok) return null;
   const user = await response.json();
@@ -231,26 +242,12 @@ export async function handleCard(req, res) {
   const normalized = normalizeCard(body);
   if (normalized.error) return json(res, 400, { error: normalized.error });
   const card = normalized.card;
-  await sb('businesses?id=eq.' + ctx.business.id, { method: 'PATCH', body: { minimum_cents: card.minimum_cents }, prefer: 'return=minimal' });
-  const codes = card.services.map(service => service.code);
-  const existingCodes = new Set(ctx.services.map(service => service.code));
-  for (const service of card.services) {
-    if (existingCodes.has(service.code)) {
-      await sb('services?business_id=eq.' + ctx.business.id + '&code=eq.' + service.code, { method: 'PATCH', body: service, prefer: 'return=minimal' });
-    } else {
-      await sb('services', { method: 'POST', body: { ...service, business_id: ctx.business.id }, prefer: 'return=minimal' });
-    }
-  }
-  for (const previous of ctx.services) {
-    if (!codes.includes(previous.code) && previous.active) {
-      await sb('services?id=eq.' + previous.id, { method: 'PATCH', body: { active: false }, prefer: 'return=minimal' });
-    }
-  }
-  await sb('modifiers?business_id=eq.' + ctx.business.id, { method: 'DELETE', prefer: 'return=minimal' });
-  if (card.modifiers.length) {
-    await sb('modifiers', { method: 'POST', body: card.modifiers.map(mod => ({ ...mod, business_id: ctx.business.id })), prefer: 'return=minimal' });
-  }
-  await audit(ctx.business.id, ctx.user.id, 'card_saved', ctx.business.id, { services: codes.length, modifiers: card.modifiers.length });
+  await sb('rpc/offerline_save_card', {
+    method: 'POST',
+    body: { p_business: ctx.business.id, p_minimum: card.minimum_cents, p_services: card.services, p_modifiers: card.modifiers },
+    prefer: 'return=minimal'
+  });
+  await audit(ctx.business.id, ctx.user.id, 'card_saved', ctx.business.id, { services: card.services.length, modifiers: card.modifiers.length });
   const loaded = await loadCard(ctx.business.id);
   return json(res, 200, { business: loaded.business, services: loaded.services, modifiers: loaded.modifiers });
 }
@@ -301,6 +298,8 @@ export async function handlePaste(req, res) {
     return json(res, 502, { error: validated.error, enquiry_id: claim.enquiry_id });
   }
   const priced = priceEnquiry(card, validated.value);
+  // Customer wording stays on the deterministic template. A model draft is not requested:
+  // this version makes one extraction call, and every amount comes from priceEnquiry.
   const draft = chooseDraft('', ctx.business.name, validated.value.language, priced);
   const snapshot = { ...priced, language: validated.value.language, timing_note: validated.value.timing_note, location_text: validated.value.location_text, open_questions: validated.value.open_questions, draft: draft.text, draft_source: draft.source };
   let offers;
@@ -363,7 +362,7 @@ export async function handleDecide(req, res) {
   const updated = await sb('offers?' + filter, { method: 'PATCH', body: patch });
   if (!updated.length) return json(res, 409, { error: 'This offer changed. Reload it and decide again.' });
   await audit(ctx.business.id, ctx.user.id, 'offer_' + body.action, id, { version: next.version });
-  const link = token ? APP_URL.replace(/\/$/, '') + '/offerline/o?t=' + token : null;
+  const link = token ? APP_URL.replace(/\/$/, '') + '/offerline/o#t=' + token : null;
   return json(res, 200, { ...offerBody(updated[0], null), link, emailed: false, time_reserved: false });
 }
 
@@ -374,9 +373,15 @@ async function offerByToken(token) {
   return offers[0] || null;
 }
 
-export async function handlePublicGet(req, res) {
-  if (req.method !== 'GET') return json(res, 405, { error: 'Method not allowed.' });
-  const offer = await offerByToken(req.query?.token);
+function offerToken(body) {
+  const token = String(body?.token || '');
+  return /^[A-Za-z0-9_-]{32,120}$/.test(token) ? token : null;
+}
+
+export async function handlePublicView(req, res) {
+  if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
+  const body = await readJson(req);
+  const offer = await offerByToken(offerToken(body));
   if (!offer || !['approved', 'accepted'].includes(offer.status)) return json(res, 404, { error: 'Offer not found.' });
   const businesses = await sb('businesses?id=eq.' + offer.business_id + '&select=name&limit=1');
   return json(res, 200, publicView(offer, businesses[0]?.name || 'Offer', Date.now()));
@@ -384,8 +389,9 @@ export async function handlePublicGet(req, res) {
 
 export async function handleAccept(req, res) {
   if (req.method !== 'POST') return json(res, 405, { error: 'Method not allowed.' });
-  const token = req.query?.token;
-  if (!/^[A-Za-z0-9_-]{32,120}$/.test(token || '')) return json(res, 404, { error: 'Offer not found.' });
+  const body = await readJson(req);
+  const token = offerToken(body);
+  if (!token) return json(res, 404, { error: 'Offer not found.' });
   const rows = await sb('rpc/offerline_accept', { method: 'POST', body: { p_token_hash: hashToken(token) } });
   const outcome = Array.isArray(rows) ? rows[0] : rows;
   if (!outcome || outcome.result === 'not_found' || outcome.result === 'not_open') return json(res, 404, { error: 'Offer not found.' });
@@ -398,6 +404,19 @@ export async function handleAccept(req, res) {
     snapshot: outcome.snapshot || {},
     business_id: outcome.business_id
   }, businesses[0]?.name || 'Offer', Date.now()));
+}
+
+export async function handleDeleteEnquiry(req, res) {
+  if (req.method !== 'DELETE') return json(res, 405, { error: 'Method not allowed.' });
+  const ctx = await ownerContext(req);
+  const id = req.query?.id;
+  if (!isUuid(id)) return json(res, 400, { error: 'Unknown enquiry.' });
+  const rows = await sb('enquiries?id=eq.' + id + '&select=id,business_id');
+  const enquiry = requireSameBusiness(rows[0], ctx.business.id);
+  if (!enquiry) return json(res, 404, { error: 'Enquiry not found.' });
+  await sb('enquiries?id=eq.' + id + '&business_id=eq.' + ctx.business.id, { method: 'DELETE', prefer: 'return=minimal' });
+  await audit(ctx.business.id, ctx.user.id, 'enquiry_deleted', id, {});
+  return json(res, 200, { deleted: true });
 }
 
 export function sendError(res, error) {

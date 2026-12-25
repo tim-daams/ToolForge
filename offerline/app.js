@@ -97,8 +97,9 @@ function renderResult(offer) {
   const lines = (snap.lines || []).map(line => '<div class="line ' + (line.kind === 'unpriced' ? 'open' : '') + '"><span>' + esc(line.label) + (line.quantity ? ' × ' + esc(line.quantity) : '') + '</span><span>' + esc(line.kind === 'priced' ? euros(line.amount_cents) : 'not priced') + '</span></div>').join('');
   const blockers = (snap.blockers || []).length ? '<p class="notice error">Unpriced: ' + esc(snap.blockers.join(', ')) + '</p>' : '';
   const link = offer.link ? '<p class="linkbox">Link, not emailed: <a href="' + esc(offer.link) + '">' + esc(offer.link) + '</a></p>' : '';
-  $('result').innerHTML = lines + blockers + '<pre>' + esc(snap.draft || '') + '</pre>' + link + '<p class="muted">Draft source: ' + esc(snap.draft_source || 'unknown') + '. No email was sent. No time was booked.</p><div class="actions"><button type="button" data-act="approve">Approve</button><button type="button" class="quiet" data-act="approve_partial">Approve without a total</button><button type="button" class="quiet" data-act="hold">Hold</button></div>';
+  $('result').innerHTML = lines + blockers + '<pre>' + esc(snap.draft || '') + '</pre>' + link + '<p class="muted">Draft source: ' + esc(snap.draft_source || 'unknown') + '. No email was sent. No time was booked.</p><div class="actions"><button type="button" data-act="approve">Approve</button><button type="button" class="quiet" data-act="approve_partial">Approve without a total</button><button type="button" class="quiet" data-act="hold">Hold</button><button type="button" class="quiet" data-act="delete">Delete enquiry</button></div>';
   $('result').dataset.id = offer.id;
+  $('result').dataset.enquiry = offer.enquiry_id || '';
   $('result').dataset.version = String(offer.version);
 }
 
@@ -151,6 +152,16 @@ $('price').addEventListener('click', async () => {
 $('result').addEventListener('click', async event => {
   const action = event.target?.dataset?.act;
   if (!action) return;
+  if (action === 'delete') {
+    if (!window.confirm('Delete this enquiry and its offer from Offerline? Nothing is emailed.')) return;
+    try {
+      await api('/api/offerline/enquiries/' + $('result').dataset.enquiry, { method: 'DELETE' });
+      $('result').replaceChildren();
+      notice('Enquiry deleted.');
+      await refresh();
+    } catch (error) { notice(error.message, true); }
+    return;
+  }
   try {
     const decided = await api('/api/offerline/offers/' + $('result').dataset.id + '/decide', { method: 'POST', body: JSON.stringify({ action, version: Number($('result').dataset.version) }) });
     if (!decided.snapshot) {

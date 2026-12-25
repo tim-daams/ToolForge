@@ -188,7 +188,8 @@ grant usage, select on sequence public.audit_log_id_seq to service_role;
 -- One transaction: the first caller inserts the enquiry as extracting.
 -- A concurrent caller with the same key locks that row and gets claimed = false.
 -- claimed_at is a lease. PostgREST cannot keep a transaction open during extraction,
--- so a crashed attempt can be continued after 45 seconds without inserting a second row.
+-- so a crashed attempt can be continued after 90 seconds without inserting a second row.
+-- 90 seconds is longer than the 60 second Pro function limit.
 create or replace function public.offerline_claim_enquiry(p_business uuid, p_key text, p_raw text)
 returns table (enquiry_id uuid, enquiry_status text, claimed boolean)
 language plpgsql
@@ -230,7 +231,7 @@ begin
     return next;
     return;
   end if;
-  if existing.status = 'extracting' and existing.claimed_at > now() - interval '45 seconds' then
+  if existing.status = 'extracting' and existing.claimed_at > now() - interval '90 seconds' then
     enquiry_id := existing.id;
     enquiry_status := existing.status;
     claimed := false;
@@ -300,9 +301,68 @@ begin
 end;
 $$;
 
+-- One transaction: minimum, services and modifiers commit together or not at all.
+create or replace function public.offerline_save_card(p_business uuid, p_minimum integer, p_services jsonb, p_modifiers jsonb)
+returns void
+language plpgsql
+security invoker
+set search_path = public
+as $$
+declare
+  item jsonb;
+  svc_code text;
+  codes text[] := array[]::text[];
+  mod_codes text[] := array[]::text[];
+begin
+  if p_minimum is null or p_minimum < 0 or p_minimum > 100000000 then
+    raise exception 'Invalid minimum' using errcode = '22023';
+  end if;
+  if jsonb_typeof(coalesce(p_services, 'null'::jsonb)) <> 'array'
+     or jsonb_typeof(coalesce(p_modifiers, 'null'::jsonb)) <> 'array' then
+    raise exception 'Invalid card' using errcode = '22023';
+  end if;
+  update public.businesses set minimum_cents = p_minimum where id = p_business;
+  if not found then
+    raise exception 'Business was not found' using errcode = 'P0002';
+  end if;
+  for item in select value from jsonb_array_elements(p_services) loop
+    svc_code := item->>'code';
+    if svc_code is null or svc_code !~ '^[a-z0-9_]{1,40}$' or svc_code = 'unknown' or svc_code = any(codes) then
+      raise exception 'Invalid service' using errcode = '22023';
+    end if;
+    codes := codes || svc_code;
+    insert into public.services (business_id, code, name, unit, price_cents, max_qty, active)
+    values (
+      p_business, svc_code, item->>'name', item->>'unit', (item->>'price_cents')::integer,
+      coalesce((item->>'max_qty')::integer, 1), coalesce((item->>'active')::boolean, true)
+    )
+    on conflict (business_id, code) do update set
+      name = excluded.name, unit = excluded.unit, price_cents = excluded.price_cents,
+      max_qty = excluded.max_qty, active = excluded.active;
+  end loop;
+  update public.services as svc set active = false
+  where svc.business_id = p_business and not (svc.code = any(codes));
+  delete from public.modifiers where business_id = p_business;
+  for item in select value from jsonb_array_elements(p_modifiers) loop
+    svc_code := item->>'code';
+    if svc_code is null or svc_code !~ '^[a-z0-9_]{1,40}$' or svc_code = any(mod_codes) then
+      raise exception 'Invalid modifier' using errcode = '22023';
+    end if;
+    mod_codes := mod_codes || svc_code;
+    insert into public.modifiers (business_id, code, name, kind, amount, applies_to, active)
+    values (
+      p_business, svc_code, item->>'name', item->>'kind', (item->>'amount')::integer,
+      coalesce(item->>'applies_to', '*'), coalesce((item->>'active')::boolean, true)
+    );
+  end loop;
+end;
+$$;
+
 revoke all on function public.offerline_claim_enquiry(uuid, text, text) from public, anon, authenticated;
 revoke all on function public.offerline_accept(text) from public, anon, authenticated;
+revoke all on function public.offerline_save_card(uuid, integer, jsonb, jsonb) from public, anon, authenticated;
 grant execute on function public.offerline_claim_enquiry(uuid, text, text) to service_role;
 grant execute on function public.offerline_accept(text) to service_role;
+grant execute on function public.offerline_save_card(uuid, integer, jsonb, jsonb) to service_role;
 
 notify pgrst, 'reload schema';

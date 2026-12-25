@@ -23,7 +23,7 @@ button.quiet{background:transparent;color:#d5e4f5;border:1px solid #31445f}
 .line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #243246;flex-wrap:wrap}
 .line span{min-width:0;overflow-wrap:anywhere}
 .line.open{color:#ffc58f}
-pre{white-space:pre-wrap;font-family:inherit;background:#0b1220;padding:12px;border-radius:10px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;background:#0b1220;padding:12px;border-radius:10px;max-width:100%}
 .linkbox{word-break:break-all}
 @media(max-width:800px){
   .row{grid-template-columns:1fr}

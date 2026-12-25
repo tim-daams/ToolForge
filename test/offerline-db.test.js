@@ -57,6 +57,7 @@ test('anon cannot read Offerline tables or call claim and accept', async () => {
   await assert.rejects(() => db.query('select * from public.enquiries'), /permission denied/i);
   await assert.rejects(() => db.query('select * from public.offerline_claim_enquiry($1,$2,$3)', [businessA, 'abcdefgh', 'text']), /permission denied/i);
   await assert.rejects(() => db.query('select * from public.offerline_accept($1)', ['hash']), /permission denied/i);
+  await assert.rejects(() => db.query("select public.offerline_save_card($1, 0, '[]'::jsonb, '[]'::jsonb)", [businessA]), /permission denied/i);
   await db.close();
 });
 
@@ -196,5 +197,53 @@ test('unknown cannot be stored as a service code and the sql applies twice', asy
   await db.exec(sql);
   const still = await db.query('select count(*)::int as n from public.enquiries');
   assert.equal(still.rows[0].n, 2);
+  await db.close();
+});
+
+test('a failed card save keeps the previous services, minimum and modifiers', async () => {
+  const db = await boot();
+  await asRole(db, 'service_role');
+  const services = JSON.stringify([{ code: 'valet', name: 'Valet', unit: 'job', price_cents: 7900, max_qty: 1, active: true }]);
+  const modifiers = JSON.stringify([{ code: 'weekend', name: 'Weekend', kind: 'fixed', amount: 2000, applies_to: '*', active: true }]);
+  await db.query('select public.offerline_save_card($1, 5000, $2::jsonb, $3::jsonb)', [businessA, services, modifiers]);
+  await assert.rejects(() => db.query('select public.offerline_save_card($1, 9000, $2::jsonb, $3::jsonb)', [
+    businessA,
+    JSON.stringify([{ code: 'unknown', name: 'Mystery', unit: 'job', price_cents: 100, max_qty: 1, active: true }]),
+    '[]'
+  ]), /Invalid service|check constraint|unknown/i);
+  const minimum = await db.query('select minimum_cents from public.businesses where id = $1', [businessA]);
+  assert.equal(minimum.rows[0].minimum_cents, 5000);
+  const stored = await db.query('select code, active from public.services where business_id = $1 order by code', [businessA]);
+  assert.deepEqual(stored.rows, [{ code: 'valet', active: true }]);
+  const mods = await db.query('select code from public.modifiers where business_id = $1', [businessA]);
+  assert.deepEqual(mods.rows.map(row => row.code), ['weekend']);
+  await db.query("select public.offerline_save_card($1, 0, $2::jsonb, '[]'::jsonb)", [
+    businessA,
+    JSON.stringify([{ code: 'call', name: 'Call', unit: 'job', price_cents: 2000, max_qty: 1, active: true }])
+  ]);
+  const after = await db.query('select code, active from public.services where business_id = $1 order by code', [businessA]);
+  assert.deepEqual(after.rows, [{ code: 'call', active: true }, { code: 'valet', active: false }]);
+  const gone = await db.query('select count(*)::int as n from public.modifiers where business_id = $1', [businessA]);
+  assert.equal(gone.rows[0].n, 0);
+  await db.close();
+});
+
+test('deleting an enquiry removes its offer and extraction and leaves the other tenant', async () => {
+  const db = await boot();
+  const ids = await db.query('select id, business_id, idempotency_key from public.enquiries');
+  const own = ids.rows.find(row => row.idempotency_key === 'key-aaaa');
+  const other = ids.rows.find(row => row.idempotency_key === 'key-bbbb');
+  await db.query("insert into public.offers (business_id, enquiry_id, snapshot) values ($1, $2, '{}'::jsonb)", [own.business_id, own.id]);
+  await db.query("insert into public.extractions (enquiry_id, business_id, model, payload) values ($1, $2, $3, '{}'::jsonb)", [own.id, own.business_id, 'test']);
+  await asRole(db, 'authenticated', userA);
+  await assert.rejects(() => db.query('delete from public.enquiries where id = $1', [own.id]), /permission denied/i);
+  await asRole(db, 'service_role');
+  await db.query('delete from public.enquiries where id = $1', [own.id]);
+  const offer = await db.query('select count(*)::int as n from public.offers where enquiry_id = $1', [own.id]);
+  const extraction = await db.query('select count(*)::int as n from public.extractions where enquiry_id = $1', [own.id]);
+  const kept = await db.query('select count(*)::int as n from public.enquiries where id = $1', [other.id]);
+  assert.equal(offer.rows[0].n, 0);
+  assert.equal(extraction.rows[0].n, 0);
+  assert.equal(kept.rows[0].n, 1);
   await db.close();
 });

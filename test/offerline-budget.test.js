@@ -1,19 +1,36 @@
-import test from 'node:test';
+import test, { describe } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { join } from 'node:path';
-import { XAI_TIMEOUT_MS } from '../offerline/server.js';
+
+process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role';
+process.env.XAI_API_KEY = 'test-xai';
+process.env.XAI_MODEL = 'test-model';
+process.env.OFFER_TOKEN_PEPPER = 'test-pepper';
+
+const {
+  XAI_TIMEOUT_MS, AUTH_TIMEOUT_MS, DATA_TIMEOUT_MS, FUNCTION_MAX_DURATION_S, pasteBudgetMs, handlePaste, sendError
+} = await import('../offerline/server.js');
+const { supabaseTargetStatus } = await import('./offerline-supabase-guard.js');
 
 const root = new URL('..', import.meta.url).pathname;
 
-test('the model call is shorter than the declared function budget, and there is only one', () => {
+test('the paste timeout sum fits the Pro function limit, and there is only one model call', () => {
   const route = readFileSync(join(root, 'api/offerline/enquiries.js'), 'utf8');
   const server = readFileSync(join(root, 'offerline/server.js'), 'utf8');
+  const sql = readFileSync(join(root, 'supabase/offerline.sql'), 'utf8');
   const maxDuration = Number(route.match(/maxDuration:\s*(\d+)/)[1]);
-  assert.equal(XAI_TIMEOUT_MS, 6000);
-  assert.ok(maxDuration * 1000 >= XAI_TIMEOUT_MS + 15000);
+  assert.equal(maxDuration, FUNCTION_MAX_DURATION_S);
+  assert.equal(FUNCTION_MAX_DURATION_S, 60);
+  assert.ok(FUNCTION_MAX_DURATION_S <= 800);
+  assert.equal(pasteBudgetMs(), AUTH_TIMEOUT_MS + 9 * DATA_TIMEOUT_MS + XAI_TIMEOUT_MS);
+  assert.ok(FUNCTION_MAX_DURATION_S * 1000 >= pasteBudgetMs() + 10000);
   assert.equal(server.split('https://api.x.ai/').length - 1, 1);
+  assert.match(sql, /interval '90 seconds'/);
+  assert.equal(supabaseTargetStatus('https://hhlgruvqbxzdtktlhhrt.supabase.co'), 'production');
+  assert.equal(supabaseTargetStatus('https://example-test.supabase.co'), 'separate');
+  assert.equal(supabaseTargetStatus(''), 'missing');
 });
 
 test('this branch does not change the existing site, Gemini routes or leads schema', () => {
@@ -33,7 +50,9 @@ test('this branch does not change the existing site, Gemini routes or leads sche
     || path === 'script.js'
     || path === 'account.js';
   const allowed = path => path === 'OFFERLINE_SETUP.md'
+    || path === 'OFFERLINE_PRIVACY.md'
     || path === 'package.json'
+    || path === '.github/workflows/offerline.yml'
     || path.startsWith('api/offerline/')
     || path.startsWith('offerline/')
     || path === 'supabase/offerline.sql'
@@ -42,4 +61,103 @@ test('this branch does not change the existing site, Gemini routes or leads sche
     assert.equal(forbidden(path), false, path);
     assert.equal(allowed(path), true, path);
   }
+});
+
+function response() {
+  return {
+    statusCode: 200, body: null, headers: {},
+    setHeader() {},
+    status(code) { this.statusCode = code; return this; },
+    json(body) { this.body = body; return this; }
+  };
+}
+
+const user = '11111111-1111-4111-8111-111111111111';
+const business = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+const enquiryId = 'dddddddd-dddd-4ddd-8ddd-dddddddddddd';
+const offerId = 'eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee';
+
+function extraction() {
+  return { language: 'en', requested_services: [{ code: 'valet', label: 'Valet', quantity: 1 }], timing_note: '', location_text: '', open_questions: [] };
+}
+
+describe('paste timing against mocked Supabase and xAI', { concurrency: false }, () => {
+  test('a paste with short mock latency finishes well inside the Pro limit', async () => {
+    globalThis.fetch = async (url, options = {}) => {
+      const target = String(url);
+      if (target.includes('api.x.ai')) {
+        await new Promise(resolve => setTimeout(resolve, 200));
+        return Response.json({ choices: [{ message: { content: JSON.stringify(extraction()) } }] });
+      }
+      await new Promise(resolve => setTimeout(resolve, 15));
+      if (target.includes('/auth/v1/user')) return Response.json({ id: user });
+      if (target.includes('/memberships?')) return Response.json([{ business_id: business, role: 'owner' }]);
+      if (target.includes('/businesses?')) return Response.json([{ id: business, name: 'Studio', locale: 'nl', minimum_cents: 0, currency: 'EUR' }]);
+      if (target.includes('/services?')) return Response.json([{ code: 'valet', name: 'Valet', unit: 'job', price_cents: 1000, max_qty: 1, active: true }]);
+      if (target.includes('/modifiers?')) return Response.json([]);
+      if (target.includes('idempotency_key')) return Response.json([]);
+      if (target.includes('created_at=gte')) return Response.json([]);
+      if (target.includes('rpc/offerline_claim_enquiry')) return Response.json([{ enquiry_id: enquiryId, enquiry_status: 'extracting', claimed: true }]);
+      if (target.includes('/offers') && options.method === 'POST') {
+        const sent = JSON.parse(options.body);
+        return Response.json([{ id: offerId, enquiry_id: enquiryId, business_id: business, status: 'pending_approval', version: 1, total_cents: sent.total_cents, snapshot: sent.snapshot }]);
+      }
+      return new Response('', { status: 201 });
+    };
+    const started = Date.now();
+    const res = response();
+    try {
+      await handlePaste({
+        method: 'POST',
+        headers: { authorization: 'Bearer token', 'idempotency-key': 'latencykey1' },
+        body: { text: 'Please valet the car.' }
+      }, res);
+    } catch (error) { sendError(res, error); }
+    const elapsed = Date.now() - started;
+    assert.equal(res.statusCode, 201, JSON.stringify(res.body));
+    assert.equal(res.body.snapshot.draft_source, 'template');
+    assert.equal(res.body.snapshot.total_cents, 1000);
+    assert.ok(elapsed < 5000, String(elapsed));
+    assert.ok(elapsed < FUNCTION_MAX_DURATION_S * 1000);
+  });
+
+  test('a hung model call aborts inside the function limit and does not leave the route running', async () => {
+    let failed = false;
+    globalThis.fetch = async (url, options = {}) => {
+      const target = String(url);
+      if (target.includes('api.x.ai')) {
+        await new Promise((resolve, reject) => {
+          const timer = setTimeout(resolve, 120000);
+          options.signal.addEventListener('abort', () => {
+            clearTimeout(timer);
+            reject(Object.assign(new Error('The operation was aborted'), { name: 'TimeoutError' }));
+          });
+        });
+      }
+      if (target.includes('/auth/v1/user')) return Response.json({ id: user });
+      if (target.includes('/memberships?')) return Response.json([{ business_id: business, role: 'owner' }]);
+      if (target.includes('/businesses?')) return Response.json([{ id: business, name: 'Studio', locale: 'nl', minimum_cents: 0, currency: 'EUR' }]);
+      if (target.includes('/services?')) return Response.json([{ code: 'valet', name: 'Valet', unit: 'job', price_cents: 1000, max_qty: 1, active: true }]);
+      if (target.includes('/modifiers?')) return Response.json([]);
+      if (target.includes('idempotency_key')) return Response.json([]);
+      if (target.includes('created_at=gte')) return Response.json([]);
+      if (target.includes('rpc/offerline_claim_enquiry')) return Response.json([{ enquiry_id: enquiryId, enquiry_status: 'extracting', claimed: true }]);
+      if (options.method === 'PATCH' && target.includes('status=eq.extracting')) failed = true;
+      return new Response(null, { status: 204 });
+    };
+    const started = Date.now();
+    const res = response();
+    try {
+      await handlePaste({
+        method: 'POST',
+        headers: { authorization: 'Bearer token', 'idempotency-key': 'latencykey2' },
+        body: { text: 'Please valet the car.' }
+      }, res);
+    } catch (error) { sendError(res, error); }
+    const elapsed = Date.now() - started;
+    assert.equal(res.statusCode, 502, JSON.stringify(res.body));
+    assert.equal(failed, true);
+    assert.ok(elapsed >= XAI_TIMEOUT_MS - 500, String(elapsed));
+    assert.ok(elapsed < FUNCTION_MAX_DURATION_S * 1000, String(elapsed));
+  }, { timeout: 20000 });
 });

@@ -8,10 +8,11 @@ Offerline does not call `api/frontier-ai.js` or `api/frontier-audit.js`. Those s
 
 Open the SQL editor and run the whole file `supabase/offerline.sql`.
 
-That file creates the Offerline tables, forces row level security, and adds two functions:
+That file creates the Offerline tables, forces row level security, and adds three functions:
 
-- `offerline_claim_enquiry` inserts one row per business and idempotency key. A second caller locks that row and gets `claimed = false`. The same key never inserts a second enquiry, offer, or extraction. If a claim is still inside its 45 second lease, the retry is told to wait. After that, or if the offer was never stored, the same key continues the original text instead of starting another enquiry.
+- `offerline_claim_enquiry` inserts one row per business and idempotency key. A second caller locks that row and gets `claimed = false`. The same key never inserts a second enquiry, offer, or extraction. If a claim is still inside its 90 second lease, the retry is told to wait. After that, or if the offer was never stored, the same key continues the original text instead of starting another enquiry. The lease is longer than the 60 second function limit.
 - `offerline_accept` updates an offer only when it is `approved` and `expires_at` is still in the future. A second call reports a repeat. An expired row stays `approved`.
+- `offerline_save_card` updates the minimum, services, and modifiers in one transaction. A failed save leaves the previous card in place.
 
 `anon` and `authenticated` cannot execute those functions and cannot insert into the tables. `authenticated` can select only rows for businesses they belong to. `service_role` is the role the API uses.
 
@@ -35,24 +36,35 @@ Add these. Do not commit the values, and do not replace variables that are alrea
 | `OFFER_TOKEN_PEPPER` | Yes, before approval can mint a link | Long random string mixed into the offer-token hash. |
 | `SUPABASE_URL` | No | Defaults to the project URL already used by the site. |
 | `SUPABASE_PUBLISHABLE_KEY` | No | Defaults to the publishable key already in the site. |
-| `APP_URL` | No | Defaults to `https://toolforge.agency`. Used only to build the copyable link. |
+| `APP_URL` | No | Defaults to `https://toolforge.agency`, the origin already used by the site (`README.md`, canonical links, and `sitemap.xml`). Customer links are `APP_URL/offerline/o#t=...`. Set this only if that public origin changes. Do not point it at a new domain, and do not change the DNS records from this setting. |
 
-The enquiry route declares `maxDuration` of 30 seconds. The xAI request aborts after 6 seconds, so the model call is not the same length as the function budget. On a Hobby plan the platform can still stop a function at 10 seconds. Confirm the project plan allows the declared 30 seconds before relying on a slow extraction. There is no second model call.
+The enquiry route sets `maxDuration` to 60 seconds. On Vercel Pro, Fluid compute defaults to 300 seconds and allows up to 800 seconds (1,800 seconds is a separate beta). The explicit 60 second limit is below that Pro maximum. It is not a Hobby cap. Docs checked 16 December 2026: [function duration](https://vercel.com/docs/functions/configuring-functions/duration) and [limits](https://vercel.com/docs/functions/limitations).
 
-The copyable link puts the offer token in the query string (`/offerline/o?t=...`). Server and proxy logs can store that URL. Only a hash of the token is stored in the database. There is no email channel in this version, so the link cannot be moved out of the URL yet.
+The code's own worst case for one paste is 48 seconds: 4 seconds for the auth check, nine 4 second database calls, and one 8 second xAI call. The route allows 60 seconds, so those timeouts finish before Vercel kills the invocation. A local test with mocked calls measures a normal paste in well under 5 seconds, and a hung model call aborting at 8 seconds. That measurement does not call the production Supabase project or xAI. There is no second model call.
 
-Saving a rate card deletes modifiers and then inserts the new ones. Those are two requests. If the second fails, the card has no modifiers until the next successful save.
+The copyable link puts the offer token in the URL fragment (`#t=`), not the query string and not the API path. The browser does not send a fragment to Vercel, so the document request is `/offerline/o`. The page then posts the token in a JSON body to `/api/offerline/public/view` and `/api/offerline/public/accept`. Access logs that record only the URL do not receive the token. A log drain that stores request bodies would. The server does not write the token to a log line. Only a hash of the token is stored. Acceptance is still the single SQL update.
+
+Saving a rate card is one database function. A failure rolls the whole card back.
 
 Do not add Google Calendar, email, n8n or payment keys for this version. Those paths are not built.
+
+Customer data sent to xAI, what is stored, retention, and deletion are written in [OFFERLINE_PRIVACY.md](OFFERLINE_PRIVACY.md).
+
+## Tests in GitHub
+
+`.github/workflows/offerline.yml` runs `npm test` on every pull request and on pushes to `feature/offerline-mvp`. That job uses the local Postgres build in the tests. It has no Supabase or xAI secrets.
+
+A second job runs only when the repository variable `OFFERLINE_RUN_SUPABASE_TESTS` is `true`. It refuses the production host `hhlgruvqbxzdtktlhhrt` and does not connect or run SQL. To use a separate test project later: create a new Supabase project, run `supabase/offerline.sql` there yourself, store its URL in the secret `OFFERLINE_TEST_SUPABASE_URL`, and set the variable. Do not put the production URL in that secret. Do not use real customer messages.
 
 ## 3. What you can try after both steps
 
 1. Open `/offerline` and sign in with a Supabase Auth user.
 2. Create the business.
 3. Save a rate card. Prices are integer cents.
-4. Paste an enquiry. The same `Idempotency-Key` cannot create a second enquiry, extraction, or offer. A retry during the 45 second lease returns “already being processed”. After that, the same key continues the same enquiry.
-5. Approve, or approve without a total when a line has no rate. Copy the link. Status is `approved`, not sent.
+4. Paste an enquiry. The same `Idempotency-Key` cannot create a second enquiry, extraction, or offer. A retry during the 90 second lease returns "already being processed". After that, the same key continues the same enquiry.
+5. Approve, or approve without a total when a line has no rate. Copy the link. The token is after `#`, not in `?t=`. Status is `approved`, not sent. The wording is the template, not a second model draft.
 6. Open the link. Accept once. A second accept does not book anything, because nothing is booked. An expired link is refused.
+7. Delete the enquiry from the owner page when it should not be kept. That removes the enquiry, the extraction, and the offer.
 
 The public page and the owner page both say that no email is sent and no time is reserved.
 

@@ -1,5 +1,8 @@
-const params = new URLSearchParams(location.search);
-const token = params.get('t') || '';
+function offerToken() {
+  const hash = location.hash.startsWith('#') ? location.hash.slice(1) : location.hash;
+  return new URLSearchParams(hash).get('t') || '';
+}
+const token = offerToken();
 const $ = id => document.getElementById(id);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 function paint(offer) {
@@ -18,14 +21,22 @@ function paint(offer) {
 }
 async function load() {
   if (!token) { $('notice').textContent = 'Missing offer link.'; return; }
-  const response = await fetch('/api/offerline/public/' + encodeURIComponent(token));
+  const response = await fetch('/api/offerline/public/view', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token })
+  });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) { $('notice').textContent = body.error || 'Offer not found.'; $('notice').classList.add('error'); return; }
   paint(body);
 }
 $('accept').addEventListener('click', async () => {
   $('accept').disabled = true;
-  const response = await fetch('/api/offerline/public/' + encodeURIComponent(token) + '/accept', { method: 'POST' });
+  const response = await fetch('/api/offerline/public/accept', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ token })
+  });
   const body = await response.json().catch(() => ({}));
   $('accept').disabled = false;
   if (!response.ok) { $('notice').textContent = body.error || 'Could not accept.'; $('notice').classList.add('error'); return; }

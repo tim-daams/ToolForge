@@ -1,0 +1,35 @@
+name: Offerline
+
+on:
+  pull_request:
+  push:
+    branches:
+      - feature/offerline-mvp
+
+jobs:
+  tests:
+    name: Offerline tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: npm install --no-audit --no-fund --no-package-lock
+      - name: Test
+        run: npm test
+
+  supabase-test-project:
+    name: Separate Supabase test project guard
+    runs-on: ubuntu-latest
+    if: vars.OFFERLINE_RUN_SUPABASE_TESTS == 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refuse the production project
+        env:
+          OFFERLINE_TEST_SUPABASE_URL: ${{ secrets.OFFERLINE_TEST_SUPABASE_URL }}
+        run: node test/offerline-supabase-guard.js
