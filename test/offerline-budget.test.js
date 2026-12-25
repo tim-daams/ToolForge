@@ -5,12 +5,12 @@ import { execSync } from 'node:child_process';
 import { join } from 'node:path';
 
 process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role';
-process.env.XAI_API_KEY = 'test-xai';
-process.env.XAI_MODEL = 'test-model';
+process.env.OFFERLINE_GEMINI_API_KEY = 'test-gemini';
+process.env.OFFERLINE_GEMINI_MODEL = 'test-model';
 process.env.OFFER_TOKEN_PEPPER = 'test-pepper';
 
 const {
-  XAI_TIMEOUT_MS, AUTH_TIMEOUT_MS, DATA_TIMEOUT_MS, FUNCTION_MAX_DURATION_S, pasteBudgetMs, handlePaste, sendError
+  GEMINI_TIMEOUT_MS, AUTH_TIMEOUT_MS, DATA_TIMEOUT_MS, FUNCTION_MAX_DURATION_S, pasteBudgetMs, handlePaste, sendError
 } = await import('../offerline/server.js');
 const { supabaseTargetStatus } = await import('./offerline-supabase-guard.js');
 
@@ -24,9 +24,9 @@ test('the paste timeout sum fits the Pro function limit, and there is only one m
   assert.equal(maxDuration, FUNCTION_MAX_DURATION_S);
   assert.equal(FUNCTION_MAX_DURATION_S, 60);
   assert.ok(FUNCTION_MAX_DURATION_S <= 800);
-  assert.equal(pasteBudgetMs(), AUTH_TIMEOUT_MS + 9 * DATA_TIMEOUT_MS + XAI_TIMEOUT_MS);
+  assert.equal(pasteBudgetMs(), AUTH_TIMEOUT_MS + 9 * DATA_TIMEOUT_MS + GEMINI_TIMEOUT_MS);
   assert.ok(FUNCTION_MAX_DURATION_S * 1000 >= pasteBudgetMs() + 10000);
-  assert.equal(server.split('https://api.x.ai/').length - 1, 1);
+  assert.equal(server.split('https://generativelanguage.googleapis.com/').length - 1, 1);
   assert.match(sql, /interval '90 seconds'/);
   assert.equal(supabaseTargetStatus('https://hhlgruvqbxzdtktlhhrt.supabase.co'), 'production');
   assert.equal(supabaseTargetStatus('https://example-test.supabase.co'), 'separate');
@@ -81,13 +81,13 @@ function extraction() {
   return { language: 'en', requested_services: [{ code: 'valet', label: 'Valet', quantity: 1 }], timing_note: '', location_text: '', open_questions: [] };
 }
 
-describe('paste timing against mocked Supabase and xAI', { concurrency: false }, () => {
+describe('paste timing against mocked Supabase and Gemini', { concurrency: false }, () => {
   test('a paste with short mock latency finishes well inside the Pro limit', async () => {
     globalThis.fetch = async (url, options = {}) => {
       const target = String(url);
-      if (target.includes('api.x.ai')) {
+      if (target.includes('generativelanguage.googleapis.com')) {
         await new Promise(resolve => setTimeout(resolve, 200));
-        return Response.json({ choices: [{ message: { content: JSON.stringify(extraction()) } }] });
+        return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(extraction()) }] } }] });
       }
       await new Promise(resolve => setTimeout(resolve, 15));
       if (target.includes('/auth/v1/user')) return Response.json({ id: user });
@@ -125,7 +125,7 @@ describe('paste timing against mocked Supabase and xAI', { concurrency: false },
     let failed = false;
     globalThis.fetch = async (url, options = {}) => {
       const target = String(url);
-      if (target.includes('api.x.ai')) {
+      if (target.includes('generativelanguage.googleapis.com')) {
         await new Promise((resolve, reject) => {
           const timer = setTimeout(resolve, 120000);
           options.signal.addEventListener('abort', () => {
@@ -157,7 +157,7 @@ describe('paste timing against mocked Supabase and xAI', { concurrency: false },
     const elapsed = Date.now() - started;
     assert.equal(res.statusCode, 502, JSON.stringify(res.body));
     assert.equal(failed, true);
-    assert.ok(elapsed >= XAI_TIMEOUT_MS - 500, String(elapsed));
+    assert.ok(elapsed >= GEMINI_TIMEOUT_MS - 500, String(elapsed));
     assert.ok(elapsed < FUNCTION_MAX_DURATION_S * 1000, String(elapsed));
   }, { timeout: 20000 });
 });
