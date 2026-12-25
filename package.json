@@ -2,6 +2,9 @@
   "name": "toolforge-site",
   "private": true,
   "type": "module",
+  "scripts": {
+    "test": "node --test test/offerline-engine.test.js test/offerline-contract.test.js"
+  },
   "dependencies": {
     "@vercel/flags-core": "^1.11.0"
   }

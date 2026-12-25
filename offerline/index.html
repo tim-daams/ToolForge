@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#070b14">
+<title>Offerline — ToolForge</title>
+<link rel="icon" type="image/svg+xml" href="/assets/toolforge-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/offerline/offerline.css">
+</head>
+<body>
+<main>
+<header>
+  <a class="brand" href="/"><img src="/assets/toolforge-mark.svg" alt="" width="36" height="36">Tool<span>Forge</span></a>
+  <button class="quiet" id="signOut" type="button" hidden>Sign out</button>
+</header>
+<p class="eyebrow">Offerline · not connected to email or calendar</p>
+<h1>Paste the enquiry. Price only what the card allows.</h1>
+<p class="muted">A price is never guessed. Approval copies a link. Nothing is emailed and no time is booked.</p>
+<p class="notice" id="notice" role="status"></p>
+
+<section class="panel" id="authPanel">
+  <h2>Sign in</h2>
+  <form id="authForm">
+    <label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" minlength="8" required>
+    <div class="actions"><button type="submit">Sign in</button><button class="quiet" id="signUp" type="button">Create account</button></div>
+  </form>
+</section>
+
+<section id="app" hidden>
+  <section class="panel" id="createPanel" hidden>
+    <h2>Create the business</h2>
+    <label for="businessName">Business name</label><input id="businessName" maxlength="120">
+    <label for="locale">Offer language default</label>
+    <select id="locale"><option value="nl">Dutch</option><option value="en">English</option></select>
+    <div class="actions"><button id="createBusiness" type="button">Create</button></div>
+  </section>
+
+  <section class="panel" id="cardPanel" hidden>
+    <h2>Rate card</h2>
+    <p class="muted" id="businessLabel"></p>
+    <label for="minimum">Minimum job, in euros</label><input id="minimum" inputmode="decimal" value="0.00">
+    <div id="services"></div>
+    <div class="actions"><button class="quiet" id="addService" type="button">Add service</button><button id="saveCard" type="button">Save rate card</button></div>
+    <h2>Fixed or percent modifiers</h2>
+    <div id="modifiers"></div>
+    <div class="actions"><button class="quiet" id="addModifier" type="button">Add modifier</button></div>
+  </section>
+
+  <section class="panel" id="pastePanel" hidden>
+    <h2>Paste an enquiry</h2>
+    <textarea id="enquiry" maxlength="8000" placeholder="The customer message, unchanged."></textarea>
+    <div class="actions"><button id="price" type="button">Price this enquiry</button></div>
+    <div id="result"></div>
+  </section>
+
+  <section class="panel" id="history" hidden>
+    <h2>Recent offers</h2>
+    <div id="historyList"></div>
+  </section>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/offerline/app.js"></script>
+</body>
+</html>
