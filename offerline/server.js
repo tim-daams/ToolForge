@@ -251,11 +251,12 @@ export async function handleBusiness(req, res) {
   if (req.method === 'PUT') {
     const ctx = await ownerContext(req);
     const body = await readJson(req);
-    const fields = ['legal_name','address_line1','postal_code','city','country','email','phone','website','vat_number'];
+    const fields = ['name','legal_name','address_line1','postal_code','city','country','email','phone','website','vat_number'];
     const values = {};
     for (const field of fields) {
       const value = body[field] == null ? '' : String(body[field]).trim();
       if (value.length > (field === 'address_line1' ? 180 : 120)) return json(res, 400, { error: 'A business profile field is too long.' });
+      if (field === 'name' && !value) return json(res, 400, { error: 'Enter a trading name.' });
       values[field] = value || null;
     }
     if (values.email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(values.email)) return json(res, 400, { error: 'Enter a valid business email address.' });
