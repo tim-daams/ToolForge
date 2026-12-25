@@ -51,22 +51,22 @@
     <h2>Business profile</h2>
     <p class="muted">These details appear on every customer offer.</p>
     <div class="profile-grid">
-      <label>Trading name<input id="profileName" maxlength="120"></label>
-      <label>Legal name<input id="legalName" maxlength="120"></label>
-      <label>Business email<input id="businessEmail" type="email" maxlength="180"></label>
-      <label>Phone<input id="businessPhone" maxlength="60"></label>
-      <label>Street and number<input id="businessAddress" maxlength="180"></label>
-      <label>Postal code<input id="businessPostal" maxlength="120"></label>
-      <label>City<input id="businessCity" maxlength="120"></label>
-      <label>Country<input id="businessCountry" maxlength="120" value="Netherlands"></label>
-      <label>Website<input id="businessWebsite" maxlength="180" placeholder="https://"></label>
-      <label>VAT number<input id="vatNumber" maxlength="120"></label>
+      <label>Trading name <span class="hint" tabindex="0" data-tip="The name customers recognise. This is shown as the sender on your offers.">i</span><input id="profileName" maxlength="120"></label>
+      <label>Legal name <span class="hint" tabindex="0" data-tip="Your officially registered company or personal name, if different from your trading name.">i</span><input id="legalName" maxlength="120"></label>
+      <label>Business email <span class="hint" tabindex="0" data-tip="The email address customers can use to contact your business.">i</span><input id="businessEmail" type="email" maxlength="180"></label>
+      <label>Phone <span class="hint" tabindex="0" data-tip="Your business contact number, including country code if relevant.">i</span><input id="businessPhone" maxlength="60"></label>
+      <label>Street and number <span class="hint" tabindex="0" data-tip="Your registered or business address. This appears on customer offers.">i</span><input id="businessAddress" maxlength="180"></label>
+      <label>Postal code <span class="hint" tabindex="0" data-tip="Enter the postal code belonging to your business address.">i</span><input id="businessPostal" maxlength="120"></label>
+      <label>City <span class="hint" tabindex="0" data-tip="The town or city belonging to your business address.">i</span><input id="businessCity" maxlength="120"></label>
+      <label>Country <span class="hint" tabindex="0" data-tip="The country where your business is registered or based.">i</span><input id="businessCountry" maxlength="120" value="Netherlands"></label>
+      <label>Website <span class="hint" tabindex="0" data-tip="Your public website address. Include https:// or enter the domain name.">i</span><input id="businessWebsite" maxlength="180" placeholder="https://"></label>
+      <label>VAT number <span class="hint" tabindex="0" data-tip="Dutch VAT ID (btw-id), usually NL followed by 9 digits, B and 2 digits. Find it in Mijn Belastingdienst Zakelijk or on letters from the Belastingdienst. Do not enter your omzetbelastingnummer.">i</span><input id="vatNumber" maxlength="120"></label>
     </div>
     <div class="actions"><button id="saveProfile" type="button">Save business profile</button></div>
     <hr>
     <h2>Rate card</h2>
     <p class="muted" id="businessLabel"></p>
-    <label for="minimum">Minimum job, in euros</label><input id="minimum" inputmode="decimal" value="0.00">
+    <label for="minimum">Minimum job, in euros <span class="hint" tabindex="0" data-tip="The lowest amount you charge for a job. Leave 0.00 if you do not use a minimum.">i</span></label><input id="minimum" inputmode="decimal" value="0.00">
     <div id="services"></div>
     <div class="actions"><button class="quiet" id="addService" type="button">Add service</button><button id="saveCard" type="button">Save rate card</button></div>
     <h2>Fixed or percent modifiers</h2>
@@ -78,13 +78,13 @@
     <h2>Customer details</h2>
     <p class="muted">Optional details for this specific offer.</p>
     <div class="profile-grid">
-      <label>Customer name<input id="customerName" maxlength="120"></label>
-      <label>Customer email<input id="customerEmail" type="email" maxlength="180"></label>
-      <label>Customer phone<input id="customerPhone" maxlength="60"></label>
-      <label>Customer address<input id="customerAddress" maxlength="240"></label>
+      <label>Customer name <span class="hint" tabindex="0" data-tip="The name of the person or company requesting this specific offer.">i</span><input id="customerName" maxlength="120"></label>
+      <label>Customer email <span class="hint" tabindex="0" data-tip="Optional email address for identifying the customer. Offerline does not send emails.">i</span><input id="customerEmail" type="email" maxlength="180"></label>
+      <label>Customer phone <span class="hint" tabindex="0" data-tip="Optional phone number for this customer.">i</span><input id="customerPhone" maxlength="60"></label>
+      <label>Customer address <span class="hint" tabindex="0" data-tip="Optional delivery or service address for this enquiry.">i</span><input id="customerAddress" maxlength="240"></label>
     </div>
     <h2>Paste an enquiry</h2>
-    <label for="enquiry">Customer message</label>
+    <label for="enquiry">Customer message <span class="hint" tabindex="0" data-tip="Paste the customer's original request here. Offerline uses it to identify services and quantities; it never invents a price.">i</span></label>
     <textarea id="enquiry" maxlength="8000" placeholder="The customer message, unchanged."></textarea>
     <div class="actions"><button id="price" type="button">Price this enquiry</button></div>
     <div id="result"></div>
