@@ -1,6 +1,6 @@
 # Offerline setup
 
-This branch is deployed only to Vercel Preview. Production remains unchanged until its database and environment are prepared and a release is explicitly approved. Running the SQL and saving production environment variables are separate release steps.
+This branch is deployed only to Vercel Preview. The production Supabase schema has now been prepared with empty Offerline tables and RLS; existing leads and analytics data were left untouched. Production Vercel has its Supabase URL, publishable key and a dedicated offer-token pepper, but the application code is not merged or deployed. Cloudflare production credentials remain intentionally unset pending the data-processing review and release approval.
 
 Offerline does not call `api/frontier-ai.js` or `api/frontier-audit.js`. Those existing site routes are untouched. Offerline uses Cloudflare Workers AI server-side.
 
@@ -31,8 +31,8 @@ Add these. Do not commit the values, and do not replace variables that are alrea
 | Name | Required now | What it is |
 |---|---|---|
 | `SUPABASE_SERVICE_ROLE_KEY` | Yes | Server-side database access. Never put it in a page. |
-| `CLOUDFLARE_ACCOUNT_ID` | Yes, before a paste can be priced | Cloudflare account ID. Preview only. |
-| `CLOUDFLARE_API_TOKEN` | Yes, before a paste can be priced | Secret token with Workers AI permissions. Preview only; never expose it to browser code. |
+| `CLOUDFLARE_ACCOUNT_ID` | Yes, before a paste can be priced | Cloudflare account ID. Configured in Preview; production remains unset pending the data-processing review. |
+| `CLOUDFLARE_API_TOKEN` | Yes, before a paste can be priced | Sensitive token with Workers AI permissions. Configured in Preview; production remains unset pending the data-processing review. Never expose it to browser code. |
 | `OFFERLINE_CLOUDFLARE_MODEL` | No | Defaults to `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, which supports JSON Mode. Do not select a model that requires paid billing. |
 | `OFFER_TOKEN_PEPPER` | Yes, before approval can mint a link | Long random string mixed into the offer-token hash. |
 | `SUPABASE_URL` | Yes | Exact HTTPS URL of the Supabase project for this Vercel environment. No production fallback exists. |
