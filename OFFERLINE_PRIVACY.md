@@ -1,22 +1,22 @@
 # Offerline privacy
 
-This describes the current code. It is not a legal opinion. Nothing here has been sent to xAI or stored in the production Supabase project by the tests.
+This describes the current code. It is not a legal opinion. Nothing here has been sent to Google Gemini or stored in the production Supabase project by the tests.
 
-## What is sent to xAI
+## What is sent to Google Gemini
 
-One chat-completions request per new extraction, to `https://api.x.ai/v1/chat/completions`.
+One Gemini generateContent request per new extraction, to `https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`.
 
 The request contains:
 
 - The pasted enquiry, in the user message. That text can include whatever the customer wrote: name, phone, email, address, vehicle, date, and other free text.
 - A system instruction plus the active service codes and units from that business's rate card. Prices, minimums, and modifier amounts are not included.
-- The model name from `XAI_MODEL`, temperature 0, and a JSON schema for language, service codes, labels, quantities, a timing note, a location string, and open questions. The schema has no price fields. The server rejects a response that contains a price, amount, total, cents, cost, or tariff field.
+- The model name from `OFFERLINE_GEMINI_MODEL` (default `gemini-3.8-flash`), temperature 0, and a JSON response schema for language, service codes, labels, quantities, a timing note, a location string, and open questions. The schema has no price fields. The server rejects a response that contains a price, amount, total, cents, cost, or tariff field.
 
 The request does not include the offer token, the token pepper, other enquiries, or the service-role key.
 
 Customer wording in the offer is not requested from the model. `chooseDraft` is called with an empty model draft, so the text is the deterministic template built from the priced lines. Prices come only from `priceEnquiry`.
 
-## What is stored in Supabase
+## Free-tier data handling\n\nGoogle's Gemini API free tier may use prompts and responses to improve Google products, and human reviewers may process them. The pasted enquiry can contain names, phone numbers, email addresses, addresses, vehicle details, and other personal data. Do not use real customer enquiries until the business has reviewed Google's current terms, provided the required customer notice, and decided that this data handling is acceptable. A free API key does not make customer data confidential.\n\n## What is stored in Supabase
 
 In the existing Supabase project, after `supabase/offerline.sql` has been applied:
 
@@ -42,7 +42,7 @@ Deleting the business row cascades memberships, services, modifiers, enquiries, 
 
 ## What has to be checked before launch
 
-1. The xAI terms that apply to this API key: retention, training use, and whether a data-processing agreement is required. Confirm that in the xAI console or contract. This repository does not set those terms.
+1. The Google Gemini terms that apply to this API key: retention, training use, and whether a data-processing agreement is required. Confirm that in the Google Gemini console or contract. This repository does not set those terms.
 2. The Supabase region, backup retention, and data-processing terms for the existing project.
 3. Who the controller is for the enquiry text. Offerline stores it for the business that pastes it.
 4. How long the business wants enquiries kept. The product does not expire them on its own.
@@ -50,4 +50,4 @@ Deleting the business row cascades memberships, services, modifiers, enquiries, 
 
 ## Tests
 
-Automated tests use invented strings such as `enquiry a` and `Please valet the car`. They do not call xAI or the production database.
+Automated tests use invented strings such as `enquiry a` and `Please valet the car`. They do not call Google Gemini or the production database.
