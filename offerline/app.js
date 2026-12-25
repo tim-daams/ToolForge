@@ -77,23 +77,9 @@ function showApp(data) {
   }
   current = data;
   $('createPanel').hidden = true;
-  $('cardPanel').hidden = false;
+  $('cardPanel').hidden = true;
   $('pastePanel').hidden = false;
-  $('businessLabel').textContent = data.business.name + ' · prices in cents on the server, shown here in euros';
-  $('profileName').value = data.business.name || '';
-  $('legalName').value = data.business.legal_name || '';
-  $('businessEmail').value = data.business.email || '';
-  $('businessPhone').value = data.business.phone || '';
-  $('businessAddress').value = data.business.address_line1 || '';
-  $('businessPostal').value = data.business.postal_code || '';
-  $('businessCity').value = data.business.city || '';
-  $('businessCountry').value = data.business.country || 'Netherlands';
-  $('businessWebsite').value = data.business.website || '';
-  $('vatNumber').value = data.business.vat_number || '';
-  $('minimum').value = euros(data.business.minimum_cents);
-  $('services').replaceChildren(...(data.services.filter(service => service.active).map(serviceRow)));
-  if (!$('services').children.length) $('services').append(serviceRow());
-  $('modifiers').replaceChildren(...(data.modifiers.filter(mod => mod.active).map(modifierRow)));
+  $('businessLabel').textContent = data.business.name + ' · ready to create quotes';
   renderHistory(data.offers || []);
 }
 function renderHistory(offers) {
@@ -102,10 +88,12 @@ function renderHistory(offers) {
 }
 function renderResult(offer) {
   const snap = offer.snapshot || { lines: [], blockers: [] };
-  const lines = (snap.lines || []).map(line => '<div class="line ' + (line.kind === 'unpriced' ? 'open' : '') + '"><span>' + esc(line.label) + (line.quantity ? ' × ' + esc(line.quantity) : '') + '</span><span>' + esc(line.kind === 'priced' ? euros(line.amount_cents) : 'not priced') + '</span></div>').join('');
+  const lines = (snap.lines || []).map(line => '<div class="line"><span>' + esc(line.label) + (line.quantity ? ' × ' + esc(line.quantity) : '') + '</span><span>' + esc(line.kind === 'priced' ? euros(line.amount_cents) : 'not priced') + '</span></div>').join('');
   const blockers = (snap.blockers || []).length ? '<p class="notice error">Unpriced: ' + esc(snap.blockers.join(', ')) + '</p>' : '';
   const link = offer.link ? '<p class="linkbox">Link, not emailed: <a href="' + esc(offer.link) + '">' + esc(offer.link) + '</a></p>' : '';
-  $('result').innerHTML = lines + blockers + '<pre>' + esc(snap.draft || '') + '</pre>' + link + '<p class="muted">Draft source: ' + esc(snap.draft_source || 'unknown') + '. No email was sent. No time was booked.</p><div class="actions"><button type="button" data-act="approve">Approve</button><button type="button" class="quiet" data-act="approve_partial">Approve without a total</button><button type="button" class="quiet" data-act="hold">Hold</button><button type="button" class="quiet" data-act="delete">Delete enquiry</button></div>';
+  const assumptions = (snap.assumptions || []).length ? '<h3>Assumptions to check</h3><ul>' + snap.assumptions.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+  const questions = (snap.open_questions || []).length ? '<h3>Still to confirm</h3><ul>' + snap.open_questions.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
+  $('result').innerHTML = '<div class="quote-review"><strong>AI quote draft — check the suggested prices</strong><p>These are indicative AI estimates, not verified supplier or market prices. Adjust them before sending the offer to your customer.</p></div>' + lines + blockers + assumptions + questions + '<pre>' + esc(snap.draft || '') + '</pre>' + link + '<p class="muted">Nothing is emailed and no appointment is booked. Approval creates a shareable customer link.</p><div class="actions"><button type="button" data-act="approve">Approve & create customer link</button><button type="button" class="quiet" data-act="hold">Save for later</button><button type="button" class="quiet" data-act="delete">Delete draft</button></div>');
   $('result').dataset.id = offer.id;
   $('result').dataset.enquiry = offer.enquiry_id || '';
   $('result').dataset.version = String(offer.version);
@@ -192,17 +180,11 @@ $('saveCard').addEventListener('click', async () => {
 $('price').addEventListener('click', async () => {
   try {
     notice('Pricing…');
-    const offer = await api('/api/offerline/enquiries', { method: 'POST', headers: { 'Idempotency-Key': crypto.randomUUID().replace(/-/g, '') }, body: JSON.stringify({
-      text: $('enquiry').value,
-      customer: {
-        name: $('customerName').value,
-        email: $('customerEmail').value,
-        phone: $('customerPhone').value,
-        address: $('customerAddress').value
-      }
+    const offer = await api('/api/offerline/quick-quote', { method: 'POST', headers: { 'Idempotency-Key': crypto.randomUUID().replace(/-/g, '') }, body: JSON.stringify({
+      text: $('enquiry').value
     }) });
     renderResult(offer);
-    notice(offer.reused ? 'This idempotency key was already used.' : 'Draft ready for approval.');
+    notice(offer.reused ? 'Existing draft loaded.' : 'Your quote draft is ready. Check the prices and assumptions.');
   } catch (error) { notice(error.message, true); }
 });
 $('result').addEventListener('click', async event => {
