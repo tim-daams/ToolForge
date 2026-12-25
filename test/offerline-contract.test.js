@@ -15,7 +15,9 @@ test('Offerline SQL does not touch the studio leads table and locks anon out', (
   assert.match(sql, /revoke all on public\.businesses, public\.memberships/i);
   assert.match(sql, /grant select on public\.businesses/);
   assert.equal(/grant\s+(insert|update|delete)[\s\S]{0,80}to anon/i.test(sql), false);
-  assert.match(sql, /create or replace function public\.is_member/i);
+  assert.match(sql, /create or replace function private\.is_member/i);
+  assert.match(sql, /revoke all on schema private from public, anon/i);
+  assert.match(sql, /grant execute on function private\.is_member\(uuid\) to authenticated/i);
   assert.match(sql, /token_hash text unique/);
   assert.match(sql, /offerline_claim_enquiry/);
   assert.match(sql, /offerline_accept/);
