@@ -8,13 +8,13 @@ Offerline does not call `api/frontier-ai.js` or `api/frontier-audit.js`. Those e
 
 Open the SQL editor for the intended Supabase project and run the whole file `supabase/offerline.sql`. This file now represents the current schema, including the business/customer profile fields, the private membership helper, and the priced-line acceptance guard. It is idempotent for existing Offerline tables and does not create or alter the site's leads or analytics tables.
 
-That file creates the Offerline tables, forces row level security, and adds three functions:
+That file creates the Offerline tables, forces row level security, adds the non-exposed `private.is_member` membership helper, and adds three service-role-only RPC functions:
 
 - `offerline_claim_enquiry` inserts one row per business and idempotency key. A second caller locks that row and gets `claimed = false`. The same key never inserts a second enquiry, offer, or extraction. If a claim is still inside its 90 second lease, the retry is told to wait. After that, or if the offer was never stored, the same key continues the original text instead of starting another enquiry. The lease is longer than the 60 second function limit.
 - `offerline_accept` updates an offer only when it is `approved` and `expires_at` is still in the future. A second call reports a repeat. An expired row stays `approved`.
 - `offerline_save_card` updates the minimum, services, and modifiers in one transaction. A failed save leaves the previous card in place.
 
-`anon` and `authenticated` cannot execute those functions and cannot insert into the tables. `authenticated` can select only rows for businesses they belong to. `service_role` is the role the API uses.
+`anon` and `authenticated` cannot execute the three RPC functions or insert into the tables. The `authenticated` role can execute the private membership helper only so row-level policies can check tenant membership; it is not exposed as a public REST function. `authenticated` can select only rows for businesses they belong to. `service_role` is the role the API uses.
 
 The file does not change the studio contact table or the analytics table. Running it again replaces the functions and policies, adds `claimed_at` if it is missing, and does not delete rows. That is the intended recovery if an earlier draft of this branch was applied. It still does not touch the studio contact table or analytics.
 
