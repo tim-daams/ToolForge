@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { join } from 'node:path';
 
+process.env.SUPABASE_URL = 'https://offerline-test.supabase.co';
+process.env.SUPABASE_PUBLISHABLE_KEY = 'test-publishable-key';
 process.env.SUPABASE_SERVICE_ROLE_KEY = 'test-service-role';
 process.env.CLOUDFLARE_ACCOUNT_ID = 'test-account';
 process.env.CLOUDFLARE_API_TOKEN = 'test-cloudflare-token';
@@ -14,19 +16,46 @@ const {
   CLOUDFLARE_TIMEOUT_MS, AUTH_TIMEOUT_MS, DATA_TIMEOUT_MS, FUNCTION_MAX_DURATION_S, pasteBudgetMs, handlePaste, sendError
 } = await import('../offerline/server.js');
 const { supabaseTargetStatus } = await import('./offerline-supabase-guard.js');
+const configHandler = (await import('../api/offerline/config.js')).default;
 
 const root = new URL('..', import.meta.url).pathname;
+
+test('Offerline config refuses to fall back to the production Supabase project', () => {
+  const previousUrl = process.env.SUPABASE_URL;
+  const previousKey = process.env.SUPABASE_PUBLISHABLE_KEY;
+  try {
+    delete process.env.SUPABASE_URL;
+    delete process.env.SUPABASE_PUBLISHABLE_KEY;
+    const missing = response();
+    configHandler({}, missing);
+    assert.equal(missing.statusCode, 503);
+    assert.equal(JSON.stringify(missing.body).includes('hhlgruvqbxzdtktlhhrt'), false);
+
+    process.env.SUPABASE_URL = 'https://offerline-test.supabase.co';
+    process.env.SUPABASE_PUBLISHABLE_KEY = 'test-publishable-key';
+    const configured = response();
+    configHandler({}, configured);
+    assert.equal(configured.statusCode, 200);
+    assert.equal(configured.body.url, 'https://offerline-test.supabase.co');
+  } finally {
+    if (previousUrl === undefined) delete process.env.SUPABASE_URL; else process.env.SUPABASE_URL = previousUrl;
+    if (previousKey === undefined) delete process.env.SUPABASE_PUBLISHABLE_KEY; else process.env.SUPABASE_PUBLISHABLE_KEY = previousKey;
+  }
+});
 
 test('the paste timeout sum fits the Pro function limit, and there is only one model call', () => {
   const route = readFileSync(join(root, 'api/offerline/enquiries.js'), 'utf8');
   const server = readFileSync(join(root, 'offerline/server.js'), 'utf8');
   const sql = readFileSync(join(root, 'supabase/offerline.sql'), 'utf8');
+  const config = readFileSync(join(root, 'api/offerline/config.js'), 'utf8');
   const maxDuration = Number(route.match(/maxDuration:\s*(\d+)/)[1]);
   assert.equal(maxDuration, FUNCTION_MAX_DURATION_S);
   assert.equal(FUNCTION_MAX_DURATION_S, 60);
   assert.ok(FUNCTION_MAX_DURATION_S <= 800);
   assert.equal(pasteBudgetMs(), AUTH_TIMEOUT_MS + 9 * DATA_TIMEOUT_MS + CLOUDFLARE_TIMEOUT_MS);
   assert.ok(FUNCTION_MAX_DURATION_S * 1000 >= pasteBudgetMs() + 10000);
+  assert.equal(server.includes('https://hhlgruvqbxzdtktlhhrt.supabase.co'), false);
+  assert.equal(config.includes('https://hhlgruvqbxzdtktlhhrt.supabase.co'), false);
   assert.equal(server.split('https://api.cloudflare.com/client/v4/accounts/').length - 1, 1);
   assert.match(sql, /interval '90 seconds'/);
   assert.equal(supabaseTargetStatus('https://hhlgruvqbxzdtktlhhrt.supabase.co'), 'production');
