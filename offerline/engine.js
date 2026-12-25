@@ -254,11 +254,26 @@ export function requireSameBusiness(row, businessId) {
   return row;
 }
 
-export function publicView(offer, businessName, now) {
+export function publicView(offer, business, now) {
   const status = effectiveStatus(offer, now);
   const snapshot = offer.snapshot || {};
+  const profile = business && typeof business === 'object' ? business : { name: String(business || 'Offer') };
+  const customer = snapshot.customer || {};
   return {
-    business_name: businessName,
+    business_name: profile.legal_name || profile.name || 'Offer',
+    business: {
+      name: profile.name || '',
+      legal_name: profile.legal_name || '',
+      address_line1: profile.address_line1 || '',
+      postal_code: profile.postal_code || '',
+      city: profile.city || '',
+      country: profile.country || '',
+      email: profile.email || '',
+      phone: profile.phone || '',
+      website: profile.website || '',
+      vat_number: profile.vat_number || ''
+    },
+    customer,
     status,
     language: snapshot.language || 'en',
     lines: (snapshot.lines || []).map(line => ({
