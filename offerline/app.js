@@ -163,6 +163,7 @@ $('createBusiness').addEventListener('click', async () => {
 $('saveProfile').addEventListener('click', async () => {
   try {
     const saved = await api('/api/offerline/business', { method: 'PUT', body: JSON.stringify({
+      name: $('profileName').value,
       legal_name: $('legalName').value,
       address_line1: $('businessAddress').value,
       postal_code: $('businessPostal').value,
