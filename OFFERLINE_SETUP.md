@@ -1,12 +1,12 @@
 # Offerline setup
 
-This branch is deployed only to Vercel Preview. Do not merge it or deploy it to Production without explicit approval. Running the SQL and saving the environment variables are manual. This repository does not do either one.
+This branch is deployed only to Vercel Preview. Production remains unchanged until its database and environment are prepared and a release is explicitly approved. Running the SQL and saving production environment variables are separate release steps.
 
 Offerline does not call `api/frontier-ai.js` or `api/frontier-audit.js`. Those existing site routes are untouched. Offerline uses Cloudflare Workers AI server-side.
 
 ## 1. Database, once, in the existing Supabase project
 
-Open the SQL editor and run the whole file `supabase/offerline.sql`.
+Open the SQL editor for the intended Supabase project and run the whole file `supabase/offerline.sql`. This file now represents the current schema, including the business/customer profile fields, the private membership helper, and the priced-line acceptance guard. It is idempotent for existing Offerline tables and does not create or alter the site's leads or analytics tables.
 
 That file creates the Offerline tables, forces row level security, and adds three functions:
 
@@ -35,8 +35,8 @@ Add these. Do not commit the values, and do not replace variables that are alrea
 | `CLOUDFLARE_API_TOKEN` | Yes, before a paste can be priced | Secret token with Workers AI permissions. Preview only; never expose it to browser code. |
 | `OFFERLINE_CLOUDFLARE_MODEL` | No | Defaults to `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, which supports JSON Mode. Do not select a model that requires paid billing. |
 | `OFFER_TOKEN_PEPPER` | Yes, before approval can mint a link | Long random string mixed into the offer-token hash. |
-| `SUPABASE_URL` | No | Defaults to the project URL already used by the site. |
-| `SUPABASE_PUBLISHABLE_KEY` | No | Defaults to the publishable key already in the site. |
+| `SUPABASE_URL` | Yes | Exact HTTPS URL of the Supabase project for this Vercel environment. No production fallback exists. |
+| `SUPABASE_PUBLISHABLE_KEY` | Yes | Publishable/anon key belonging to the same Supabase project. No hardcoded fallback exists. |
 | `APP_URL` | No | Defaults to `https://toolforge.agency`, the origin already used by the site (`README.md`, canonical links, and `sitemap.xml`). Customer links are `APP_URL/offerline/o#t=...`. Set this only if that public origin changes. Do not point it at a new domain, and do not change the DNS records from this setting. |
 
 The enquiry route sets `maxDuration` to 60 seconds. On Vercel Pro, Fluid compute defaults to 300 seconds and allows up to 800 seconds (1,800 seconds is a separate beta). The explicit 60 second limit is below that Pro maximum. It is not a Hobby cap. Docs checked 16 December 2026: [function duration](https://vercel.com/docs/functions/configuring-functions/duration) and [limits](https://vercel.com/docs/functions/limitations).
