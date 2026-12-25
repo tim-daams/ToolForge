@@ -11,7 +11,7 @@ Open the SQL editor for the intended Supabase project and run the whole file `su
 That file creates the Offerline tables, forces row level security, adds the non-exposed `private.is_member` membership helper, and adds three service-role-only RPC functions:
 
 - `offerline_claim_enquiry` inserts one row per business and idempotency key. A second caller locks that row and gets `claimed = false`. The same key never inserts a second enquiry, offer, or extraction. If a claim is still inside its 90 second lease, the retry is told to wait. After that, or if the offer was never stored, the same key continues the original text instead of starting another enquiry. The lease is longer than the 60 second function limit.
-- `offerline_accept` updates an offer only when it is `approved` and `expires_at` is still in the future. A second call reports a repeat. An expired row stays `approved`.
+- `offerline_accept` updates an offer only when it is `approved`, unexpired, and contains at least one priced line. An empty/unpriced offer cannot be accepted. A second call reports a repeat. An expired row stays `approved`.
 - `offerline_save_card` updates the minimum, services, and modifiers in one transaction. A failed save leaves the previous card in place.
 
 `anon` and `authenticated` cannot execute the three RPC functions or insert into the tables. The `authenticated` role can execute the private membership helper only so row-level policies can check tenant membership; it is not exposed as a public REST function. `authenticated` can select only rows for businesses they belong to. `service_role` is the role the API uses.
