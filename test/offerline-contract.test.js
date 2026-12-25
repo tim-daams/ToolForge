@@ -30,11 +30,11 @@ test('Offerline SQL does not touch the studio leads table and locks anon out', (
   assert.match(server, /chooseDraft\(''/);
 });
 
-test('API source uses compare-and-set, the service role, and keeps Gemini calls server-side', () => {
+test('API source uses compare-and-set, the service role, and keeps Cloudflare Workers AI calls server-side', () => {
   assert.match(server, /decisionFilter\(/);
   assert.match(server, /SUPABASE_SERVICE_ROLE_KEY/);
-  assert.match(server, /OFFERLINE_GEMINI_API_KEY/);
-  assert.match(server, /OFFERLINE_GEMINI_MODEL/);
+  assert.match(server, /CLOUDFLARE_API_TOKEN/);
+  assert.match(server, /OFFERLINE_CLOUDFLARE_MODEL/);
   assert.match(server, /generativelanguage\.googleapis\.com/);
   const apiFiles = [];
   const walk = dir => {
@@ -46,7 +46,7 @@ test('API source uses compare-and-set, the service role, and keeps Gemini calls 
   };
   walk(join(root, 'api/offerline'));
   const api = apiFiles.join('\n');
-  assert.equal(/GEMINI|frontier-ai|generativelanguage/i.test(api), false);
+  assert.equal(/CLOUDFLARE|GEMINI|frontier-ai|generativelanguage/i.test(api), false);
   assert.match(api, /handlePaste/);
   assert.match(api, /handleDecide/);
   assert.match(api, /handleAccept/);
