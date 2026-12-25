@@ -35,7 +35,7 @@ test('API source uses compare-and-set, the service role, and keeps Cloudflare Wo
   assert.match(server, /SUPABASE_SERVICE_ROLE_KEY/);
   assert.match(server, /CLOUDFLARE_API_TOKEN/);
   assert.match(server, /OFFERLINE_CLOUDFLARE_MODEL/);
-  assert.match(server, /api\\.cloudflare\\.com\\/client\\/v4\\/accounts\\//);
+  assert.ok(server.includes('/ai/v1/chat/completions'));
   const apiFiles = [];
   const walk = dir => {
     for (const name of readdirSync(dir, { withFileTypes: true })) {
