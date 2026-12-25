@@ -68,3 +68,9 @@ hr{border:0;border-top:1px solid #243246;margin:22px 0}
   .offer-parties{grid-template-columns:1fr;gap:20px}
   .offer-paper{padding:22px 18px}
 }
+
+/* Compact contextual help: hover on desktop, keyboard/tap focus on mobile. */
+.hint{position:relative;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-left:4px;border:1px solid #71849d;border-radius:50%;color:#a9bdd5;font-size:10px;font-weight:800;line-height:1;cursor:help;vertical-align:1px;outline:none}
+.hint:hover,.hint:focus{border-color:#ff9a70;color:#ffb18e}
+.hint::after{content:attr(data-tip);position:absolute;z-index:20;left:50%;bottom:calc(100% + 9px);transform:translate(-50%,4px);width:min(260px,calc(100vw - 64px));padding:10px 12px;border:1px solid #40536d;border-radius:9px;background:#172438;color:#edf4fc;font-size:12px;font-weight:400;line-height:1.5;white-space:normal;box-shadow:0 8px 24px #0008;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease,transform .15s ease}
+.hint:hover::after,.hint:focus::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
