@@ -56,7 +56,7 @@ Customer data sent to Gemini, what is stored, retention, and deletion are writte
 
 A second job runs only when the repository variable `OFFERLINE_RUN_SUPABASE_TESTS` is `true`. It refuses the production host `hhlgruvqbxzdtktlhhrt` and does not connect or run SQL. To use a separate test project later: create a new Supabase project, run `supabase/offerline.sql` there yourself, store its URL in the secret `OFFERLINE_TEST_SUPABASE_URL`, and set the variable. Do not put the production URL in that secret. Do not use real customer messages.
 
-Google's Gemini free tier has usage limits that Google can change. If the quota is reached, Offerline stops and shows an error; it never switches to a paid model. Google may use free-tier prompts and responses to improve its products, so do not paste sensitive customer data until the privacy implications and customer notice are addressed.\n\n## 3. What you can try after both steps
+Google's Gemini free tier has usage limits that Google can change. If the quota is reached, Offerline stops and shows an error; it never switches to a paid model. Important for the Netherlands/EEA: Google's terms say you may use only Paid Services when making API Clients available to users in the EEA, Switzerland or UK. That means this free-tier integration is for isolated development tests only and must not be used to serve Offerline to EEA customers. Google's data-use terms apply the Paid Services protections to EEA accounts even on unpaid quota, but that does not remove the separate Paid-Services-only restriction.\n\n## 3. What you can try after both steps
 
 1. Open `/offerline` and sign in with a Supabase Auth user.
 2. Create the business.
