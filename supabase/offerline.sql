@@ -107,6 +107,9 @@ create table if not exists public.audit_log (
   created_at timestamptz not null default now()
 );
 
+create index if not exists businesses_owner_id_idx on public.businesses (owner_id);
+create index if not exists memberships_user_id_idx on public.memberships (user_id);
+create index if not exists extractions_business_id_idx on public.extractions (business_id);
 create index if not exists enquiries_business_created_idx on public.enquiries (business_id, created_at desc);
 create index if not exists offers_business_created_idx on public.offers (business_id, created_at desc);
 
