@@ -15,7 +15,16 @@ create table if not exists public.businesses (
   timezone text not null default 'Europe/Amsterdam',
   locale text not null default 'nl' check (locale in ('nl','en')),
   minimum_cents integer not null default 0 check (minimum_cents between 0 and 100000000),
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  legal_name text,
+  address_line1 text,
+  postal_code text,
+  city text,
+  country text not null default 'Netherlands',
+  email text,
+  phone text,
+  website text,
+  vat_number text
 );
 
 create table if not exists public.memberships (
@@ -58,6 +67,10 @@ create table if not exists public.enquiries (
   idempotency_key text not null check (char_length(idempotency_key) between 8 and 80),
   created_at timestamptz not null default now(),
   claimed_at timestamptz not null default now(),
+  customer_name text,
+  customer_email text,
+  customer_phone text,
+  customer_address text,
   unique (business_id, idempotency_key)
 );
 
@@ -108,22 +121,25 @@ alter table public.services drop constraint if exists services_code_check;
 alter table public.services add constraint services_code_check
   check (code ~ '^[a-z0-9_]{1,40}$' and code <> 'unknown');
 
-create or replace function public.is_member(bid uuid)
+create schema if not exists private;
+revoke all on schema private from public, anon;
+grant usage on schema private to authenticated;
+
+create or replace function private.is_member(bid uuid)
 returns boolean
 language sql
 stable
 security definer
 set search_path = public
-as $$
+as $
   select exists (
     select 1 from public.memberships
-    where business_id = bid and user_id = auth.uid()
+    where business_id = bid and user_id = (select auth.uid())
   );
-$$;
+$;
 
-revoke all on function public.is_member(uuid) from public;
-revoke all on function public.is_member(uuid) from anon;
-grant execute on function public.is_member(uuid) to authenticated;
+revoke all on function private.is_member(uuid) from public, anon;
+grant execute on function private.is_member(uuid) to authenticated;
 
 alter table public.businesses enable row level security;
 alter table public.memberships enable row level security;
@@ -144,35 +160,35 @@ alter table public.audit_log force row level security;
 
 drop policy if exists offerline_business_select on public.businesses;
 create policy offerline_business_select on public.businesses
-  for select to authenticated using (public.is_member(id) or owner_id = auth.uid());
+  for select to authenticated using (private.is_member(id) or owner_id = (select auth.uid()));
 
 drop policy if exists offerline_membership_select on public.memberships;
 create policy offerline_membership_select on public.memberships
-  for select to authenticated using (user_id = auth.uid());
+  for select to authenticated using (user_id = (select auth.uid()));
 
 drop policy if exists offerline_services_select on public.services;
 create policy offerline_services_select on public.services
-  for select to authenticated using (public.is_member(business_id));
+  for select to authenticated using (private.is_member(business_id));
 
 drop policy if exists offerline_modifiers_select on public.modifiers;
 create policy offerline_modifiers_select on public.modifiers
-  for select to authenticated using (public.is_member(business_id));
+  for select to authenticated using (private.is_member(business_id));
 
 drop policy if exists offerline_enquiries_select on public.enquiries;
 create policy offerline_enquiries_select on public.enquiries
-  for select to authenticated using (public.is_member(business_id));
+  for select to authenticated using (private.is_member(business_id));
 
 drop policy if exists offerline_extractions_select on public.extractions;
 create policy offerline_extractions_select on public.extractions
-  for select to authenticated using (public.is_member(business_id));
+  for select to authenticated using (private.is_member(business_id));
 
 drop policy if exists offerline_offers_select on public.offers;
 create policy offerline_offers_select on public.offers
-  for select to authenticated using (public.is_member(business_id));
+  for select to authenticated using (private.is_member(business_id));
 
 drop policy if exists offerline_audit_select on public.audit_log;
 create policy offerline_audit_select on public.audit_log
-  for select to authenticated using (public.is_member(business_id));
+  for select to authenticated using (private.is_member(business_id));
 
 revoke all on public.businesses, public.memberships, public.services, public.modifiers,
   public.enquiries, public.extractions, public.offers, public.audit_log from public;
@@ -272,6 +288,16 @@ begin
    where token_hash = p_token_hash
      and status = 'approved'
      and expires_at > now()
+     and exists (
+       select 1
+       from jsonb_array_elements(
+         case
+           when jsonb_typeof(snapshot->'lines') = 'array' then snapshot->'lines'
+           else '[]'::jsonb
+         end
+       ) as line
+       where line->>'kind' = 'priced'
+     )
   returning * into row;
   if found then
     result := 'accepted';
@@ -292,7 +318,7 @@ begin
   snapshot := row.snapshot;
   if row.status = 'accepted' then
     result := 'repeated';
-  elsif row.status = 'approved' then
+  elsif row.status = 'approved' and row.expires_at <= now() then
     result := 'expired';
   else
     result := 'not_open';
@@ -364,5 +390,27 @@ revoke all on function public.offerline_save_card(uuid, integer, jsonb, jsonb) f
 grant execute on function public.offerline_claim_enquiry(uuid, text, text) to service_role;
 grant execute on function public.offerline_accept(text) to service_role;
 grant execute on function public.offerline_save_card(uuid, integer, jsonb, jsonb) to service_role;
+
+
+-- Idempotent profile columns for the current Offerline public offer layout.
+alter table public.businesses
+  add column if not exists legal_name text,
+  add column if not exists address_line1 text,
+  add column if not exists postal_code text,
+  add column if not exists city text,
+  add column if not exists country text not null default 'Netherlands',
+  add column if not exists email text,
+  add column if not exists phone text,
+  add column if not exists website text,
+  add column if not exists vat_number text;
+
+alter table public.enquiries
+  add column if not exists customer_name text,
+  add column if not exists customer_email text,
+  add column if not exists customer_phone text,
+  add column if not exists customer_address text;
+
+-- Remove the earlier exposed helper after all policies use private.is_member.
+drop function if exists public.is_member(uuid);
 
 notify pgrst, 'reload schema';
