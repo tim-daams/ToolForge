@@ -25,6 +25,9 @@ test('Offerline SQL does not touch the studio leads table and locks anon out', (
   assert.match(sql, /force row level security/i);
   assert.match(sql, /code <> 'unknown'/);
   assert.match(sql, /offerline_save_card/);
+  assert.match(sql, /businesses_owner_id_idx/);
+  assert.match(sql, /memberships_user_id_idx/);
+  assert.match(sql, /extractions_business_id_idx/);
   assert.match(sql, /revoke all on function public\.offerline_save_card/i);
   assert.match(server, /\/offerline\/o#t=/);
   assert.equal(server.includes('/offerline/o?t='), false);
