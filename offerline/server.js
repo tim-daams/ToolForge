@@ -259,8 +259,8 @@ export async function handleBusiness(req, res) {
       if (field === 'name' && !value) return json(res, 400, { error: 'Enter a trading name.' });
       values[field] = value || null;
     }
-    if (values.email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(values.email)) return json(res, 400, { error: 'Enter a valid business email address.' });
-    if (values.website && !/^https?:\\/\\//i.test(values.website)) values.website = 'https://' + values.website;
+    if (values.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email)) return json(res, 400, { error: 'Enter a valid business email address.' });
+    if (values.website && !/^https?:\/\//i.test(values.website)) values.website = 'https://' + values.website;
     await sb('businesses?id=eq.' + ctx.business.id, { method: 'PATCH', body: values, prefer: 'return=minimal' });
     await audit(ctx.business.id, ctx.user.id, 'business_profile_updated', ctx.business.id, {});
     const loaded = await loadCard(ctx.business.id);
@@ -318,7 +318,7 @@ export async function handlePaste(req, res) {
     customer_phone: String(customer.phone || '').trim().slice(0, 60) || null,
     customer_address: String(customer.address || '').trim().slice(0, 240) || null
   };
-  if (customerFields.customer_email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(customerFields.customer_email)) return json(res, 400, { error: 'Enter a valid customer email address.' });
+  if (customerFields.customer_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerFields.customer_email)) return json(res, 400, { error: 'Enter a valid customer email address.' });
   const card = cardFrom(ctx);
   if (!card.services.some(service => service.active)) return json(res, 400, { error: 'Add at least one active service to the rate card first.' });
 
