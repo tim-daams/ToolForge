@@ -88,7 +88,7 @@ function renderHistory(offers) {
 }
 function renderResult(offer) {
   const snap = offer.snapshot || { lines: [], blockers: [] };
-  const lines = (snap.lines || []).map(line => '<div class="line"><span>' + esc(line.label) + (line.quantity ? ' × ' + esc(line.quantity) : '') + '</span><span>' + esc(line.kind === 'priced' ? euros(line.amount_cents) : 'not priced') + '</span></div>').join('');
+  const lines = (snap.lines || []).map((line,index) => '<div class="line quote-line"><span>' + esc(line.label) + (line.quantity ? ' × ' + esc(line.quantity) : '') + '</span><label class="price-edit">€ <input inputmode="decimal" data-price-index="' + index + '" value="' + esc(euros(line.unit_cents ?? line.amount_cents)) + '" aria-label="Unit price for ' + esc(line.label) + '"></label><strong>' + esc(euros(line.amount_cents)) + '</strong></div>').join('');
   const blockers = (snap.blockers || []).length ? '<p class="notice error">Unpriced: ' + esc(snap.blockers.join(', ')) + '</p>' : '';
   const link = offer.link ? '<p class="linkbox">Link, not emailed: <a href="' + esc(offer.link) + '">' + esc(offer.link) + '</a></p>' : '';
   const assumptions = (snap.assumptions || []).length ? '<h3>Assumptions to check</h3><ul>' + snap.assumptions.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>' : '';
@@ -190,6 +190,16 @@ $('price').addEventListener('click', async () => {
 $('result').addEventListener('click', async event => {
   const action = event.target?.dataset?.act;
   if (!action) return;
+  if (action === 'save_prices') {
+    try {
+      const prices = [...$('result').querySelectorAll('[data-price-index]')].map(input => cents(input.value));
+      if (prices.some(value => value == null)) return notice('Enter valid prices, for example 1250.00.', true);
+      const updated = await api('/api/offerline/offers/draft?id=' + encodeURIComponent($('result').dataset.id), { method:'PATCH', body:JSON.stringify({ version:Number($('result').dataset.version), unit_prices_cents:prices }) });
+      renderResult(updated);
+      notice('Prices updated. Review the quotation before approving.');
+    } catch (error) { notice(error.message,true); }
+    return;
+  }
   if (action === 'delete') {
     if (!window.confirm('Delete this enquiry and its offer from Offerline? Nothing is emailed.')) return;
     try {
