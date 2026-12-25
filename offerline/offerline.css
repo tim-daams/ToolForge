@@ -121,3 +121,10 @@ main>p.muted{max-width:680px;font-size:17px;line-height:1.75;color:#a6b8ce}
 #result .line{padding:12px 0}
 #result .actions button:first-child{background:linear-gradient(100deg,#1677ff,#32c8f2);color:#06111e}
 @media(max-width:680px){.quick-panel{padding:18px 14px;margin:24px 0}.quick-panel .actions{flex-direction:column}.quick-panel .actions button{width:100%}}
+
+.quote-line{align-items:center}
+.quote-line>span{flex:1}
+.price-edit{display:flex;align-items:center;gap:4px;margin:0;color:#9eb4cc;white-space:nowrap}
+.price-edit input{width:112px;min-height:36px;padding:6px 8px;font-size:13px;text-align:right}
+.quote-line>strong{min-width:100px;text-align:right;color:#e7f2ff}
+@media(max-width:620px){.quote-line{display:grid;grid-template-columns:1fr auto;gap:8px}.quote-line>span{grid-column:1/-1}.price-edit{justify-self:start}.quote-line>strong{justify-self:end}}
