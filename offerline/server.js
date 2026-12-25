@@ -570,11 +570,11 @@ async function buildQuickQuote(raw, business) {
     (language === 'nl' ? 'Totaal excl. btw: ' : 'Subtotal excl. VAT: ') + money(total),
     (language === 'nl' ? 'Btw wordt vastgesteld na controle van de toepasselijke regeling.' : 'VAT will be confirmed after checking the applicable tax treatment.'),
     '',
-    assumptions.length ? (language === 'nl' ? 'Aannames en controlepunten:' : 'Assumptions and items to confirm:') + '\\n' + assumptions.map(x=>'• '+x).join('\\n') : '',
-    questions.length ? (language === 'nl' ? 'Nog te bevestigen:' : 'Still to confirm:') + '\\n' + questions.map(x=>'• '+x).join('\\n') : '',
+    assumptions.length ? (language === 'nl' ? 'Aannames en controlepunten:' : 'Assumptions and items to confirm:') + '\n' + assumptions.map(x=>'• '+x).join('\n') : '',
+    questions.length ? (language === 'nl' ? 'Nog te bevestigen:' : 'Still to confirm:') + '\n' + questions.map(x=>'• '+x).join('\n') : '',
     '',
     language === 'nl' ? 'Deze offerte is een concept en wordt pas definitief na controle en goedkeuring door de ondernemer.' : 'This quotation is a draft and becomes final only after review and approval by the business.'
-  ].filter(Boolean).join('\\n');
+  ].filter(Boolean).join('\n');
   return {
     language, title, intro, lines, total_cents:total, blockers:[],
     assumptions, open_questions:questions, customer, draft,
@@ -664,11 +664,11 @@ export async function handleUpdateQuickDraft(req,res) {
     (nl?'Totaal excl. btw: ':'Subtotal excl. VAT: ')+money(total),
     nl?'Btw wordt vastgesteld na controle van de toepasselijke regeling.':'VAT will be confirmed after checking the applicable tax treatment.',
     '',
-    snapshot.assumptions?.length?(nl?'Aannames en controlepunten:':'Assumptions and items to confirm:')+'\\n'+snapshot.assumptions.map(x=>'• '+x).join('\\n'):'',
-    snapshot.open_questions?.length?(nl?'Nog te bevestigen:':'Still to confirm:')+'\\n'+snapshot.open_questions.map(x=>'• '+x).join('\\n'):'',
+    snapshot.assumptions?.length?(nl?'Aannames en controlepunten:':'Assumptions and items to confirm:')+'\n'+snapshot.assumptions.map(x=>'• '+x).join('\n'):'',
+    snapshot.open_questions?.length?(nl?'Nog te bevestigen:':'Still to confirm:')+'\n'+snapshot.open_questions.map(x=>'• '+x).join('\n'):'',
     '',
     nl?'Deze offerte is een concept en wordt pas definitief na controle en goedkeuring door de ondernemer.':'This quotation is a draft and becomes final only after review and approval by the business.'
-  ].filter(Boolean).join('\\n');
+  ].filter(Boolean).join('\n');
   const updated=await sb('offers?id=eq.'+id+'&business_id=eq.'+ctx.business.id+'&version=eq.'+body.version+'&status=eq.pending_approval',{
     method:'PATCH',body:{snapshot,total_cents:total,version:body.version+1}
   });
