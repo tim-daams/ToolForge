@@ -120,6 +120,28 @@ $('signUp').addEventListener('click', async () => {
   notice(data.session ? 'Account created.' : 'Account created. Confirm the email if Supabase requires it, then sign in.');
   if (data.session) { try { await refresh(); } catch (err) { if (/No Offerline business/.test(err.message)) showApp(null); else notice(err.message, true); } }
 });
+$('forgotPassword').addEventListener('click', async () => {
+  if (!client) return notice('Account library failed to load.', true);
+  const email = $('email').value.trim();
+  if (!email) return notice('Enter your email address first.', true);
+  notice('Sending password reset email…');
+  const redirectTo = location.origin + '/offerline?recovery=1';
+  const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
+  if (error) return notice(error.message, true);
+  notice('If an account exists for this address, Supabase will send a password reset link. Check your inbox and spam folder.');
+});
+$('resetForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const password = $('newPassword').value;
+  if (password.length < 8) return notice('Use at least 8 characters.', true);
+  if (password !== $('confirmPassword').value) return notice('The passwords do not match.', true);
+  const { error } = await client.auth.updateUser({ password });
+  if (error) return notice(error.message, true);
+  $('resetPanel').hidden = true;
+  $('authPanel').hidden = false;
+  $('password').value = '';
+  notice('Password updated. You can now sign in with your new password.');
+});
 $('signOut').addEventListener('click', async () => { await client.auth.signOut(); location.reload(); });
 $('createBusiness').addEventListener('click', async () => {
   try {
@@ -184,6 +206,18 @@ async function initializeSupabase() {
     if (!window.supabase?.createClient) throw new Error('Account library failed to load.');
     client = window.supabase.createClient(config.url, config.publishableKey);
     $('authForm').querySelectorAll('input, button').forEach(control => { control.disabled = false; });
+    client.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        $('authPanel').hidden = true;
+        $('resetPanel').hidden = false;
+        notice('Choose a new password for your account.');
+      }
+    });
+    if (new URLSearchParams(location.search).get('recovery') === '1' && location.hash.includes('access_token')) {
+      $('authPanel').hidden = true;
+      $('resetPanel').hidden = false;
+      notice('Choose a new password for your account.');
+    }
     const { data, error } = await client.auth.getSession();
     if (error) throw error;
     if (!data.session) return;
