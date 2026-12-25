@@ -1,9 +1,11 @@
 export default function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  const url = process.env.SUPABASE_URL || 'https://hhlgruvqbxzdtktlhhrt.supabase.co';
-  const publishableKey = process.env.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_zmtnVnsvaL4yfITv9xGytw_eiFupSeb';
-  if (!url || !publishableKey) {
-    return res.status(503).json({ error: 'Offerline authentication is not configured.' });
+  const url = String(process.env.SUPABASE_URL || '').trim();
+  const publishableKey = String(process.env.SUPABASE_PUBLISHABLE_KEY || '').trim();
+  let parsed;
+  try { parsed = new URL(url); } catch { parsed = null; }
+  if (!parsed || parsed.protocol !== 'https:' || !parsed.hostname.endsWith('.supabase.co') || !publishableKey) {
+    return res.status(503).json({ error: 'Offerline authentication is not configured for this environment.' });
   }
   return res.status(200).json({ url, publishableKey });
 }
