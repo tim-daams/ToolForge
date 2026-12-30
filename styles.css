@@ -838,3 +838,11 @@ body {
  .home-disclosure>summary:after{right:17px}
  .service-disclosure-body,.pricing-disclosure-body{padding:12px}
 }
+
+.footer-client{display:flex;align-items:center;gap:10px;padding:8px 11px;border:1px solid rgba(143,177,220,.16);border-radius:7px;background:rgba(16,27,44,.55);transition:border-color .2s,background .2s}
+.footer-client:hover{border-color:#31a8e8;background:#0d1b2c}
+.footer-client img{display:block;width:70px;height:34px;object-fit:contain}
+.footer-client span{font:9px 'DM Mono',monospace;letter-spacing:.7px;text-transform:uppercase;color:#8da5bf;white-space:nowrap}
+.footer-partner-link{font-size:10px;font-weight:800;color:#dcecff;white-space:nowrap}
+.footer-partner-link:hover{color:var(--cyan)}
+@media(max-width:650px){.footer-client{order:4}.footer-partner-link{order:5}}
