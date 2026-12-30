@@ -744,3 +744,58 @@ body {
 .process-step .process-more p{margin:10px 0 0;color:#a9bbce;font-size:12px;line-height:1.7}
 .demo-layout .demo-copy>p{max-width:560px}
 @media(max-width:700px){.solution-card .service-more,.price-card .package-more{margin-top:9px}.process-step .process-more summary{font-size:12px}}
+
+
+/* Product cards: keep the expandable details and destination link in normal flow. */
+#solutions .solution-card {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+#solutions .solution-card .service-more {
+  position: static;
+  flex: 0 0 auto;
+  margin-top: 16px;
+  margin-bottom: 0;
+}
+#solutions .solution-card .service-more summary {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  line-height: 1.5;
+  padding: 8px 0;
+}
+#solutions .solution-card .service-more ul {
+  margin: 10px 0 0;
+  padding: 0 0 0 2px;
+}
+#solutions .solution-card .card-link {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: auto;
+  padding-top: 20px;
+  line-height: 1.5;
+  white-space: normal;
+}
+#solutions .solution-card .card-link span {
+  flex: 0 0 auto;
+}
+@media (max-width: 650px) {
+  #solutions .solution-card {
+    min-height: 0;
+    padding: 24px 21px 23px;
+  }
+  #solutions .solution-card .service-more {
+    margin-top: 14px;
+  }
+  #solutions .solution-card .card-link {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+}
