@@ -56,7 +56,9 @@ document.querySelectorAll('[data-package]').forEach(link => link.addEventListene
   const packageName = link.dataset.package;
   trackVercelEvent('Pricing Click', { package: packageName.split(' — ')[0] || 'unknown' });
   const message = document.getElementById('message');
-  if (message) message.value = `I'm interested in the ${packageName} package. `;
+  if (message) message.value = document.documentElement.lang === 'nl'
+    ? `Ik ben geïnteresseerd in het pakket ${packageName}. `
+    : `I'm interested in the ${packageName} package. `;
 }));
 
 // Supabase public client configuration. The publishable key is designed for browser use;
