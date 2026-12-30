@@ -799,3 +799,11 @@ body {
     padding-top: 12px;
   }
 }
+
+/* Standalone website-design pricing */
+.webdesign-pricing{margin-top:68px;padding-top:42px;border-top:1px solid var(--line)}
+.webdesign-pricing-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:28px}
+.webdesign-pricing-heading h3{font-size:clamp(25px,3vw,34px);letter-spacing:-1.3px;margin:14px 0 0}
+.webdesign-pricing-heading>p{max-width:390px;margin:0 0 4px;color:#8fa1b8;font-size:13px;line-height:1.8}
+.webdesign-pricing .pricing-footnote{max-width:900px}
+@media(max-width:700px){.webdesign-pricing{margin-top:48px;padding-top:32px}.webdesign-pricing-heading{display:block}.webdesign-pricing-heading>p{margin-top:15px}}
