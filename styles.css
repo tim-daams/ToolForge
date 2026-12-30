@@ -811,3 +811,30 @@ body {
 /* Third hero service marker: website design */
 .chip-c{right:-12px;bottom:8px}
 @media(max-width:650px){.chip-c{right:-4px;bottom:5px}}
+
+
+/* Compact, expandable homepage service and pricing groups */
+.home-disclosure{margin-top:22px;border:1px solid #203a54;border-radius:11px;background:linear-gradient(145deg,#0d1928,#0a121e);overflow:hidden}
+.home-disclosure>summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 54px 19px 22px;list-style:none;cursor:pointer;transition:background .2s}
+.home-disclosure>summary::-webkit-details-marker{display:none}
+.home-disclosure>summary:hover{background:#14263a}
+.home-disclosure>summary span{font-size:13px;font-weight:800;color:#e5f2ff}
+.home-disclosure>summary small{font:9px 'DM Mono',monospace;letter-spacing:.6px;color:#7f9bb7;text-align:right}
+.home-disclosure>summary:after{content:'+';position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:21px;font-weight:300;color:#42caff}
+.home-disclosure[open]>summary{border-bottom:1px solid #203a54;background:#102238}
+.home-disclosure[open]>summary:after{content:'−'}
+.service-disclosure-body{padding:17px}
+.service-disclosure-body .solution-grid{margin:0}
+.pricing-disclosure{margin-top:15px}
+.pricing-disclosure-body{padding:20px}
+.pricing-disclosure .webdesign-pricing{margin:0;padding:0;border:0}
+.pricing-disclosure .webdesign-pricing-heading{margin-bottom:24px}
+.pricing-disclosure .pricing-grid{margin-top:0}
+.pricing-disclosure .preview-assurance{margin-top:0}
+.pricing-disclosure .cost-disclosure{margin-top:20px}
+@media(max-width:700px){
+ .home-disclosure>summary{align-items:flex-start;flex-direction:column;gap:6px;padding:16px 48px 16px 17px}
+ .home-disclosure>summary small{text-align:left;line-height:1.6}
+ .home-disclosure>summary:after{right:17px}
+ .service-disclosure-body,.pricing-disclosure-body{padding:12px}
+}
