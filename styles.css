@@ -807,3 +807,7 @@ body {
 .webdesign-pricing-heading>p{max-width:390px;margin:0 0 4px;color:#8fa1b8;font-size:13px;line-height:1.8}
 .webdesign-pricing .pricing-footnote{max-width:900px}
 @media(max-width:700px){.webdesign-pricing{margin-top:48px;padding-top:32px}.webdesign-pricing-heading{display:block}.webdesign-pricing-heading>p{margin-top:15px}}
+
+/* Third hero service marker: website design */
+.chip-c{right:-12px;bottom:8px}
+@media(max-width:650px){.chip-c{right:-4px;bottom:5px}}
