@@ -123,7 +123,25 @@
     function bubble(text, who){
       const el = document.createElement('div');
       el.className = 'nora-msg ' + who;
-      el.textContent = text;
+      if (who === 'assistant') {
+        // Render only the one approved same-page contact link as a real anchor.
+        // All other model output remains plain text, so arbitrary HTML/URLs cannot execute.
+        const pattern = /\\[([^\\]]+)\\]\\((\\/|\\/nl\\/)#contact\\)/g;
+        let last = 0;
+        let match;
+        while ((match = pattern.exec(text)) !== null) {
+          el.appendChild(document.createTextNode(text.slice(last, match.index)));
+          const link = document.createElement('a');
+          link.href = match[2] + '#contact';
+          link.textContent = match[1];
+          link.className = 'nora-contact-link';
+          el.appendChild(link);
+          last = pattern.lastIndex;
+        }
+        el.appendChild(document.createTextNode(text.slice(last)));
+      } else {
+        el.textContent = text;
+      }
       messages.appendChild(el);
       messages.scrollTop = messages.scrollHeight;
       return el;
