@@ -4,42 +4,172 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Nora’s AI Tips | ToolForge</title>
-  <meta name="description" content="Practical AI and automation tips from Nora, ToolForge’s AI content creator." />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="nora.css" />
+  <meta name="description" content="Nora is ToolForge’s AI content creator. Practical tips on AI tools, automation and productivity for small businesses." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/nora.css" />
 </head>
-<body class="mars-theme">
+<body class="mars-theme nora-page">
   <header class="site-header">
-    <a class="brand" href="/">Tool<span>Forge</span></a>
-    <nav><a href="/">Home</a> <a href="/nora">Nora’s Tips</a></nav>
+    <a class="brand" href="/"><span class="brand-name">Tool<span>Forge</span></span></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/nora" aria-current="page">Nora</a>
+      <a class="nav-cta" href="/#contact">Start a project <span>↗</span></a>
+    </nav>
   </header>
+
   <main class="section-wrap">
     <section class="nora-hero">
-      <h1>Nora’s AI Tips</h1>
-      <p>Practical, no-jargon advice on AI tools and automation for entrepreneurs who want results without the complexity.</p>
+      <div class="nora-hero-copy">
+        <div class="eyebrow">TOOLFORGE / AI CREATOR</div>
+        <h1>Nora</h1>
+        <p class="lead">Practical AI and automation advice for people who run a business. No jargon, no hype — just clear steps that save time.</p>
+        <div class="nora-actions">
+          <a class="nora-btn primary" href="#ask">Ask Nora</a>
+          <a class="nora-btn" href="#tips">Browse tips</a>
+        </div>
+      </div>
+      <div class="nora-hero-visual">
+        <img src="/assets/nora/nora-portrait.jpg" alt="Nora, ToolForge AI content creator" width="640" height="640" />
+        <div class="nora-badge">AI CREATOR</div>
+      </div>
     </section>
-    <section class="nora-tips">
-      <article class="tip-card">
+
+    <div class="nora-cats" role="tablist">
+      <button class="nora-cat active" data-cat="all">All</button>
+      <button class="nora-cat" data-cat="ai">AI tools</button>
+      <button class="nora-cat" data-cat="automation">Automation</button>
+      <button class="nora-cat" data-cat="productivity">Productivity</button>
+      <button class="nora-cat" data-cat="workflow">Small-business workflows</button>
+    </div>
+
+    <section class="nora-featured" id="tips">
+      <div>
+        <div class="eyebrow">FEATURED</div>
         <h2>Start with one repetitive task</h2>
-        <p>Pick something you do weekly (follow-ups, quote drafts, content outlines). Use an AI tool for 70% of it and measure the time saved. Small wins build momentum.</p>
+        <p>Pick something you do every week — follow-ups, quote drafts, content outlines. Use an AI tool for most of it and measure the time you get back. Small wins build the habit.</p>
         <a href="/#service-ai">Explore automation options ↗</a>
-      </article>
-      <article class="tip-card">
-        <h2>Make your quotes clearer</h2>
-        <p>Customers decide faster when the quote is easy to understand. Structure it around what they get, not just the price. Tools like Offerline help keep this consistent.</p>
+      </div>
+      <div>
+        <div class="eyebrow">WHY IT MATTERS</div>
+        <p>Most people stall because they try to automate everything at once. One clear task gives you a real before-and-after, and a reason to keep going.</p>
+      </div>
+    </section>
+
+    <section class="nora-grid" id="nora-grid">
+      <article class="nora-card" data-cat="automation">
+        <span class="tag">AUTOMATION</span>
+        <h3>Make your quotes clearer</h3>
+        <p>Customers decide faster when the quote is easy to understand. Structure it around what they get, not just the price.</p>
         <a href="/offerline/">See Offerline ↗</a>
       </article>
-      <article class="tip-card">
-        <h2>Automate the first reply</h2>
-        <p>A quick, clear first response to enquiries builds trust. Set up a simple automated reply that confirms you received the message and sets expectations.</p>
+      <article class="nora-card" data-cat="workflow">
+        <span class="tag">WORKFLOW</span>
+        <h3>Automate the first reply</h3>
+        <p>A quick, clear first response builds trust. Confirm you received the enquiry and set a simple expectation.</p>
         <a href="/#service-apps">Custom tools for this ↗</a>
       </article>
-      <article class="tip-card">
-        <h2>Review your site through customer eyes</h2>
-        <p>What looks obvious to you may confuse visitors. Use tools or a fresh pair of eyes to spot friction points before they cost you enquiries.</p>
+      <article class="nora-card" data-cat="ai">
+        <span class="tag">AI TOOLS</span>
+        <h3>Review your site through customer eyes</h3>
+        <p>What looks obvious to you may confuse visitors. Spot friction before it costs you enquiries.</p>
         <a href="/frontier-lab#mystery-shopper">Try the Mystery Shopper ↗</a>
       </article>
+      <article class="nora-card" data-cat="productivity">
+        <span class="tag">PRODUCTIVITY</span>
+        <h3>Write less, decide more</h3>
+        <p>Use AI to draft the first version of emails, outlines and checklists. You still make the final call.</p>
+        <a href="/#service-ai">Talk about AI workflows ↗</a>
+      </article>
+    </section>
+
+    <section class="nora-video" aria-label="Nora videos">
+      <h2>Short videos</h2>
+      <p>Nora will explain tools and show real workflows here. Videos are added as they are produced — nothing is placeholder content.</p>
+      <div class="nora-video-slots">
+        <div class="nora-video-slot">Video 01<br>Coming when ready</div>
+        <div class="nora-video-slot">Video 02<br>Coming when ready</div>
+        <div class="nora-video-slot">Video 03<br>Coming when ready</div>
+      </div>
+    </section>
+
+    <section class="nora-chat" id="ask">
+      <h2>Ask Nora</h2>
+      <p class="sub">Questions about AI, automation, productivity or ToolForge tools. She replies in the language of this page.</p>
+      <div class="nora-suggestions" id="nora-suggestions">
+        <button type="button">How do I start with AI in my business?</button>
+        <button type="button">Which ToolForge tool fits quote requests?</button>
+        <button type="button">What is a good first automation?</button>
+      </div>
+      <div id="nora-messages" role="log" aria-live="polite"></div>
+      <form class="nora-form" id="nora-form">
+        <input id="nora-input" type="text" maxlength="800" placeholder="Ask Nora…" required autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+      <p class="nora-note">Powered by ToolForge AI. Nora recommends published tools and does not invent prices or availability.</p>
     </section>
   </main>
+
+  <script>
+  (function(){
+    const form = document.getElementById('nora-form');
+    const input = document.getElementById('nora-input');
+    const messages = document.getElementById('nora-messages');
+    const suggestions = document.getElementById('nora-suggestions');
+    const history = [];
+    function bubble(text, who){
+      const el = document.createElement('div');
+      el.className = 'nora-msg ' + who;
+      el.textContent = text;
+      messages.appendChild(el);
+      messages.scrollTop = messages.scrollHeight;
+      return el;
+    }
+    suggestions.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => { input.value = btn.textContent; form.requestSubmit(); });
+    });
+    document.querySelectorAll('.nora-cat').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nora-cat').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.nora-card').forEach(card => {
+          card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
+        });
+      });
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      suggestions.style.display = 'none';
+      bubble(text, 'user');
+      history.push({ role: 'user', text });
+      const typing = bubble('Nora is thinking…', 'typing');
+      input.disabled = true;
+      try {
+        const res = await fetch('/api/frontier-ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'nora', lang: 'en', messages: history.slice(-10) })
+        });
+        const data = await res.json();
+        typing.remove();
+        if (!res.ok || !data.reply) throw new Error(data.error || 'Failed');
+        bubble(data.reply, 'assistant');
+        history.push({ role: 'assistant', text: data.reply });
+      } catch (err) {
+        typing.remove();
+        bubble('Sorry, I could not get a reply just now. Please try again.', 'assistant');
+      }
+      input.disabled = false;
+      input.focus();
+    });
+  })();
+  </script>
 </body>
 </html>
