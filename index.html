@@ -35,6 +35,8 @@
 <link rel="stylesheet" href="/mars-theme.css">
   <link rel="stylesheet" href="/orbit-rockets.css">
 <link rel="stylesheet" href="/readability.css?v=1">
+<link rel="stylesheet" href="/nora.css">
+  <link rel="stylesheet" href="/home-tabs.css">
 </head>
 <body class="mars-theme">
   <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
@@ -58,33 +60,33 @@
       <details class="nav-dropdown">
         <summary>Solutions</summary>
         <div class="nav-dropdown-menu">
-          <a class="nav-dropdown-link" href="/#solutions">All solutions</a>
-          <a class="nav-dropdown-link" href="/#service-web">Website design</a>
-          <a class="nav-dropdown-link" href="/#web-design-pricing">Website packages</a>
+          <a class="nav-dropdown-link" href="#solutions" data-tab-link="solutions">All solutions</a>
+          <a class="nav-dropdown-link" href="#service-web" data-tab-link="solutions">Website design</a>
+          <a class="nav-dropdown-link" href="#pricing" data-tab-link="packages">Packages</a>
         </div>
       </details>
       <details class="nav-dropdown">
         <summary>Studio</summary>
         <div class="nav-dropdown-menu">
-          <a class="nav-dropdown-link" href="/#about">About</a>
-          <a class="nav-dropdown-link" href="/#work">How it works</a>
+          <a class="nav-dropdown-link" href="#about" data-tab-link="about">About</a>
+          <a class="nav-dropdown-link" href="#work" data-tab-link="solutions">How it works</a>
         </div>
       </details>
       <details class="nav-dropdown">
         <summary>Learn</summary>
         <div class="nav-dropdown-menu">
-          <a class="nav-dropdown-link" href="/#learn">Insights & guides</a>
-          <a class="nav-dropdown-link" href="/#faq">FAQ</a>
+          <a class="nav-dropdown-link" href="#learn" data-tab-link="packages">Insights & guides</a>
+          <a class="nav-dropdown-link" href="#faq" data-tab-link="faq">FAQ</a>
+          <a class="nav-dropdown-link" href="/nora">Nora’s AI Tips</a>
         </div>
       </details>
-      <a class="nav-pricing" href="/#pricing">Pricing</a>
-      <a class="nav-cta" href="/#contact">Start a project <span>↗</span></a>
-      <div class="language-switch" aria-label="Language"><a href="/" aria-current="page">EN</a><span>·</span><a href="/nl/" lang="nl">NL</a></div>
+      <a class="nav-pricing" href="#pricing" data-tab-link="packages">Pricing</a>
+      <a class="nav-cta" href="#contact" data-tab-link="about">Start a project <span>↗</span></a>
+      <div class="language-switch" aria-label="Language"><a href="/" aria-current="page">EN</a><span>·</span><a href="/nl/" lang="nl" >NL</a></div>
     </nav>
   </header>
 
-  <main id="home">
-    <section class="hero section-wrap">
+  <main id="home"><div class="home-tabbar-wrap"><nav class="home-tabbar section-wrap" role="tablist" aria-label="ToolForge sections"><a role="tab" aria-selected="true" class="home-tab active" href="#home" data-tab-link="home">Home</a><a class="home-tab" href="/nora">Nora</a><a role="tab" aria-selected="false" class="home-tab" href="#solutions" data-tab-link="solutions">Solutions</a><a role="tab" aria-selected="false" class="home-tab" href="#pricing" data-tab-link="packages">Packages</a><a role="tab" aria-selected="false" class="home-tab" href="#faq" data-tab-link="faq">FAQ</a><a role="tab" aria-selected="false" class="home-tab" href="#about" data-tab-link="about">About</a></nav></div><div class="home-tab-panel active" id="panel-home" role="tabpanel"><section class="hero section-wrap">
       <div class="hero-copy reveal">
         <div class="eyebrow"><span class="pulse-dot"></span> INDEPENDENT DIGITAL TOOL STUDIO</div>
         <h1 data-experiment-headline>Less admin.<br><span class="gradient-text">More momentum.</span></h1>
@@ -106,38 +108,7 @@
         <div class="visual-grid"></div>
       </div>
       <div class="hero-scroll"><span></span> SCROLL TO EXPLORE</div>
-    </section>
-
-
-    <section class="shopper-promo-wrap section-wrap" aria-label="ToolForge AI Mystery Shopper">
-      <a class="shopper-promo" href="/frontier-lab#mystery-shopper" aria-label="Try the free AI Mystery Shopper">
-        <div class="shopper-promo-copy">
-          <span class="shopper-promo-kicker"><i></i> TOOLFORGE / LIVE AI EXPERIENCE</span>
-          <h2>Your website. <em>Through your customer's eyes.</em></h2>
-          <p>Find the moments that make visitors hesitate. Let AI review your offer, customer journey and conversion friction — with practical ways to improve.</p>
-          <span class="shopper-promo-cta">TRY THE FREE MYSTERY SHOPPER <b>↗</b></span>
-          <span class="shopper-promo-note">FREE WITH A TOOLFORGE ACCOUNT</span>
-        </div>
-        <div class="shopper-promo-visual" aria-hidden="true">
-          <div class="shopper-promo-orbit orbit-one"></div><div class="shopper-promo-orbit orbit-two"></div>
-          <div class="shopper-promo-core"><span>TF</span><i></i></div>
-          <div class="shopper-promo-panel">
-            <div class="promo-panel-top"><span><i></i> LIVE WEBSITE REVIEW</span><b>AI / 01</b></div>
-            <div class="promo-panel-url"><span>https://yourwebsite.com</span><b>↗</b></div>
-            <div class="promo-scan-row"><span>OFFER CLARITY</span><i><b style="width:82%"></b></i><small>01</small></div>
-            <div class="promo-scan-row"><span>CUSTOMER JOURNEY</span><i><b style="width:68%"></b></i><small>02</small></div>
-            <div class="promo-scan-row"><span>TRUST &amp; CREDIBILITY</span><i><b style="width:91%"></b></i><small>03</small></div>
-            <div class="promo-panel-bottom"><span>REPORT INCLUDES</span><strong>INSIGHTS · ACTIONS <i></i></strong></div>
-          </div>
-          <span class="promo-float-tag tag-top">CUSTOMER PERSPECTIVE</span><span class="promo-float-tag tag-bottom">CONVERSION INTELLIGENCE</span>
-        </div>
-      </a>
-    </section>
-
-    <section class="ticker" aria-label="Our services"><div class="ticker-track"><div class="ticker-group"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div></div></section>
-
-
-    <section class="section-wrap section-block" id="solutions">
+    </section><section class="home-nora-hero section-wrap" aria-labelledby="home-nora-title"><div class="home-nora-copy"><div class="eyebrow"><span class="pulse-dot"></span> TOOLFORGE / AI BUSINESS ADVISOR</div><p class="home-nora-kicker">A clearer way to move your business forward</p><h1 id="home-nora-title">Meet Nora.<br><span class="gradient-text">Your AI partner for better work.</span></h1><p class="home-nora-lead">Practical advice, useful ideas and smarter workflows — helping you make confident decisions and get more done.</p><div class="home-nora-actions"><a class="button button-primary" href="/nora#ask">Ask Nora <span>↗</span></a><a class="button button-ghost" href="/nora#tips">Explore Nora's tips <span>↗</span></a></div><div class="home-nora-proof"><span>PRACTICAL AI</span><i></i><span>BUSINESS AUTOMATION</span><i></i><span>CLEAR, USEFUL ADVICE</span></div></div><a class="home-nora-portrait" href="/nora" aria-label="Meet Nora"><img src="/assets/nora/nora-portrait.jpg" alt="Nora, ToolForge AI business advisor" width="640" height="640"><span class="home-nora-image-tag"><span class="pulse-dot"></span> YOUR TOOLFORGE AI ADVISOR</span></a></section><section class="home-next section-wrap"><div><span class="eyebrow">EXPLORE TOOLFORGE</span><h2>Everything else, in its place.</h2><p>Explore our solutions, see clear packages or find an answer — without the clutter.</p></div><div class="home-next-links"><a href="#solutions" data-tab-link="solutions"><span>01</span><b>Solutions</b><i>↗</i></a><a href="#pricing" data-tab-link="packages"><span>02</span><b>Packages & 1-on-1</b><i>↗</i></a><a href="#faq" data-tab-link="faq"><span>03</span><b>FAQ</b><i>↗</i></a></div></section></div><div class="home-tab-panel" id="panel-solutions" role="tabpanel" hidden><section class="ticker" aria-label="Our services"><div class="ticker-track"><div class="ticker-group"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div><div class="ticker-group" aria-hidden="true"><span>WEBSITE DESIGN</span><i>✳</i><span>QUOTE CALCULATORS</span><i>✳</i><span>BOOKING SYSTEMS</span><i>✳</i><span>SMALL WEB APPS</span><i>✳</i><span>TOOLFORGE LEARN</span><i>✳</i><span>SMART AUTOMATIONS</span><i>✳</i></div></div></section><section class="section-wrap section-block" id="solutions">
       <div class="section-heading reveal"><div><div class="eyebrow">01 / WHAT WE CREATE</div><h2>Websites.<br><span class="muted">Tools. Better workflows.</span></h2></div><p>From a sharper online presence to custom software and intelligent automation — one focused digital partner for the work that moves your business forward.</p></div>
       <details class="home-disclosure service-disclosure"><summary><span>Explore all services</span><small>Website design · Custom tools · Automation · Apps</small></summary>
 <div class="service-disclosure-body">
@@ -153,57 +124,7 @@
       </div>
 </details>
       <div class="demo-lab-promo reveal"><div><div class="eyebrow">TOOLFORGE / DEMO LAB</div><h3>Explore the work. <span class="gradient-text">Try the tools.</span></h3><p>Test interactive concept demos for quoting, bookings and business dashboards. Clearly labelled examples — built to show what is possible.</p></div><a class="button button-primary" href="demos.html">Explore live demos <span>↗</span></a></div>
-    </section>
-
-    
-
-    <section class="pricing-section" id="pricing"><div class="section-wrap section-block"><div class="section-heading reveal"><div><div class="eyebrow">03 / CLEAR, DEFINED PACKAGES</div><h2>Know what's included.<br><span class="muted">Know what it costs.</span></h2></div><p>The prices below cover the listed package scope. If your project needs anything beyond it, I’ll outline the extra scope and fixed price after the scoping call and before development begins.</p></div>
-      <details class="home-disclosure pricing-disclosure website-package-disclosure">
-<summary><span>Website design packages</span><small>From $149 · Starter, Business &amp; Custom</small></summary>
-<div class="pricing-disclosure-body">
-<div class="webdesign-pricing" id="web-design-pricing">
-        <div class="webdesign-pricing-heading"><div><div class="eyebrow">WEBSITE DESIGN / STANDALONE SERVICE</div><h3>Need a website, <span class="muted">not a software project?</span></h3></div><p>Professional design and development without the extra functionality. A clear, affordable starting point for getting your business online.</p></div>
-        <div class="pricing-grid">
-          <article class="price-card reveal"><div class="price-tier">LAUNCH / ONE PAGE</div><h3>Web Design Starter</h3><div class="price">$149</div><p>A polished one-page website for a focused offer or small business.</p><details class="package-more"><summary>View package details</summary><ul><li>Custom-designed, responsive one-page website</li><li>Clear sections for services, about and contact</li><li>Contact link or simple contact form</li><li>Basic on-page SEO setup</li><li>We refine the design together during the build until you are happy with the result</li></ul></details><p class="delivery-time"><strong>Typical delivery:</strong> Same business day, once all content and assets are received</p><a class="button button-ghost" href="#contact" data-package="Web Design Starter — $149">Choose Starter <span>↗</span></a></article>
-          <article class="price-card price-featured reveal"><div class="price-badge">BEST VALUE</div><div class="price-tier">BUSINESS / UP TO 5 PAGES</div><h3>Web Design Business</h3><div class="price">$249</div><p>A complete, professional online presence for an established service business.</p><details class="package-more"><summary>View package details</summary><ul><li>Up to 5 custom-designed pages</li><li>Responsive layout for mobile, tablet and desktop</li><li>Contact form and clear enquiry calls to action</li><li>Basic on-page SEO setup</li><li>Collaborative refinements during the build, until approval</li></ul></details><p class="delivery-time"><strong>Typical delivery:</strong> 2–3 business days</p><a class="button button-primary" href="#contact" data-package="Web Design Business — $249">Choose Business <span>↗</span></a></article>
-          <article class="price-card reveal"><div class="price-tier">CUSTOM / TAILORED</div><h3>Web Design Custom</h3><div class="price">$399<span>+</span></div><p>For more pages, distinctive visual direction or a more involved website.</p><details class="package-more"><summary>View package details</summary><ul><li>Custom scope based on your requirements</li><li>More pages and advanced visual details</li><li>Animations and interactions where useful</li><li>Clear fixed quote before work begins</li></ul></details><p class="delivery-time"><strong>Typical delivery:</strong> Agreed after scoping</p><a class="button button-ghost" href="#contact" data-package="Web Design Custom — custom quote from $399">Request a custom quote <span>↗</span></a></article>
-        </div>
-        <p class="pricing-footnote">We work with you during the build and refine the design together until you approve the result. Changes requested after final approval or handover are treated as new work and quoted separately. Website packages cover design and build only. You provide the final text, logo and images. Domain registration, hosting, email, paid services and ongoing maintenance are separate. Advanced booking, payment, calculators and custom software are quoted separately. All prices exclude applicable taxes.</p>
-      </div>
-      
-</div>
-</details>
-<details class="home-disclosure pricing-disclosure tools-package-disclosure">
-<summary><span>Custom tools &amp; automation packages</span><small>From $299 · Starter, Pro &amp; Custom</small></summary>
-<div class="pricing-disclosure-body">
-<div class="preview-assurance reveal"><span class="preview-assurance-mark">WORKING BUILD REVIEW</span><div><strong>See the actual product working before you pay.</strong><p>After we agree on the scope and price, I build the solution for review. Once you approve the working result, payment is settled before final files, access and handover are released.</p></div></div>
-      <div class="pricing-grid">
-        <article class="price-card reveal"><div class="price-tier">STARTER</div><h3>One focused tool</h3><div class="price">$299</div><p>For one straightforward customer-facing workflow.</p><details class="package-more"><summary>View package details</summary><ul><li>One custom quote calculator or simple booking flow</li><li>Mobile-friendly layout</li><li>Deployed on your domain</li><li>We refine the design together during the build until you are happy with the result</li></ul></details><p class="delivery-time"><strong>Typical delivery:</strong> 1–3 business days</p><a class="button button-ghost" href="#contact" data-package="Starter — $299">Choose Starter <span>↗</span></a></article>
-        <article class="price-card price-featured reveal"><div class="price-badge">MOST REQUESTED</div><div class="price-tier">PRO</div><h3>Connected customer flow</h3><div class="price">$499</div><p>For businesses that need quoting and booking to work together.</p><details class="package-more"><summary>View package details</summary><ul><li>Quote calculator + booking flow</li><li>Basic job overview</li><li>Mobile-friendly layout</li><li>Deployed on your domain</li><li>Collaborative refinements during the build, until approval</li></ul></details><p class="delivery-time"><strong>Typical delivery:</strong> 4–7 business days</p><a class="button button-primary" href="#contact" data-package="Pro — $499">Choose Pro <span>↗</span></a></article>
-        <article class="price-card reveal"><div class="price-tier">CUSTOM</div><h3>Tailored to your workflow</h3><div class="price">$799</div><p>For more specific requirements and connected systems.</p><details class="package-more"><summary>View package details</summary><ul><li>Fully tailored tool</li><li>Extra logic or integrations</li><li>Scope and delivery plan agreed together</li><li>Fixed quote after a free scoping call</li></ul></details><p class="delivery-time"><strong>Typical delivery:</strong> Agreed after scoping</p><a class="button button-ghost" href="#contact" data-package="Custom — $799">Discuss a project <span>↗</span></a></article>
-      </div>
-
-      <div class="cost-disclosure"><strong>Third-party and ongoing costs — stated up front</strong><p>Hosting, domain registration, email, payment processing and other third-party services are billed separately by their providers. The provider and plan are discussed before launch; any paid plan or recurring fee is agreed with you in advance. Small sites may qualify for low-cost hosting, depending on the provider, usage and plan.</p><p>Unless included in your written scope, ongoing maintenance and future changes are not part of the one-off build price.</p></div>
-</div>
-</details>
-
-    </div></section>
-
-
-    
-
-    <section class="demo-section" id="learn"><div class="section-wrap demo-layout">
-      <div class="demo-copy reveal"><div class="eyebrow">OPTIONAL / TOOLFORGE LEARN</div><h2>Prefer to build it<br><span class="gradient-text">yourself?</span></h2><p>For those who would rather learn than outsource: get practical 1-on-1 guidance to turn an idea into a working website or digital tool. No technical background needed.</p><div class="demo-note"><span>✳</span> PERSONAL GUIDANCE. PRACTICAL RESULTS.</div></div>
-      <div class="calculator-panel reveal"><div class="panel-header"><span><b class="panel-dot"></b> 1-ON-1 LEARNING SESSION</span><span class="panel-code">TF / LEARN 001</span></div>
-        <div class="price-tier">60 MINUTES · PERSONAL GUIDANCE</div><div class="price" style="margin-top:14px">$70<span> / hour</span></div><p style="color:#91a3b9;font-size:12px;line-height:1.8;margin-top:18px">We'll work at your pace on the things you want to learn, for example:</p><ul style="list-style:none;padding:0;margin:18px 0;color:#a9bbce;font-size:11px;line-height:2"><li>↗ Build a professional website using AI</li><li>↗ Turn an idea into a working digital product</li><li>↗ Use GitHub and Vercel to publish your work</li><li>↗ Create calculators, booking flows and more</li></ul><a class="button button-primary" href="#contact" data-package="ToolForge Learn — 1-on-1 session ($70 / 60 minutes)">Book a learning session <span>↗</span></a>
-      </div>
-    </div></section>
-
-
-
-    
-
-    <section class="section-wrap workflow-scanner-section" id="automation-scan">
+    </section><section class="section-wrap workflow-scanner-section" id="automation-scan">
       <div class="scanner-shell">
         <div class="scanner-copy">
           <div class="eyebrow"><span class="pulse-dot"></span> TOOLFORGE / WORKFLOW SCANNER</div>
@@ -237,17 +158,11 @@
           <div class="scanner-result" id="scannerResult" hidden aria-live="polite"></div>
         </form>
       </div>
-    </section>
-
-    <section class="home-projects"><div class="section-wrap"><div class="home-projects-head"><div><div class="eyebrow">05 / SELECTED PROJECTS</div><h2>Useful systems.<br><span class="muted">Built around real work.</span></h2></div><p>Explore a selection of digital systems designed to remove friction from everyday business tasks — from quoting and booking to reporting and automation.</p></div><div class="home-projects-grid"><a class="home-project-card" href="/projects#project-archive"><div class="hp-visual"><span class="hp-symbol">⌗</span></div><small>01 / SALES SYSTEM</small><h3>QuoteFlow</h3><p>A guided quote and pricing experience that turns enquiries into structured opportunities.</p></a><a class="home-project-card" href="/projects#project-archive"><div class="hp-visual"><span class="hp-symbol">◷</span></div><small>02 / SCHEDULING</small><h3>Slotwise</h3><p>A clear booking journey that brings services, availability and customer details together.</p></a><a class="home-project-card" href="/projects#project-archive"><div class="hp-visual"><span class="hp-symbol">⌁</span></div><small>03 / BUSINESS INTELLIGENCE</small><h3>Northstar</h3><p>A calm dashboard for key metrics, business trends and operational decisions.</p></a></div><div class="home-projects-foot"><span>20 PROJECTS / 5 CATEGORIES / 6 INTERACTIVE DEMOS</span><a href="/projects">Explore all projects ↗</a></div></div></section>
-
-    <section class="section-wrap section-block process-section" id="work">
+    </section><section class="home-projects"><div class="section-wrap"><div class="home-projects-head"><div><div class="eyebrow">05 / SELECTED PROJECTS</div><h2>Useful systems.<br><span class="muted">Built around real work.</span></h2></div><p>Explore a selection of digital systems designed to remove friction from everyday business tasks — from quoting and booking to reporting and automation.</p></div><div class="home-projects-grid"><a class="home-project-card" href="/projects#project-archive"><div class="hp-visual"><span class="hp-symbol">⌗</span></div><small>01 / SALES SYSTEM</small><h3>QuoteFlow</h3><p>A guided quote and pricing experience that turns enquiries into structured opportunities.</p></a><a class="home-project-card" href="/projects#project-archive"><div class="hp-visual"><span class="hp-symbol">◷</span></div><small>02 / SCHEDULING</small><h3>Slotwise</h3><p>A clear booking journey that brings services, availability and customer details together.</p></a><a class="home-project-card" href="/projects#project-archive"><div class="hp-visual"><span class="hp-symbol">⌁</span></div><small>03 / BUSINESS INTELLIGENCE</small><h3>Northstar</h3><p>A calm dashboard for key metrics, business trends and operational decisions.</p></a></div><div class="home-projects-foot"><span>20 PROJECTS / 5 CATEGORIES / 6 INTERACTIVE DEMOS</span><a href="/projects">Explore all projects ↗</a></div></div></section><section class="section-wrap section-block process-section" id="work">
       <div class="section-heading reveal"><div><div class="eyebrow">04 / HOW IT WORKS</div><h2>A clear route from idea<br><span class="muted">to launch.</span></h2></div><p>Clear scope, a working product you can review and a straightforward handover — no surprises.</p></div>
       <div class="process-grid"><article class="process-step reveal"><span>01</span><h3>Discover</h3><details class="process-more"><summary>More about this step</summary><p>We discuss your business, the problem to solve and what a successful result should look like.</p></details></article><article class="process-step reveal"><span>02</span><h3>Scope & agree</h3><details class="process-more"><summary>More about this step</summary><p>You receive a clear proposal with deliverables, timeline and fixed price. Work starts once we agree.</p></details></article><article class="process-step reveal"><span>03</span><h3>Build & review</h3><details class="process-more"><summary>More about this step</summary><p>I build the solution and let you review the actual working product against the agreed scope.</p></details></article><article class="process-step reveal"><span>04</span><h3>Pay & handover</h3><details class="process-more"><summary>More about this step</summary><p>Once you've seen the working result and approved it, the agreed payment is settled before final handover and launch.</p></details></article></div>
       <p class="timeline-note"><strong>Typical delivery:</strong> Starter 1–3 business days · Pro 4–7 business days · Custom projects are scheduled after scoping. Timelines start once the scope is agreed and all required information and access are in place.</p><p class="timeline-note">You see the actual product working before you pay. Final files, access and handover follow the agreed payment.</p>
-    </section>
-
-    <section class="studio-section section-wrap section-block" id="studio">
+    </section><section class="studio-section section-wrap section-block" id="studio">
       <div class="section-heading reveal"><div><div class="eyebrow">TOOLFORGE / MISSION CONTROL</div><h2>Ideas take shape.<br><span class="muted">Then they take off.</span></h2></div><p>A digital workshop for ambitious businesses. Explore the services, see the technology behind the work and try practical examples.</p></div>
       <div class="studio-grid">
         <details class="studio-tech-details"><summary>See the technology behind the work</summary><div class="stack-panel reveal"><div class="eyebrow">THE TECHNOLOGY</div><h3>The right tools<br><span class="gradient-text">for the right job.</span></h3><p>We choose a practical stack around the project — keeping performance, maintainability and your business goals in focus.</p>
@@ -327,9 +242,65 @@
             </div>
             <p class="tech-hint">SELECT A TECHNOLOGY TO EXPLORE ITS ROLE <span>↗</span></p>
           </div>
-        </div></div></details></div></section>
+        </div></div></details></div></section><section class="shopper-promo-wrap section-wrap" aria-label="ToolForge AI Mystery Shopper">
+      <a class="shopper-promo" href="/frontier-lab#mystery-shopper" aria-label="Try the free AI Mystery Shopper">
+        <div class="shopper-promo-copy">
+          <span class="shopper-promo-kicker"><i></i> TOOLFORGE / LIVE AI EXPERIENCE</span>
+          <h2>Your website. <em>Through your customer's eyes.</em></h2>
+          <p>Find the moments that make visitors hesitate. Let AI review your offer, customer journey and conversion friction — with practical ways to improve.</p>
+          <span class="shopper-promo-cta">TRY THE FREE MYSTERY SHOPPER <b>↗</b></span>
+          <span class="shopper-promo-note">FREE WITH A TOOLFORGE ACCOUNT</span>
+        </div>
+        <div class="shopper-promo-visual" aria-hidden="true">
+          <div class="shopper-promo-orbit orbit-one"></div><div class="shopper-promo-orbit orbit-two"></div>
+          <div class="shopper-promo-core"><span>TF</span><i></i></div>
+          <div class="shopper-promo-panel">
+            <div class="promo-panel-top"><span><i></i> LIVE WEBSITE REVIEW</span><b>AI / 01</b></div>
+            <div class="promo-panel-url"><span>https://yourwebsite.com</span><b>↗</b></div>
+            <div class="promo-scan-row"><span>OFFER CLARITY</span><i><b style="width:82%"></b></i><small>01</small></div>
+            <div class="promo-scan-row"><span>CUSTOMER JOURNEY</span><i><b style="width:68%"></b></i><small>02</small></div>
+            <div class="promo-scan-row"><span>TRUST &amp; CREDIBILITY</span><i><b style="width:91%"></b></i><small>03</small></div>
+            <div class="promo-panel-bottom"><span>REPORT INCLUDES</span><strong>INSIGHTS · ACTIONS <i></i></strong></div>
+          </div>
+          <span class="promo-float-tag tag-top">CUSTOMER PERSPECTIVE</span><span class="promo-float-tag tag-bottom">CONVERSION INTELLIGENCE</span>
+        </div>
+      </a>
+    </section></div><div class="home-tab-panel" id="panel-packages" role="tabpanel" hidden><section class="pricing-section" id="pricing"><div class="section-wrap section-block"><div class="section-heading reveal"><div><div class="eyebrow">03 / CLEAR, DEFINED PACKAGES</div><h2>Know what's included.<br><span class="muted">Know what it costs.</span></h2></div><p>The prices below cover the listed package scope. If your project needs anything beyond it, I’ll outline the extra scope and fixed price after the scoping call and before development begins.</p></div>
+      <details class="home-disclosure pricing-disclosure website-package-disclosure">
+<summary><span>Website design packages</span><small>From $149 · Starter, Business &amp; Custom</small></summary>
+<div class="pricing-disclosure-body">
+<div class="webdesign-pricing" id="web-design-pricing">
+        <div class="webdesign-pricing-heading"><div><div class="eyebrow">WEBSITE DESIGN / STANDALONE SERVICE</div><h3>Need a website, <span class="muted">not a software project?</span></h3></div><p>Professional design and development without the extra functionality. A clear, affordable starting point for getting your business online.</p></div>
+        <div class="pricing-grid">
+          <article class="price-card reveal"><div class="price-tier">LAUNCH / ONE PAGE</div><h3>Web Design Starter</h3><div class="price">$149</div><p>A polished one-page website for a focused offer or small business.</p><details class="package-more"><summary>View package details</summary><ul><li>Custom-designed, responsive one-page website</li><li>Clear sections for services, about and contact</li><li>Contact link or simple contact form</li><li>Basic on-page SEO setup</li><li>We refine the design together during the build until you are happy with the result</li></ul></details><p class="delivery-time"><strong>Typical delivery:</strong> Same business day, once all content and assets are received</p><a class="button button-ghost" href="#contact" data-package="Web Design Starter — $149">Choose Starter <span>↗</span></a></article>
+          <article class="price-card price-featured reveal"><div class="price-badge">BEST VALUE</div><div class="price-tier">BUSINESS / UP TO 5 PAGES</div><h3>Web Design Business</h3><div class="price">$249</div><p>A complete, professional online presence for an established service business.</p><details class="package-more"><summary>View package details</summary><ul><li>Up to 5 custom-designed pages</li><li>Responsive layout for mobile, tablet and desktop</li><li>Contact form and clear enquiry calls to action</li><li>Basic on-page SEO setup</li><li>Collaborative refinements during the build, until approval</li></ul></details><p class="delivery-time"><strong>Typical delivery:</strong> 2–3 business days</p><a class="button button-primary" href="#contact" data-package="Web Design Business — $249">Choose Business <span>↗</span></a></article>
+          <article class="price-card reveal"><div class="price-tier">CUSTOM / TAILORED</div><h3>Web Design Custom</h3><div class="price">$399<span>+</span></div><p>For more pages, distinctive visual direction or a more involved website.</p><details class="package-more"><summary>View package details</summary><ul><li>Custom scope based on your requirements</li><li>More pages and advanced visual details</li><li>Animations and interactions where useful</li><li>Clear fixed quote before work begins</li></ul></details><p class="delivery-time"><strong>Typical delivery:</strong> Agreed after scoping</p><a class="button button-ghost" href="#contact" data-package="Web Design Custom — custom quote from $399">Request a custom quote <span>↗</span></a></article>
+        </div>
+        <p class="pricing-footnote">We work with you during the build and refine the design together until you approve the result. Changes requested after final approval or handover are treated as new work and quoted separately. Website packages cover design and build only. You provide the final text, logo and images. Domain registration, hosting, email, paid services and ongoing maintenance are separate. Advanced booking, payment, calculators and custom software are quoted separately. All prices exclude applicable taxes.</p>
+      </div>
+      
+</div>
+</details>
+<details class="home-disclosure pricing-disclosure tools-package-disclosure">
+<summary><span>Custom tools &amp; automation packages</span><small>From $299 · Starter, Pro &amp; Custom</small></summary>
+<div class="pricing-disclosure-body">
+<div class="preview-assurance reveal"><span class="preview-assurance-mark">WORKING BUILD REVIEW</span><div><strong>See the actual product working before you pay.</strong><p>After we agree on the scope and price, I build the solution for review. Once you approve the working result, payment is settled before final files, access and handover are released.</p></div></div>
+      <div class="pricing-grid">
+        <article class="price-card reveal"><div class="price-tier">STARTER</div><h3>One focused tool</h3><div class="price">$299</div><p>For one straightforward customer-facing workflow.</p><details class="package-more"><summary>View package details</summary><ul><li>One custom quote calculator or simple booking flow</li><li>Mobile-friendly layout</li><li>Deployed on your domain</li><li>We refine the design together during the build until you are happy with the result</li></ul></details><p class="delivery-time"><strong>Typical delivery:</strong> 1–3 business days</p><a class="button button-ghost" href="#contact" data-package="Starter — $299">Choose Starter <span>↗</span></a></article>
+        <article class="price-card price-featured reveal"><div class="price-badge">MOST REQUESTED</div><div class="price-tier">PRO</div><h3>Connected customer flow</h3><div class="price">$499</div><p>For businesses that need quoting and booking to work together.</p><details class="package-more"><summary>View package details</summary><ul><li>Quote calculator + booking flow</li><li>Basic job overview</li><li>Mobile-friendly layout</li><li>Deployed on your domain</li><li>Collaborative refinements during the build, until approval</li></ul></details><p class="delivery-time"><strong>Typical delivery:</strong> 4–7 business days</p><a class="button button-primary" href="#contact" data-package="Pro — $499">Choose Pro <span>↗</span></a></article>
+        <article class="price-card reveal"><div class="price-tier">CUSTOM</div><h3>Tailored to your workflow</h3><div class="price">$799</div><p>For more specific requirements and connected systems.</p><details class="package-more"><summary>View package details</summary><ul><li>Fully tailored tool</li><li>Extra logic or integrations</li><li>Scope and delivery plan agreed together</li><li>Fixed quote after a free scoping call</li></ul></details><p class="delivery-time"><strong>Typical delivery:</strong> Agreed after scoping</p><a class="button button-ghost" href="#contact" data-package="Custom — $799">Discuss a project <span>↗</span></a></article>
+      </div>
 
-    <section class="section-wrap section-block faq-block" id="faq"><div class="section-heading reveal"><div><div class="eyebrow">04 / GOOD TO KNOW</div><h2>Questions, <span class="muted">answered.</span></h2></div><p>A few things worth knowing before we start.</p></div><div class="faq-list">
+      <div class="cost-disclosure"><strong>Third-party and ongoing costs — stated up front</strong><p>Hosting, domain registration, email, payment processing and other third-party services are billed separately by their providers. The provider and plan are discussed before launch; any paid plan or recurring fee is agreed with you in advance. Small sites may qualify for low-cost hosting, depending on the provider, usage and plan.</p><p>Unless included in your written scope, ongoing maintenance and future changes are not part of the one-off build price.</p></div>
+</div>
+</details>
+
+    </div></section><section class="demo-section" id="learn"><div class="section-wrap demo-layout">
+      <div class="demo-copy reveal"><div class="eyebrow">OPTIONAL / TOOLFORGE LEARN</div><h2>Prefer to build it<br><span class="gradient-text">yourself?</span></h2><p>For those who would rather learn than outsource: get practical 1-on-1 guidance to turn an idea into a working website or digital tool. No technical background needed.</p><div class="demo-note"><span>✳</span> PERSONAL GUIDANCE. PRACTICAL RESULTS.</div></div>
+      <div class="calculator-panel reveal"><div class="panel-header"><span><b class="panel-dot"></b> 1-ON-1 LEARNING SESSION</span><span class="panel-code">TF / LEARN 001</span></div>
+        <div class="price-tier">60 MINUTES · PERSONAL GUIDANCE</div><div class="price" style="margin-top:14px">$70<span> / hour</span></div><p style="color:#91a3b9;font-size:12px;line-height:1.8;margin-top:18px">We'll work at your pace on the things you want to learn, for example:</p><ul style="list-style:none;padding:0;margin:18px 0;color:#a9bbce;font-size:11px;line-height:2"><li>↗ Build a professional website using AI</li><li>↗ Turn an idea into a working digital product</li><li>↗ Use GitHub and Vercel to publish your work</li><li>↗ Create calculators, booking flows and more</li></ul><a class="button button-primary" href="#contact" data-package="ToolForge Learn — 1-on-1 session ($70 / 60 minutes)">Book a learning session <span>↗</span></a>
+      </div>
+    </div></section></div><div class="home-tab-panel" id="panel-faq" role="tabpanel" hidden><section class="section-wrap section-block faq-block" id="faq"><div class="section-heading reveal"><div><div class="eyebrow">04 / GOOD TO KNOW</div><h2>Questions, <span class="muted">answered.</span></h2></div><p>A few things worth knowing before we start.</p></div><div class="faq-list">
       <details class="faq-item"><summary>When do I pay?</summary><p>We agree on the scope and fixed price before development. You can review the actual working product before payment. Once approved, the agreed amount is paid before final handover and launch.</p></details>
       <details class="faq-item"><summary>Can I learn to build my own website or tool?</summary><p>Yes. ToolForge Learn offers personal 1-on-1 guidance. Bring an idea or start with the basics — we can work on AI tools, websites, digital products, GitHub and publishing.</p></details>
       <details class="faq-item"><summary>How much does ToolForge Learn cost?</summary><p>A personal 1-on-1 session costs $70 for 60 minutes.</p></details>
@@ -338,20 +309,14 @@
       <details class="faq-item"><summary>Will it work on mobile?</summary><p>Every project is designed to work across modern desktop, tablet and mobile screens.</p></details>
       <details class="faq-item"><summary>What about hosting and maintenance?</summary><p>Hosting, domain registration, integrations and ongoing maintenance are separate unless listed in your fixed quote. Provider, plan and recurring fees are agreed before launch.</p></details>
       <details class="faq-item"><summary>How long does a project take?</summary><p>Starter projects typically take 1–3 business days and Pro projects 4–7 business days. Custom timelines are agreed after the free scoping call.</p></details>
-    </div></section>
-
-
-    <section class="section-wrap section-block about-section" id="about">
+    </div></section></div><div class="home-tab-panel" id="panel-about" role="tabpanel" hidden><section class="section-wrap section-block about-section" id="about">
       <div class="about-panel reveal">
         <div class="about-mark" aria-hidden="true">TF</div>
         <div class="about-copy"><div class="eyebrow">WHO BUILDS THIS</div><h2>Direct contact.<br><span class="gradient-text">No agency layers.</span></h2><p>ToolForge is run by <strong>Tim Daams</strong>. I build practical web tools for service businesses — quote calculators, booking flows and small operational apps.</p><p>You work directly with me from the first conversation to delivery. No large agency, no account managers and no unnecessary handovers.</p></div>
       </div>
-    </section>
-
-    <section class="contact-section" id="contact"><div class="section-wrap contact-inner"><div class="contact-copy reveal"><div class="eyebrow">05 / LET'S BUILD SOMETHING USEFUL</div><h2>A website or workflow<br>worth <span class="gradient-text">building?</span></h2><p>Tell me what you want to launch, improve or make easier. From a professional website to a connected booking or quote system, we can shape the right solution together.</p><a class="button button-primary" href="#contactForm">Start a project enquiry <span>↗</span></a><span class="contact-hint">No commitment. Just a first conversation.</span></div>
+    </section><section class="contact-section" id="contact"><div class="section-wrap contact-inner"><div class="contact-copy reveal"><div class="eyebrow">05 / LET'S BUILD SOMETHING USEFUL</div><h2>A website or workflow<br>worth <span class="gradient-text">building?</span></h2><p>Tell me what you want to launch, improve or make easier. From a professional website to a connected booking or quote system, we can shape the right solution together.</p><a class="button button-primary" href="#contactForm">Start a project enquiry <span>↗</span></a><span class="contact-hint">No commitment. Just a first conversation.</span></div>
       <form class="contact-form reveal" id="contactForm"><div class="form-top"><span>PROJECT ENQUIRY</span><span>TF / 001</span></div><label for="name">Your name</label><input id="name" name="name" placeholder="Name" required /><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@company.com" required /><label for="project">What do you have in mind?</label><select id="project" name="project"><option>Website design & build</option><option>Website + booking / quote system</option><option>Custom website — request a tailored quote</option><option>Custom web application</option><option>AI & business automation</option><option>Mobile application</option><option>Branding & company profile</option><option>Ready-made digital product</option><option>ToolForge Learn — 1-on-1 guidance</option><option>Partnership / sponsorship</option><option>Something else</option></select><label for="message">A little about the project</label><textarea id="message" name="message" rows="3" placeholder="What would you like to make easier?"></textarea><div class="form-honeypot" aria-hidden="true"><label for="companyWebsite">Leave this field empty</label><input id="companyWebsite" name="_gotcha" tabindex="-1" autocomplete="off" /></div><button class="button button-primary form-submit" type="submit">Send project enquiry <span>↗</span></button><p class="form-note" id="formNote">Your details are stored securely and are only visible in the private ToolForge admin area.</p></form>
-    </div></section>
-  </main>
+    </div></section></div></main>
   <footer class="site-footer"><div class="section-wrap footer-inner"><a class="brand" href="#home"><span class="brand-mark"><img src="/assets/toolforge-mark.svg" alt="" width="42" height="42" /></span><span class="brand-name">Tool<span>Forge</span></span></a><p>Practical digital tools. Built around your business.</p><span>© <span id="year"></span> TOOLFORGE</span><a class="footer-client" href="https://klimaatidee-site-preview-mc0ew9jvr-the-observer3.vercel.app/" target="_blank" rel="noopener" aria-label="View the Klimaatidee website concept"><img src="https://raw.githubusercontent.com/tim-daams/Klimaatidee/main/klimaatidee-logo-white.svg" alt="Klimaatidee" /><span>Client project</span></a><a class="footer-partner-link" href="/partners">Partner with ToolForge</a></div></footer>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="/presence.js"></script>
@@ -360,5 +325,6 @@
   <script src="i18n.js"></script>
 <script src="/nav.js"></script>
 <script src="/site-chat.js"></script>
+  <script defer src="/home-tabs.js"></script>
 </body>
 </html>
