@@ -33,12 +33,19 @@
 .nora-card p{margin:0;color:#91a1b7;font-size:.85rem;line-height:1.5;flex:1}
 .nora-card a{color:#31d8ff;font-size:.8rem;font-weight:700;margin-top:.4rem}
 
-/* Video area — honest empty state */
-.nora-video{margin:3rem 0;padding:2rem;border:1px dashed rgba(143,177,220,.25);border-radius:14px;text-align:center;background:rgba(255,255,255,.02)}
+/* Video area — polished, honest coming-soon cards */
+.nora-video{margin:3rem 0;padding:2rem;border:1px solid rgba(143,177,220,.16);border-radius:16px;text-align:center;background:linear-gradient(145deg,rgba(18,39,62,.72),rgba(8,15,27,.88));box-shadow:0 18px 48px rgba(0,0,0,.16)}
 .nora-video h2{margin:0 0 .4rem}
-.nora-video p{color:#91a1b7;margin:0 0 1rem;max-width:36rem;margin-left:auto;margin-right:auto}
-.nora-video-slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.5rem}
-.nora-video-slot{aspect-ratio:16/9;border-radius:10px;background:rgba(0,0,0,.3);border:1px solid rgba(143,177,220,.1);display:grid;place-items:center;color:#6a7a90;font-size:.75rem;text-align:center;padding:1rem}
+.nora-video p{color:#91a1b7;margin:0 auto 1rem;max-width:36rem;line-height:1.6}
+.nora-video-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.5rem}
+.nora-video-slot{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;border-radius:12px;border:1px solid rgba(109,187,255,.2);display:flex;align-items:center;justify-content:center;padding:1rem;background:radial-gradient(ellipse at 50% 35%,rgba(22,119,255,.22),transparent 58%),linear-gradient(135deg,#14263d,#0a1220 70%);color:#eaf6ff;text-align:center}
+.nora-video-slot:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(120deg,transparent 15%,rgba(255,255,255,.035) 48%,transparent 80%)}
+.nora-video-number{position:absolute;top:.8rem;left:.9rem;font:500 10px 'DM Mono',monospace;letter-spacing:1.5px;color:#7e9ab8}
+.nora-video-overlay{display:flex;flex-direction:column;align-items:center;gap:.35rem}
+.nora-video-play{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(109,187,255,.4);border-radius:50%;background:rgba(22,119,255,.16);color:#8edbff;font-size:12px;padding-left:2px}
+.nora-video-overlay strong{font-size:.82rem;letter-spacing:.02em}
+.nora-video-overlay small{font-size:.68rem;color:#91a1b7}
+@media(max-width:650px){.nora-video-slots{grid-template-columns:1fr}.nora-video-slot{min-height:150px}}
 
 /* Interactive Nora */
 .nora-chat{margin:3rem 0;padding:1.5rem;background:#0c1725;border:1px solid #274763;border-radius:14px}
