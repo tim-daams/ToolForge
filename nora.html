@@ -124,35 +124,36 @@
       const el = document.createElement('div');
       el.className = 'nora-msg ' + who;
       if (who === 'assistant') {
-        // Only the two approved contact links become clickable; all other model output stays plain text.
-        const allowedLinks = [
-          { token: '[Vul het contactformulier in](/nl/#contact)', href: '/nl/#contact', label: 'Vul het contactformulier in' },
-          { token: '[Open the contact form](/#contact)', href: '/#contact', label: 'Open the contact form' }
-        ];
-        let remaining = text;
-        while (remaining.length) {
-          let next = null;
-          for (const item of allowedLinks) {
-            const index = remaining.indexOf(item.token);
-            if (index !== -1 && (!next || index < next.index)) next = { ...item, index };
-          }
-          if (!next) {
-            el.appendChild(document.createTextNode(remaining));
-            break;
-          }
-          if (next.index) el.appendChild(document.createTextNode(remaining.slice(0, next.index)));
+        // Only approved contact-form links are clickable. Normalize relative, canonical and Vercel preview URLs.
+        const contactPattern = /\[(Vul het contactformulier in|Open the contact form)\]\(([^)\s]+)\)/g;
+        let cursor = 0;
+        let match;
+        while ((match = contactPattern.exec(text)) !== null) {
+          const label = match[1];
+          const rawUrl = match[2];
+          let href = null;
+          try {
+            const parsed = new URL(rawUrl, window.location.origin);
+            const isDutch = label === 'Vul het contactformulier in';
+            const validHost = parsed.hostname === 'toolforge.agency' ||
+              parsed.hostname.endsWith('-the-observer3.vercel.app');
+            const validPath = isDutch ? parsed.pathname === '/nl/' || parsed.pathname === '/nl' : parsed.pathname === '/' || parsed.pathname === '';
+            if (validHost && validPath && parsed.hash === '#contact') href = isDutch ? '/nl/#contact' : '/#contact';
+            if ((rawUrl === '/nl/#contact' && isDutch) || (rawUrl === '/#contact' && !isDutch)) href = rawUrl;
+          } catch (_) {}
+          if (!href) continue;
+          el.appendChild(document.createTextNode(text.slice(cursor, match.index)));
           const link = document.createElement('a');
-          link.href = next.href;
-          link.textContent = next.label;
+          link.href = href;
+          link.textContent = label;
           link.className = 'nora-contact-link';
           link.addEventListener('click', () => {
-            try {
-              sessionStorage.setItem('toolforge_nora_conversation', JSON.stringify(history.slice(-12)));
-            } catch (_) {}
+            try { sessionStorage.setItem('toolforge_nora_conversation', JSON.stringify(history.slice(-12))); } catch (_) {}
           });
           el.appendChild(link);
-          remaining = remaining.slice(next.index + next.token.length);
+          cursor = match.index + match[0].length;
         }
+        el.appendChild(document.createTextNode(text.slice(cursor)));
       } else {
         el.textContent = text;
       }
