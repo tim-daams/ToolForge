@@ -1,4 +1,16 @@
 {
   "cleanUrls": true,
-  "trailingSlash": false
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/offerline",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/offerline/:path*",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
 }
