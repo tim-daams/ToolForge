@@ -7,3 +7,27 @@
   .home-nora-image-tag .pulse-dot{width:5px;height:5px}
   .home-nora-hero{gap:22px;padding-top:36px;padding-bottom:38px}
 }
+
+
+/* Layering: keep the primary navigation and its dropdowns above the section tabs. */
+.site-header{z-index:60}
+.home-tabbar-wrap{z-index:10}
+
+/* Mobile Nora portrait: use a deliberate square crop instead of a tall image box. */
+@media(max-width:800px){
+  .home-nora-portrait{
+    width:min(58vw,210px);
+    height:min(58vw,210px);
+    aspect-ratio:1/1;
+    overflow:hidden;
+  }
+  .home-nora-portrait img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    aspect-ratio:auto;
+    object-fit:cover;
+    object-position:center 22%;
+  }
+}
