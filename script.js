@@ -140,7 +140,7 @@ if (form) {
         const messageField = form.querySelector('[name="message"]');
         if (messageField && !messageField.value.trim()) {
           messageField.value = (nl
-            ? 'Gesprek met Nora — deze context is alvast toegevoegd zodat je niets opnieuw hoeft uit te leggen:\\n\\n'
+            ? 'Gesprek met Nora — deze context is alvast toegevoegd zodat je niets opnieuw hoeft uit te leggen:\n\n'
             : 'Conversation with Nora — included so you do not need to explain everything again:\n\n') + transcript;
         }
         const shopIntent = /webshop|web shop|webwinkel|dropship|e-commerce|ecommerce/i.test(transcript);
