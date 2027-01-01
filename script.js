@@ -136,12 +136,12 @@ if (form) {
           const speaker = item.role === 'assistant' ? (nl ? 'Nora' : 'Nora') : (nl ? 'Bezoeker' : 'Visitor');
           const line = String(item.text || '').trim();
           return line ? speaker + ': ' + line : '';
-        }).filter(Boolean).join('\\n\\n').slice(-10000);
+        }).filter(Boolean).join('\n\n').slice(-10000);
         const messageField = form.querySelector('[name="message"]');
         if (messageField && !messageField.value.trim()) {
           messageField.value = (nl
             ? 'Gesprek met Nora — deze context is alvast toegevoegd zodat je niets opnieuw hoeft uit te leggen:\\n\\n'
-            : 'Conversation with Nora — included so you do not need to explain everything again:\\n\\n') + transcript;
+            : 'Conversation with Nora — included so you do not need to explain everything again:\n\n') + transcript;
         }
         const shopIntent = /webshop|web shop|webwinkel|dropship|e-commerce|ecommerce/i.test(transcript);
         if (shopIntent) {
