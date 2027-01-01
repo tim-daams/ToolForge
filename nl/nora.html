@@ -145,6 +145,11 @@
           link.href = next.href;
           link.textContent = next.label;
           link.className = 'nora-contact-link';
+          link.addEventListener('click', () => {
+            try {
+              sessionStorage.setItem('toolforge_nora_conversation', JSON.stringify(history.slice(-12)));
+            } catch (_) {}
+          });
           el.appendChild(link);
           remaining = remaining.slice(next.index + next.token.length);
         }
