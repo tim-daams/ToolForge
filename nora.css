@@ -1,0 +1,7 @@
+.nora-hero { padding: 4rem 0 2rem; }
+.nora-hero h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.tip-card { background: rgba(255,255,255,0.04); border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.tip-card h2 { margin-top: 0; }
+.nora-intro { display: flex; gap: 2rem; align-items: center; padding: 3rem 0; }
+.nora-intro img { width: 180px; border-radius: 12px; }
+@media (max-width: 700px) { .nora-intro { flex-direction: column; text-align: center; } }
