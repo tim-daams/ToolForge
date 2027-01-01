@@ -124,21 +124,30 @@
       const el = document.createElement('div');
       el.className = 'nora-msg ' + who;
       if (who === 'assistant') {
-        // Render only the one approved same-page contact link as a real anchor.
-        // All other model output remains plain text, so arbitrary HTML/URLs cannot execute.
-        const pattern = /\\[([^\\]]+)\\]\\((\\/|\\/nl\\/)#contact\\)/g;
-        let last = 0;
-        let match;
-        while ((match = pattern.exec(text)) !== null) {
-          el.appendChild(document.createTextNode(text.slice(last, match.index)));
+        // Only the two approved contact links become clickable; all other model output stays plain text.
+        const allowedLinks = [
+          { token: '[Vul het contactformulier in](/nl/#contact)', href: '/nl/#contact', label: 'Vul het contactformulier in' },
+          { token: '[Open the contact form](/#contact)', href: '/#contact', label: 'Open the contact form' }
+        ];
+        let remaining = text;
+        while (remaining.length) {
+          let next = null;
+          for (const item of allowedLinks) {
+            const index = remaining.indexOf(item.token);
+            if (index !== -1 && (!next || index < next.index)) next = { ...item, index };
+          }
+          if (!next) {
+            el.appendChild(document.createTextNode(remaining));
+            break;
+          }
+          if (next.index) el.appendChild(document.createTextNode(remaining.slice(0, next.index)));
           const link = document.createElement('a');
-          link.href = match[2] + '#contact';
-          link.textContent = match[1];
+          link.href = next.href;
+          link.textContent = next.label;
           link.className = 'nora-contact-link';
           el.appendChild(link);
-          last = pattern.lastIndex;
+          remaining = remaining.slice(next.index + next.token.length);
         }
-        el.appendChild(document.createTextNode(text.slice(last)));
       } else {
         el.textContent = text;
       }
