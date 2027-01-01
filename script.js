@@ -125,6 +125,38 @@ if (supabaseClient && !location.pathname.startsWith('/admin')) {
 
 
 const form = document.getElementById('contactForm');
+if (form) {
+  try {
+    const savedConversation = sessionStorage.getItem('toolforge_nora_conversation');
+    if (savedConversation) {
+      const history = JSON.parse(savedConversation);
+      if (Array.isArray(history) && history.length) {
+        const nl = document.documentElement.lang === 'nl';
+        const transcript = history.slice(-12).map(item => {
+          const speaker = item.role === 'assistant' ? (nl ? 'Nora' : 'Nora') : (nl ? 'Bezoeker' : 'Visitor');
+          const line = String(item.text || '').trim();
+          return line ? speaker + ': ' + line : '';
+        }).filter(Boolean).join('\\n\\n').slice(-10000);
+        const messageField = form.querySelector('[name="message"]');
+        if (messageField && !messageField.value.trim()) {
+          messageField.value = (nl
+            ? 'Gesprek met Nora — deze context is alvast toegevoegd zodat je niets opnieuw hoeft uit te leggen:\\n\\n'
+            : 'Conversation with Nora — included so you do not need to explain everything again:\\n\\n') + transcript;
+        }
+        const shopIntent = /webshop|web shop|webwinkel|dropship|e-commerce|ecommerce/i.test(transcript);
+        if (shopIntent) {
+          const projectField = form.querySelector('[name="project"]');
+          const option = Array.from(projectField?.options || []).find(o =>
+            /website op maat|custom website/i.test(o.textContent || '')
+          );
+          if (option) projectField.value = option.value;
+        }
+      }
+    }
+  } catch (error) {
+    console.warn('Could not restore Nora conversation context:', error);
+  }
+}
 form?.addEventListener('submit', async event => {
   event.preventDefault();
   const data = new FormData(form);
