@@ -195,7 +195,8 @@ form?.addEventListener('submit', async event => {
           project,
           message,
           language: document.documentElement.lang === 'nl' ? 'nl' : 'en',
-          page: location.pathname
+          page: location.pathname,
+          honeypot: String(data.get('_gotcha') || '')
         })
       });
       notificationSent = notification.ok;
