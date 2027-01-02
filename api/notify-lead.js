@@ -11,7 +11,7 @@ function json(res, status, body) {
 
 function clean(value, max) {
   return String(value ?? '')
-    .replace(/[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F]/g, '')
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
     .trim()
     .slice(0, max);
 }
@@ -59,7 +59,7 @@ export default async function handler(req, res) {
     const raw = typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {});
     if (raw.length > MAX_BODY) return json(res, 413, { error: 'Request is too large.' });
     const body = typeof req.body === 'string' ? JSON.parse(req.body) : (req.body || {});
-    if (clean(body._gotcha, 200)) return json(res, 200, { ok: true });
+    if (clean(body.honeypot, 200)) return json(res, 200, { ok: true });
 
     const name = clean(body.name, 120);
     const email = clean(body.email, 254);
@@ -68,7 +68,7 @@ export default async function handler(req, res) {
     const language = body.language === 'nl' ? 'nl' : 'en';
     const page = clean(body.page, 240) || '/';
 
-    if (name.length < 1 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !project) {
+    if (name.length < 1 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !project) {
       return json(res, 400, { error: 'Invalid enquiry details.' });
     }
 
