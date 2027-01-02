@@ -86,7 +86,7 @@ export default async function handler(req, res) {
       message || '(No additional message provided.)',
       '',
       'This enquiry has already been saved in the ToolForge Supabase leads table.'
-    ].join('\\n');
+    ].join('\n');
 
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
