@@ -182,10 +182,36 @@ form?.addEventListener('submit', async event => {
       name, email, project, message, status: 'new', user_id: user?.id || null
     });
     if (error) throw error;
+
+    // Notify the ToolForge team only after Supabase has safely stored the enquiry.
+    let notificationSent = false;
+    try {
+      const notification = await fetch('/api/notify-lead', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          project,
+          message,
+          language: document.documentElement.lang === 'nl' ? 'nl' : 'en',
+          page: location.pathname
+        })
+      });
+      notificationSent = notification.ok;
+      if (!notification.ok) console.warn('ToolForge enquiry notification was not sent:', notification.status);
+    } catch (notificationError) {
+      console.warn('ToolForge enquiry notification failed:', notificationError);
+    }
+
     form.reset();
     note.textContent = document.documentElement.lang === 'nl'
-      ? 'Bedankt! Je aanvraag is veilig ontvangen. Ik neem contact met je op.'
-      : 'Thanks! Your enquiry has been received securely. I will be in touch.';
+      ? (notificationSent
+          ? 'Bedankt! Je aanvraag is veilig ontvangen. Ik neem contact met je op.'
+          : 'Bedankt! Je aanvraag is opgeslagen. De e-mailmelding kon nog niet worden verstuurd; we verwerken je aanvraag.')
+      : (notificationSent
+          ? 'Thanks! Your enquiry has been received securely. I will be in touch.'
+          : 'Thanks! Your enquiry has been saved. The email notification could not be sent yet; your enquiry is recorded.');
     submit.textContent = document.documentElement.lang === 'nl' ? 'Verzonden ✓' : 'Sent ✓';
   } catch (error) {
     console.error('ToolForge enquiry save failed:', error);
